@@ -1,0 +1,5581 @@
+{
+  "generatedAt": "2026-11-20T12:22:37.702Z",
+  "count": 732,
+  "keys": [
+    {
+      "key": "↑↓ to navigate",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "↑↓ ለመንቀሳቀስ"
+      }
+    },
+    {
+      "key": "↵ to open",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "↵ ለመክፈት"
+      }
+    },
+    {
+      "key": "1 · An office submits a week",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "1 · ጽ/ቤት ሳምንቱን ያስረክባል",
+        "om": "1 · Waajjirri torban galcha"
+      }
+    },
+    {
+      "key": "1 attempt left before the account locks.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "መቆለፉ ከመፈጸሙ በፊት 1 ሙከራ ቀርቷል።",
+        "om": "Yaalii tokko cufamuutti dura hafa."
+      }
+    },
+    {
+      "key": "2 · It lands in this queue",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "2 · በዚህ ወረፋ ውስጥ ይገባል",
+        "om": "2 · Gara tarreeffama kanaatti dhufa"
+      }
+    },
+    {
+      "key": "3 · Approve locks the numbers",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "3 · ማጽደቅ ቁጥሮቹን ይቆልፋል",
+        "om": "3 · Mirkaneessuun lakkoofsota cufa"
+      }
+    },
+    {
+      "key": "4 · Return reopens the draft",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "4 · መመለስ ረቂቁን እንደገና ይከፍታል",
+        "om": "4 · Deebisuun qophii irra deebi'ee bana"
+      }
+    },
+    {
+      "key": "a cluster",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ክላስተር",
+        "om": "kilastara tokko"
+      }
+    },
+    {
+      "key": "a fiscal year",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የበጀት ዓመት",
+        "om": "waggaa baajataa"
+      }
+    },
+    {
+      "key": "a language",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ቋንቋ",
+        "om": "afaan tokko"
+      }
+    },
+    {
+      "key": "a metric",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መለኪያ",
+        "om": "safartuu tokko"
+      }
+    },
+    {
+      "key": "a quarter",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሩብ ዓመት",
+        "om": "kurmaana tokko"
+      }
+    },
+    {
+      "key": "A reason is required. The office fixes the numbers and submits again.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ምክንያት ያስፈልጋል። ጽ/ቤቱ ቁጥሮቹን አስተካክሎ እንደገና ያስረክባል።",
+        "om": "Sababni barbaachisa. Waajjirri lakkoofsota sirreessee irra deebi'ee galcha."
+      }
+    },
+    {
+      "key": "a reporting week",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የሪፖርት ሳምንት",
+        "om": "torban gabaasaa"
+      }
+    },
+    {
+      "key": "a role",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሚና",
+        "om": "gahee tokko"
+      }
+    },
+    {
+      "key": "A role is a set of rules. Each rule names one action and the data it may touch.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና የደንቦች ስብስብ ነው። እያንዳንዱ ደንብ አንድ ተግባርና የሚፈቀደውን ውሂብ ይገልጻል።"
+      }
+    },
+    {
+      "key": "A short glossary of the trail",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የመዝገቡ አጭር መግለጫ",
+        "om": "Ibsa gabaabaa galmee kanaaf"
+      }
+    },
+    {
+      "key": "a sub-city",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ክፍለ ከተማ",
+        "om": "kutaa magaalaa"
+      }
+    },
+    {
+      "key": "a translation",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ትርጉም",
+        "om": "hiikkaa tokko"
+      }
+    },
+    {
+      "key": "a user account",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተጠቃሚ አካውንት",
+        "om": "herrega fayyadamaa"
+      }
+    },
+    {
+      "key": "Access",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መዳረሻ"
+      }
+    },
+    {
+      "key": "Access workspaces",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የመዳረሻ ክፍሎች"
+      }
+    },
+    {
+      "key": "Account",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "መለያ"
+      }
+    },
+    {
+      "key": "Account is active",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "መለያው ንቁ ነው",
+        "om": "Herregaan sochii qaba"
+      }
+    },
+    {
+      "key": "Account is active (can sign in)",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "መለያው ንቁ ነው (መግባት ይችላል)",
+        "om": "Herregaan sochii qaba (seenuu danda'a)"
+      }
+    },
+    {
+      "key": "Account locked",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አካውንት ተቆልፏል",
+        "om": "Herregni cufameera"
+      }
+    },
+    {
+      "key": "Accountability · every request is recorded",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ተጠያቂነት · እያንዳንዱ ጥያቄ ይመዘገባል",
+        "om": "Itti gaafatamummaa · gaaffiin hundi galmeeffama"
+      }
+    },
+    {
+      "key": "Action",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ተግባር"
+      }
+    },
+    {
+      "key": "Action item",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ዝርዝር ተግባር",
+        "om": "Gocha"
+      }
+    },
+    {
+      "key": "actions",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ተግባራት",
+        "om": "gochaawwan"
+      }
+    },
+    {
+      "key": "Actions",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ተግባራት"
+      }
+    },
+    {
+      "key": "Actions in scope",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "በውስጥ ያሉ ተግባራት"
+      }
+    },
+    {
+      "key": "Actions submitted",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተረከቡ ተግባራት",
+        "om": "Gochaawwan galchaman"
+      }
+    },
+    {
+      "key": "Activate user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተጠቃሚ አንቃ",
+        "om": "Fayyadamaa sochoosi"
+      }
+    },
+    {
+      "key": "Activated",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ንቁ ሆነ",
+        "om": "Sochii qabaate"
+      }
+    },
+    {
+      "key": "active",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ንቁ"
+      }
+    },
+    {
+      "key": "Active",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ንቁ",
+        "om": "Sochii qaba"
+      }
+    },
+    {
+      "key": "Active actions",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ንቁ ተግባራት"
+      }
+    },
+    {
+      "key": "Active sub-city",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ንቁ ክፍለ ከተማ"
+      }
+    },
+    {
+      "key": "Active week",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ንቁ ሳምንት",
+        "om": "Torban sochii qabu"
+      }
+    },
+    {
+      "key": "Active year",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ንቁ ዓመት"
+      }
+    },
+    {
+      "key": "actual",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "እውነተኛ",
+        "om": "dhugaa"
+      }
+    },
+    {
+      "key": "Actual completion",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ትክክለኛ አፈጻጸም"
+      }
+    },
+    {
+      "key": "Add",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ጨምር",
+        "om": "Dabali"
+      }
+    },
+    {
+      "key": "Add a language above to start translating.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ለመተርጎም መጀመሪያ ከላይ ቋንቋ ይጨምሩ።"
+      }
+    },
+    {
+      "key": "Add a short reason so the office knows what to fix.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ጽ/ቤቱ ምን እንዲያስተካክል እንዲያውቅ አጭር ምክንያት ይጻፉ።",
+        "om": "Sababa gabaabaa dabali, waajjirri maal sirreessuu qabu akka beeku."
+      }
+    },
+    {
+      "key": "Add an office",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ጽ/ቤት ጨምር",
+        "om": "Waajjira dabali"
+      }
+    },
+    {
+      "key": "Add job",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ስራ ጨምር",
+        "om": "Hojii dabali"
+      }
+    },
+    {
+      "key": "Add Job",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ስራ ጨምር"
+      }
+    },
+    {
+      "key": "Add job to this outcome",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ለዚህ ውጤት ስራ ጨምር",
+        "om": "Kaayyoo kanaaf hojii dabali"
+      }
+    },
+    {
+      "key": "Add language",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋ ጨምር"
+      }
+    },
+    {
+      "key": "Add new user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "አዲስ ተጠቃሚ ጨምር",
+        "om": "Fayyadamaa haaraa dabali"
+      }
+    },
+    {
+      "key": "Add Office",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ጽ/ቤት ጨምር",
+        "om": "Waajjira dabali"
+      }
+    },
+    {
+      "key": "Add office to this cluster",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ጽ/ቤት ወደዚህ ክላስተር ጨምር",
+        "om": "Kilastara kanaaf waajjira dabali"
+      }
+    },
+    {
+      "key": "Add outcome",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ውጤት ጨምር",
+        "om": "Kaayyoo dabali"
+      }
+    },
+    {
+      "key": "Add Outcome",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ውጤት ጨምር"
+      }
+    },
+    {
+      "key": "Add outcome / goal",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ውጤት / ግብ ጨምር",
+        "om": "Kaayyoo dabali"
+      }
+    },
+    {
+      "key": "Add sub-city",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ክፍለ ከተማ ጨምር"
+      }
+    },
+    {
+      "key": "Add the first quarter and its fiscal year is written with it, dated by the rules above.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የመጀመሪያውን ሩብ ዓመት ይጨምሩ፤ የበጀት ዓመቱም ከሱ ጋር በላይ ባሉት ደንቦች ተቀንሶ ይፃፋል።"
+      }
+    },
+    {
+      "key": "Add this quarter",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ይህን ሩብ ዓመት ጨምር"
+      }
+    },
+    {
+      "key": "Add user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተጠቃሚ ጨምር",
+        "om": "Fayyadamaa dabali"
+      }
+    },
+    {
+      "key": "Adding…",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "በመጨመር…",
+        "om": "Dabalaa jira…"
+      }
+    },
+    {
+      "key": "After",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በኋላ",
+        "om": "Booda"
+      }
+    },
+    {
+      "key": "Aggregation",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የማጠቃለያ ዘዴ",
+        "om": "Walitti qabaa"
+      }
+    },
+    {
+      "key": "All",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም",
+        "om": "Hunda"
+      }
+    },
+    {
+      "key": "All areas",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሁሉም ዘርፎች",
+        "om": "Bakkeewwan hunda"
+      }
+    },
+    {
+      "key": "all clusters",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም ክላስተሮች",
+        "om": "kilastaroota hunda"
+      }
+    },
+    {
+      "key": "All clusters",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ሁሉም ክላስተሮች"
+      }
+    },
+    {
+      "key": "All granted",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሁሉም ተሰጥቷል",
+        "om": "Hundi kennameera"
+      }
+    },
+    {
+      "key": "All offices",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም ጽ/ቤቶች",
+        "om": "Waajjirootni hunda"
+      }
+    },
+    {
+      "key": "All statuses",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ሁሉም ሁኔታዎች"
+      }
+    },
+    {
+      "key": "All sub-cities",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ሁሉም ክፍለ ከተማዎች"
+      }
+    },
+    {
+      "key": "almaz@planpulse.gov.et",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "almaz@planpulse.gov.et"
+      }
+    },
+    {
+      "key": "Already decided",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የተወሰኑ",
+        "om": "Dursee murtaa'e"
+      }
+    },
+    {
+      "key": "Amber",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ቢጫ"
+      }
+    },
+    {
+      "key": "Amharic name",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "የአማርኛ ስም",
+        "om": "Maqaa Amaariffa"
+      }
+    },
+    {
+      "key": "Amharic title",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የአማርኛ ስም",
+        "om": "Mata duree Amaariffa"
+      }
+    },
+    {
+      "key": "Amharic title…",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የአማርኛ ስም…",
+        "om": "Mata duree Amaariffa…"
+      }
+    },
+    {
+      "key": "an action",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ተግባር",
+        "om": "gocha tokko"
+      }
+    },
+    {
+      "key": "an office",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ጽ/ቤት",
+        "om": "waajjira tokko"
+      }
+    },
+    {
+      "key": "An office enters its weekly numbers, submits the week, and a reviewer above it either locks the numbers in or sends them back. Nothing on this page changes a plan target — it only decides whether the reported actuals are final.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ጽ/ቤት ሳምንታዊ ቁጥሮቹን አስገብቶ ሳምንቱን ያስረክባል፤ ከሱ በላይ ያለ ገምጋሚ ቁጥሮቹን ወይ ያጸድቃል ወይ መልሶ ይልካል። በዚህ ገጽ ላይ የሚቀየረው የዕቅድ ግብ ሳይሆን የተዘገቡት ውጤቶች የመጨረሻ መሆናቸው ነው።"
+      }
+    },
+    {
+      "key": "an outcome",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ውጤት",
+        "om": "kaayyoo tokko"
+      }
+    },
+    {
+      "key": "Anonymous",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ስም-አልባ",
+        "om": "Maqaa hin qabu"
+      }
+    },
+    {
+      "key": "Any office",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም ጽ/ቤት",
+        "om": "Waajjira kamiyyuu"
+      }
+    },
+    {
+      "key": "Any role",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም ሚና",
+        "om": "Gahee kamiyyuu"
+      }
+    },
+    {
+      "key": "Any sub-city",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም ክፍለ ከተማ"
+      }
+    },
+    {
+      "key": "Any time",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሁሉም ጊዜ",
+        "om": "Yeroo kamiyyuu"
+      }
+    },
+    {
+      "key": "Approvals",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ማጽደቅ",
+        "om": "Mirkaneessaa"
+      }
+    },
+    {
+      "key": "Approvals queue",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "የማጽደቅ ወረፋ"
+      }
+    },
+    {
+      "key": "Approve",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "አጽድቅ",
+        "om": "Mirkaneessi"
+      }
+    },
+    {
+      "key": "Approve and lock this row",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ይህን ረድፍ አጽድቅና ቆልፍ",
+        "om": "Tarree kana mirkaneessii cufi"
+      }
+    },
+    {
+      "key": "approved",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አጸደቀ",
+        "om": "mirkaneesse"
+      }
+    },
+    {
+      "key": "Approved",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ጸድቋል",
+        "om": "Mirkaneeffame"
+      }
+    },
+    {
+      "key": "Approved and frozen. Correcting it needs the “Edit past weeks” permission.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ጸድቆ ተቆልፏል። ለማስተካከል “ያለፉ ሳምንቶችን አርትዕ” ፈቃድ ያስፈልጋል።"
+      }
+    },
+    {
+      "key": "Approved and returned submissions stay listed here with who decided and when.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የጸደቁና የተመለሱ ማስረከቦች ከወሳኙና ከሰዓቱ ጋር እዚህ ይቀመጣሉ።",
+        "om": "Galchawwan mirkaneeffamanii fi deebi'an eenyu yeroo kamiin murteesse waliin asitti turu."
+      }
+    },
+    {
+      "key": "Approved value · saving sends it back to draft for review",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የጸደቀ እሴት · ማስቀመጥ እንደገና ረቂቅ አድርጎ ለግምገማ ይልካል"
+      }
+    },
+    {
+      "key": "Area",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ዘርፍ",
+        "om": "Bakka"
+      }
+    },
+    {
+      "key": "As it was deleted",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በተሰረዘ ጊዜ",
+        "om": "Akkaataa haqame"
+      }
+    },
+    {
+      "key": "Ask an administrator to unlock it if you cannot wait.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "መጠበቅ ካልቻሉ አስተዳዳሪው እንዲከፍተው ይጠይቁ።",
+        "om": "Yoo eeguu hin dandeenye bulchaa akka banaa godhu gaafadhu."
+      }
+    },
+    {
+      "key": "Assignments are hidden",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ምደባዎች ተደብቀዋል",
+        "om": "Ramaddiin dhokataa dha"
+      }
+    },
+    {
+      "key": "At risk",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "አደጋ ላይ",
+        "om": "Balaa irra"
+      }
+    },
+    {
+      "key": "At risk at or above",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "ከዚህ በላይ አደጋ ላይ"
+      }
+    },
+    {
+      "key": "At risk colour",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የአደጋ ላይ ቀለም",
+        "om": "Halluu \"balaa irra\""
+      }
+    },
+    {
+      "key": "At-risk floor (%)",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የአደጋ ላይ ወለል (%)",
+        "om": "Daangaa gadi \"balaa irra\" (%)"
+      }
+    },
+    {
+      "key": "At-risk percentage",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "የአደጋ ላይ መቶኛ"
+      }
+    },
+    {
+      "key": "Attempts left",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የቀሩ ሙከራዎች",
+        "om": "Yaalii hafe"
+      }
+    },
+    {
+      "key": "attempts left before the account locks.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ሙከራዎች ከመቆለፉ በፊት ቀርተዋል።"
+      }
+    },
+    {
+      "key": "Audit log",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "የምዝገባ መዝገብ",
+        "om": "Galmee sakatta'aa"
+      }
+    },
+    {
+      "key": "Audit rows are append-only. Every write endpoint records before and after values, so a change can always be explained.",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የምዝገባ ረድፎች ብቻ ይጨመራሉ። እያንዳንዱ የመፃፍ መንገድ የቀድሞውንና የአሁኑን እሴት ይይዛል።"
+      }
+    },
+    {
+      "key": "Audit trail of approvals and returns",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "የማጽደቅና የመመለስ ኦዲት መዝገብ"
+      }
+    },
+    {
+      "key": "auto",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "በራስሰር"
+      }
+    },
+    {
+      "key": "Bars, tables and the Excel file colour a percentage by these two numbers and these three colours.",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "አሞሌዎች፣ ሠንጠረዦችና የExcel ፋይል በመቶኛውን በእነዚህ ሁለት ቁጥሮችና በሦስቱ ቀለሞች ይቀላቅላሉ።"
+      }
+    },
+    {
+      "key": "Before",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በፊት",
+        "om": "Dura"
+      }
+    },
+    {
+      "key": "Before this day the week is upcoming: cells are visible but nobody can type in them.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ከዚህ ቀን በፊት ሳምንቱ ይቀርባል፦ ሴሎቹ ይታያሉ ግን ማንም ሊጽፍ አይችልም።"
+      }
+    },
+    {
+      "key": "Behind pace",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ከፍጥነት ወደኋላ"
+      }
+    },
+    {
+      "key": "Blank (configure rules from scratch)",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ባዶ (ፈቃዶችን ከባዶ ማዘጋጀት)",
+        "om": "Duwwaa (seera jalqaba irraa qindeessi)"
+      }
+    },
+    {
+      "key": "Blue",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ሰማያዊ"
+      }
+    },
+    {
+      "key": "Both cut-offs must be whole numbers from 0 to 100, with on-track above at-risk, and every colour a six-digit hex value.",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "ሁለቱም ገደቦች ከ0 እስከ 100 የሆኑ ሙሉ ቁጥሮች መሆን አለባቸው፤ የበትርፍ ጊዜ ገደብ ከአደጋ ላይ ገደብ በላይ ይሁን፣ እያንዳንዱም ቀለም ስድስት አሃዝ hex ይሁን።"
+      }
+    },
+    {
+      "key": "Browser",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አሳሽ",
+        "om": "Ashaarii"
+      }
+    },
+    {
+      "key": "Calendar rules",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የካላንደር ደንቦች"
+      }
+    },
+    {
+      "key": "Can decide",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ውሳኔ ይሰጣል",
+        "om": "Murteessuu danda'a"
+      }
+    },
+    {
+      "key": "Cancel",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሰርዝ",
+        "om": "Haqi"
+      }
+    },
+    {
+      "key": "Cannot delete this role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ይህን ሚና መሰረዝ አይቻልም",
+        "om": "Gahee kana haquu hin danda'u"
+      }
+    },
+    {
+      "key": "Capabilities",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ችሎታዎች",
+        "om": "Dandeettiiwwan"
+      }
+    },
+    {
+      "key": "Capabilities come from the server. The interface hides what you cannot do, and the API still enforces it on every request.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ችሎታዎች ከሰርቨር ይመጣሉ። ገጹ የማይፈቀደውን ይደብቃል፤ API በየጥያቄው ላይ ያስፈጽማል።"
+      }
+    },
+    {
+      "key": "Change",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ለውጥ",
+        "om": "Jijjiiri"
+      }
+    },
+    {
+      "key": "changed the access of",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መዳረሻን ቀይሯል",
+        "om": "argannoo isaa jijjiire"
+      }
+    },
+    {
+      "key": "changed the dates of",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ቀኖቹን ቀይሯል",
+        "om": "guyyaa isaa jijjiire"
+      }
+    },
+    {
+      "key": "changed the permissions of",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የፈቃድ ህጎችን ቀይሯል",
+        "om": "hayyama isaa jijjiire"
+      }
+    },
+    {
+      "key": "changes",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ለውጦች",
+        "om": "jijjiirama"
+      }
+    },
+    {
+      "key": "Changes are audited as a week lock event with the old and new dates. Extend a closing date to reopen a week that already passed.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ለውጦች እንደ ሳምንት መቆለፍ ክስተት ከቀድሞና ከአዲስ ቀኖች ጋር ይመዘገባሉ። ያለፈን ሳምንት ለመክፈት የመዝጊያ ቀኑን ያራዝሙ።"
+      }
+    },
+    {
+      "key": "Check the date: year-month-day, for example 2019-08-10.",
+      "context": "components/ui/calendar-date-field",
+      "copy": {
+        "am": "ቀኑን ያረጋግጡ፡ ዓመት-ወር-ቀን፤ ለምሳሌ 2019-08-10።"
+      }
+    },
+    {
+      "key": "Check the username and password and try again.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የተጠቃሚ ስሙንና የይለፍ ቃሉን ያረጋግጡና እንደገና ይሞክሩ።",
+        "om": "Maqaa fayyadamaa fi jecha darbii ilaaliitii irra deebi'ii yaali."
+      }
+    },
+    {
+      "key": "Checked",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ምልክት ተደርጓል",
+        "om": "Mallattoofame"
+      }
+    },
+    {
+      "key": "Checking the token against the API.",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ቶከኑን ከAPI ጋር በማረጋገጥ ላይ።"
+      }
+    },
+    {
+      "key": "Choose a role, an office and the clusters a person may reach. Cards turn amber until you save them.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሚና፣ ጽ/ቤትና ሰውው የሚደርስባቸውን ክላስተሮች ይምረጡ። እስኪያስቀምጡ ካርዶቹ ቢጫ ይሆናሉ።"
+      }
+    },
+    {
+      "key": "Choose a row on the left to edit it.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ለማርትዕ በግራ በኩል ረድፍ ይምረጡ።"
+      }
+    },
+    {
+      "key": "clean",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ንጹህ",
+        "om": "qulqulluu"
+      }
+    },
+    {
+      "key": "Clear",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አጽዳ",
+        "om": "Haqi"
+      }
+    },
+    {
+      "key": "Clear filters",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ማጣሪያዎችን አጽዳ",
+        "om": "Calaltuu haqi"
+      }
+    },
+    {
+      "key": "Clear search",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ፍለጋውን አጽዳ"
+      }
+    },
+    {
+      "key": "Close",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ዝጋ",
+        "om": "Cufi"
+      }
+    },
+    {
+      "key": "Close and lock",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "መዝጋትና መቆለፍ",
+        "om": "Cufii cufaa dhaabi"
+      }
+    },
+    {
+      "key": "Close this week early",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ይህን ሳምንት ቀደም ብሎ ዝጋ",
+        "om": "Torban kana duraan cufi"
+      }
+    },
+    {
+      "key": "closed",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ዘጋ",
+        "om": "cufame"
+      }
+    },
+    {
+      "key": "Closed",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ተዘግቷል",
+        "om": "Cufame"
+      }
+    },
+    {
+      "key": "Closes",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ይዘጋል",
+        "om": "Cufa"
+      }
+    },
+    {
+      "key": "Closing date",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "የመዝጊያ ቀን",
+        "om": "Guyyaa cufinsaa"
+      }
+    },
+    {
+      "key": "Closing date and deadline",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "የመዝጊያ ቀንና የመጨረሻ ጊዜ",
+        "om": "Guyyaa cufinsaa fi guyyaa dhumaa"
+      }
+    },
+    {
+      "key": "Closing stops the day after the range. Locking stops everyone immediately, including roles allowed to edit past weeks.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "መዝጋት ከቀን ክልሉ በኋላ ያቆማል። መቆለፍ ያለፉትን ሳምንታት ማስተካከል የተፈቀደላቸውን ጨምሮ ሁሉንም ወዲያውኑ ያቆማል።"
+      }
+    },
+    {
+      "key": "Cluster",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ክላስተር",
+        "om": "Kilastara"
+      }
+    },
+    {
+      "key": "Cluster access",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የክላስተር ተደራሽነት",
+        "om": "Argannoo kilastaraa"
+      }
+    },
+    {
+      "key": "Cluster breakdown",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የክላስተር ዝርዝር"
+      }
+    },
+    {
+      "key": "Cluster colour",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የክላስተር ቀለም"
+      }
+    },
+    {
+      "key": "Cluster name",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የክላስተር ስም",
+        "om": "Maqaa kilastaraa"
+      }
+    },
+    {
+      "key": "Cluster Name (Amharic)",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የክላስተር ስም (አማርኛ)",
+        "om": "Maqaa kilastaraa (Amaariffa)"
+      }
+    },
+    {
+      "key": "Cluster Name (English) *",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የክላስተር ስም (እንግሊዝኛ) *",
+        "om": "Maqaa kilastaraa (Ingiliffa) *"
+      }
+    },
+    {
+      "key": "Cluster progress",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "የክላስተር አፈጻጸም",
+        "om": "Adeemsa kilastaraa"
+      }
+    },
+    {
+      "key": "Cluster…",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ክላስተር…",
+        "om": "Kilastara…"
+      }
+    },
+    {
+      "key": "Clusters",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ክላስተሮች",
+        "om": "Kilastaroota"
+      }
+    },
+    {
+      "key": "Clusters group related offices together in the plan.",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ክላስተሮች ተዛማጅ ጽ/ቤቶችን በአንድነት ይመድባሉ።",
+        "om": "Kilastarootni waajjirootni walitti dhufeenya qaban karoora keessatti walitti qabu."
+      }
+    },
+    {
+      "key": "Code",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ኮድ"
+      }
+    },
+    {
+      "key": "Code · eg. G-WTR",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ኮድ · ምሳሌ G-WTR",
+        "om": "Koodii · fak. G-WTR"
+      }
+    },
+    {
+      "key": "Code · HECTARE",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ኮድ · HECTARE",
+        "om": "Koodii · HEKTARA"
+      }
+    },
+    {
+      "key": "Code · WTR",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ኮድ · WTR",
+        "om": "Koodii · WTR"
+      }
+    },
+    {
+      "key": "Code (optional)",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ኮድ (አማራጭ)",
+        "om": "Koodii (dirqama miti)"
+      }
+    },
+    {
+      "key": "Colour",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ቀለም",
+        "om": "Halluu"
+      }
+    },
+    {
+      "key": "Column widths that fit cluster, office and action names",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የክላስተር፣ የጽ/ቤትና የተግባር ስሞችን የሚይዙ የአምድ ስፋቶች"
+      }
+    },
+    {
+      "key": "Command palette",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "የትዕዛዝ ፓሌት"
+      }
+    },
+    {
+      "key": "Completion",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ማጠናቀቅ"
+      }
+    },
+    {
+      "key": "Completion by cluster for the selected weeks",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "በተመረጡት ሳምንታት በክላስተር የተጠናቀቀው"
+      }
+    },
+    {
+      "key": "Completion trend",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "የአፈጻጸም አዝማሚያ",
+        "om": "Adeemsa xumuraa"
+      }
+    },
+    {
+      "key": "Confirm delete",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አጥፋ",
+        "om": "Haqamuu mirkaneessi"
+      }
+    },
+    {
+      "key": "Connected to the Django API",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ከDjango API ጋር ተገናኝቷል"
+      }
+    },
+    {
+      "key": "Connecting to the API…",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ከAPI ጋር በመገናኘት ላይ…"
+      }
+    },
+    {
+      "key": "Continue execution",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "አፈጻጸሙን ቀጥል",
+        "om": "Raawwii itti fufi"
+      }
+    },
+    {
+      "key": "corrected",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አስተካከለ",
+        "om": "sirreesse"
+      }
+    },
+    {
+      "key": "Create a new cluster",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "አዲስ ክላስተር ፍጠር",
+        "om": "Kilastara haaraa uumi"
+      }
+    },
+    {
+      "key": "Create a new metric unit",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "አዲስ የመለኪያ አሃድ",
+        "om": "Safartuu haaraa uumi"
+      }
+    },
+    {
+      "key": "Create a role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና ፍጠር",
+        "om": "Gahee uumi"
+      }
+    },
+    {
+      "key": "Create an account and assign workspace role and scope.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "መለያ ይፍጠሩ እና ሚናና ወሰን ይመድቡ።",
+        "om": "Herrega uumii gahee fi daangaa hojii ramadi."
+      }
+    },
+    {
+      "key": "Create Cluster",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ክላስተር ፍጠር",
+        "om": "Kilastara uumi"
+      }
+    },
+    {
+      "key": "Create Metric",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "መለኪያ ፍጠር",
+        "om": "Safartuu uumi"
+      }
+    },
+    {
+      "key": "Create New Cluster",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "አዲስ ክላስተር ፍጠር",
+        "om": "Kilastara haaraa uumi"
+      }
+    },
+    {
+      "key": "Create New Metric Unit",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "አዲስ የመለኪያ አሃድ",
+        "om": "Safartuu haaraa uumi"
+      }
+    },
+    {
+      "key": "Create new role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አዲስ ሚና ፍጠር",
+        "om": "Gahee haaraa uumi"
+      }
+    },
+    {
+      "key": "Create role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና ፍጠር",
+        "om": "Gahee uumi"
+      }
+    },
+    {
+      "key": "Create user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተጠቃሚ ፍጠር",
+        "om": "Fayyadamaa uumi"
+      }
+    },
+    {
+      "key": "created",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ፈጠረ",
+        "om": "uume"
+      }
+    },
+    {
+      "key": "Created by",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የፈጠረው"
+      }
+    },
+    {
+      "key": "Created with",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተፈጠረበት",
+        "om": "Wanti uumame"
+      }
+    },
+    {
+      "key": "Creating…",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በመፍጠር ላይ…",
+        "om": "Uumaa jira…"
+      }
+    },
+    {
+      "key": "CSV",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "CSV"
+      }
+    },
+    {
+      "key": "Cumulative attainment per week against the quarter target",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "በሳምንት የተከፋፈለ አፈጻጸም ከሩብ ዓመቱ ዒላማ አንጻር"
+      }
+    },
+    {
+      "key": "Current",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የአሁን"
+      }
+    },
+    {
+      "key": "Current cycle",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "የአሁኑ ዑደት",
+        "om": "Marsaa ammaa"
+      }
+    },
+    {
+      "key": "current week",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የአሁኑ ሳምንት"
+      }
+    },
+    {
+      "key": "Custom role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ብጁ ሚና",
+        "om": "Gahee adda"
+      }
+    },
+    {
+      "key": "Cycle",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ዑደት",
+        "om": "Marsaa"
+      }
+    },
+    {
+      "key": "Dates",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ቀኖች",
+        "om": "Guyyoota"
+      }
+    },
+    {
+      "key": "Dates follow the Ethiopian calendar (ዓ.ም).",
+      "context": "lib/ethiopian",
+      "copy": {}
+    },
+    {
+      "key": "Dates follow the Ethiopian calendar (ዓ.ም). A week is edited as year-month-day in ዓ.ም, and the Gregorian date it maps to appears underneath.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ቀኖች በኢትዮጵያ ዘመን አቆጣጠር (ዓ.ም) ይታያሉ። ሳምንት ሲያርትዑ ዓመት-ወር-ቀን በዓ.ም ያስገቡ፤ የሚመጣው የግሪጎሪያን ቀን ከታች ይታያል።"
+      }
+    },
+    {
+      "key": "Day of that month, 1 to 30.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የዚያ ወር ቀን፣ ከ1 እስከ 30።"
+      }
+    },
+    {
+      "key": "Deactivate user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተጠቃሚ አቦዝን",
+        "om": "Fayyadamaa dhaabi"
+      }
+    },
+    {
+      "key": "deadline",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የመጨረሻ ጊዜ"
+      }
+    },
+    {
+      "key": "Deadline",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የመጨረሻ ቀን",
+        "om": "Guyyaa dhumaa"
+      }
+    },
+    {
+      "key": "Deadline hour",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የመጨረሻ ሰዓት",
+        "om": "Sa'aatii dhumaa"
+      }
+    },
+    {
+      "key": "Deadline time",
+      "context": "components/ui/calendar-date-field",
+      "copy": {
+        "am": "የመጨረሻ ሰዓት"
+      }
+    },
+    {
+      "key": "decisions",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ውሳኔዎች",
+        "om": "murtiiwwan"
+      }
+    },
+    {
+      "key": "Decisions are written to the audit log with the reviewer, timestamp and note.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ውሳኔዎች ከገምጋሚው፣ ከሰዓቱና ከማስታወሻው ጋር በምዝገባ ውስጥ ይፃፋሉ።"
+      }
+    },
+    {
+      "key": "Default",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ነባሪ",
+        "om": "Durtii"
+      }
+    },
+    {
+      "key": "Define a custom role with scoped permissions.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ብጁ ሚና ይፍጠሩና ፈቃዶቹን ያዘጋጁ።",
+        "om": "Gahee adda daangaa hayyamaa waliin ibsi."
+      }
+    },
+    {
+      "key": "Delete",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አጥፋ",
+        "om": "Haqi"
+      }
+    },
+    {
+      "key": "Delete account",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "መለያውን አጥፋ",
+        "om": "Herrega haqi"
+      }
+    },
+    {
+      "key": "Delete cluster",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ክላስተሩን አጥፋ",
+        "om": "Kilastara haqi"
+      }
+    },
+    {
+      "key": "Delete metric",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "መለኪያውን አጥፋ",
+        "om": "Safartuu haqi"
+      }
+    },
+    {
+      "key": "Delete office",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ጽ/ቤቱን አጥፋ",
+        "om": "Waajjira haqi"
+      }
+    },
+    {
+      "key": "Delete outcome",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ውጤቱን አጥፋ",
+        "om": "Kaayyoo haqi"
+      }
+    },
+    {
+      "key": "Delete Outcome",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ውጤቱን አጥፋ"
+      }
+    },
+    {
+      "key": "Delete role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና ሰርዝ",
+        "om": "Gahee haqi"
+      }
+    },
+    {
+      "key": "Delete this job",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ይህን ስራ አጥፋ"
+      }
+    },
+    {
+      "key": "Delete this office",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ይህን ጽ/ቤት አጥፋ"
+      }
+    },
+    {
+      "key": "Delete user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተጠቃሚ አጥፋ",
+        "om": "Fayyadamaa haqi"
+      }
+    },
+    {
+      "key": "Delete user account",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የተጠቃሚ መለያ ሰርዝ",
+        "om": "Herrega fayyadamaa haqi"
+      }
+    },
+    {
+      "key": "deleted",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አጠፋ",
+        "om": "haqe"
+      }
+    },
+    {
+      "key": "Deleting…",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በማጥፋት ላይ…",
+        "om": "Haqaa jira…"
+      }
+    },
+    {
+      "key": "Demo accounts — click to fill",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የናሙና መለያዎች — ለመሙላት ይጫኑ",
+        "om": "Herrega yaalii — guutuuf tuqi"
+      }
+    },
+    {
+      "key": "Describe responsibilities of this role…",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የዚህን ሚና ኃላፊነቶች ይግለጹ…",
+        "om": "Itti gaafatamummaa gahee kanaa ibsi…"
+      }
+    },
+    {
+      "key": "Description",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "መግለጫ",
+        "om": "Ibsa"
+      }
+    },
+    {
+      "key": "Discard",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ሰርዝ",
+        "om": "Tuffi"
+      }
+    },
+    {
+      "key": "Discard all",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉንም ጣል",
+        "om": "Hunda tuffi"
+      }
+    },
+    {
+      "key": "Discard this change",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ይህን ለውጥ ጣል",
+        "om": "Jijjiirama kana tuffi"
+      }
+    },
+    {
+      "key": "Dismiss",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ዝጋ"
+      }
+    },
+    {
+      "key": "Display Color Accent",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የቀለም መለያ",
+        "om": "Halluu agarsiisaa"
+      }
+    },
+    {
+      "key": "Display Label *",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የሚታይ ስም *",
+        "om": "Mallattoo agarsiisaa *"
+      }
+    },
+    {
+      "key": "distinct actors in this view",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዚህ እይታ የተለያዩ",
+        "om": "hojjattoota adda ta'an ilaalcha kana keessatti"
+      }
+    },
+    {
+      "key": "Done managing",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "አስተዳደር ተጠናቅቋል",
+        "om": "Bulchuu xumure"
+      }
+    },
+    {
+      "key": "Download CSV",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "CSV አውርድ"
+      }
+    },
+    {
+      "key": "Download Excel",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "Excel አውርድ"
+      }
+    },
+    {
+      "key": "Draft",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ረቂቅ",
+        "om": "Qophii"
+      }
+    },
+    {
+      "key": "Drafts in an open week become submissions with the author and time attached.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "በክፍት ሳምንት ውስጥ ያሉ ረቂቆች ከጸሐፊና ከሰዓት ጋር ማስረከብ ይሆናሉ።",
+        "om": "Qophiin torban banaa keessa jiru galchawwan ta'ee barreessaa fi yeroo waliin galmeeffama."
+      }
+    },
+    {
+      "key": "drafts in the open week",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ረቂቆች በክፍቱ ሳምንት",
+        "om": "qophiiwwan torban banaa keessatti"
+      }
+    },
+    {
+      "key": "e.g. Almaz Bekele",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ምሳሌ አልማዝ በቀለ"
+      }
+    },
+    {
+      "key": "e.g. almazb",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ምሳሌ almazb"
+      }
+    },
+    {
+      "key": "e.g. Planning Officer",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ምሳሌ የእቅድ ኦፊሰር"
+      }
+    },
+    {
+      "key": "Each card is one person. Change role, office or clusters, then save the card.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "እያንዳንዱ ካርድ አንድ ሰው ነው። ሚና፣ ጽ/ቤት ወይም ክላስተር ይቀይሩ፣ ከዚያ ካርዱን ያስቀምጡ።"
+      }
+    },
+    {
+      "key": "Edit",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አርትዕ",
+        "om": "Gulaali"
+      }
+    },
+    {
+      "key": "Edit goal details",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የግብ ዝርዝር አርትዕ",
+        "om": "Ibsa kaayyoo gulaali"
+      }
+    },
+    {
+      "key": "Edit mode active",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የማስተካከል ሁነታ ነቅቷል",
+        "om": "Haalli gulaalii sochii qaba"
+      }
+    },
+    {
+      "key": "Edit names, targets & metrics directly in the table. Use the + buttons in each cell to add offices, outcomes, and jobs.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ስሞችን፣ ዒላማዎችን እና መለኪያዎችን በቀጥታ በሰንጠረዡ ውስጥ ያርትዑ። ጽ/ቤቶችን፣ ግቦችን እና ስራዎችን ለመጨመር በየረድፉ ያሉትን የ+ ምልክቶች ይጠቀሙ።"
+      }
+    },
+    {
+      "key": "Edit Outcome / Goal",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ውጤት / ግብ አርትዕ",
+        "om": "Kaayyoo gulaali"
+      }
+    },
+    {
+      "key": "Edit role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና አርትዕ",
+        "om": "Gahee gulaali"
+      }
+    },
+    {
+      "key": "Edit role details",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የሚና መረጃዎችን አርትዕ",
+        "om": "Ibsa gahee gulaali"
+      }
+    },
+    {
+      "key": "Edit sub-city",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ክፍለ ከተማ አርትዕ"
+      }
+    },
+    {
+      "key": "Edit user",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተጠቃሚ አርትዕ",
+        "om": "Fayyadamaa gulaali"
+      }
+    },
+    {
+      "key": "Edit user details",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የተጠቃሚ መረጃ አርትዕ",
+        "om": "Ibsa fayyadamaa gulaali"
+      }
+    },
+    {
+      "key": "Edits stay in the browser until you save them.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ለውጦች እስኪያስቀምጡ በአሳሹ ውስጥ ይቆያሉ።"
+      }
+    },
+    {
+      "key": "eg. Infrastructure Cluster",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ምሳሌ የመሠረተ ልማት ክላስተር",
+        "om": "fak. Kilastara Bu'uuraa"
+      }
+    },
+    {
+      "key": "Email",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ኢሜይል",
+        "om": "Imeelii"
+      }
+    },
+    {
+      "key": "Enabled",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ነቅቷል",
+        "om": "Dandeessifame"
+      }
+    },
+    {
+      "key": "Ends",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ያበቃል",
+        "om": "Xumura"
+      }
+    },
+    {
+      "key": "English",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "እንግሊዝኛ"
+      }
+    },
+    {
+      "key": "Enter your username and password.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የተጠቃሚ ስምና የይለፍ ቃል ያስገቡ።",
+        "om": "Maqaa fayyadamaa fi jecha darbii galchi."
+      }
+    },
+    {
+      "key": "Entries",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ምዝገባዎች",
+        "om": "Seensa"
+      }
+    },
+    {
+      "key": "Entries are accepted until the closing date. The deadline is the hour offices should have submitted by.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ምዝገባ እስከ መዝጊያው ቀን ይቀበላል። የመጨረሻ ጊዜው ጽ/ቤቶች ማስረከብ ያለባቸው ሰዓት ነው።"
+      }
+    },
+    {
+      "key": "Ethiopian calendar month.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የኢትዮጵያ ዘመን አቆጣጠር ወር።"
+      }
+    },
+    {
+      "key": "Ethiopian date: year-month-day",
+      "context": "components/ui/calendar-date-field",
+      "copy": {
+        "am": "የኢትዮጵያ ቀን፡ ዓመት-ወር-ቀን"
+      }
+    },
+    {
+      "key": "Event",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ክስተት",
+        "om": "Taatee"
+      }
+    },
+    {
+      "key": "events",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ክስተቶች",
+        "om": "taateewwan"
+      }
+    },
+    {
+      "key": "Events per person",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ክስተቶች በአንድ ሰው",
+        "om": "Taateewwan nama tokkoon"
+      }
+    },
+    {
+      "key": "events since midnight",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ከእኩለ ሌሊት ወዲህ",
+        "om": "taateewwan halkan walakkaa irraa"
+      }
+    },
+    {
+      "key": "Every assignment is saved",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሁሉም ምደባ ተቀምጧል",
+        "om": "Ramaddiin hundi olkaa'ama"
+      }
+    },
+    {
+      "key": "Every bar is coloured by the same two cut-offs and the palette saved below: on track, at risk or lagging. The Excel file keeps the header frozen, sizes each column and paints the status cell with the same colours.",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "እያንዳንዱ አሞሌ በአንድ ደንብና ከታች በተቀመጠው ቀለም መሰረት ይቀለማል፡ በትርፍ ጊዜ፣ አደጋ ላይ ወይም ወደኋላ። የExcel ፋይሉ ራስጌውን በመያዝ እያንዳንዱን አምድ ያስተካክላል፤ የሁኔታ ሴሉንም በእነዚህ ቀለሞች ይቀባል።"
+      }
+    },
+    {
+      "key": "Every cluster, office and plan belongs to one sub-city. Onboard a new one here; the rest of the workspace keeps working the same way.",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "እያንዳንዱ ክላስተር፣ ጽ/ቤትና እቅድ የአንድ ክፍለ ከተማ ነው። አዲሱን ከዚህ ይክፈቱ፤ ሌላው የስራ ቦታ እንዳለ ይቀጥላል።"
+      }
+    },
+    {
+      "key": "Every fiscal year with its quarters. The one whose dates cover today is the one the workspace reports against — it changes by itself when the next quarter opens — and the quarter waiting to be added sits above.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሁሉም የበጀት ዓመት ከሩብ ዓመቶቹ ጋር። ቀናቱ ዛሬን የሚሸፍነው ሩብ ዓመት የስራ ቦታው የሚመርኩበት ነው፤ ቀጣዩ ሩብ ዓመት ሲከፈት በራሱ ይቀየራል። ሊጨመር የሚጠበቀው ከላይ ይታያል።"
+      }
+    },
+    {
+      "key": "Every menu item is granted by a role rule, not by a flag.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "እያንዳንዱ ምናሌ በሚና ደንብ ይሰጣል።",
+        "om": "Wantaan baafataa hundi seera gaheetiin kenname, mallattoon miti."
+      }
+    },
+    {
+      "key": "Every office inside the filters, with its own colour band",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "በማጣሪያዎቹ ውስጥ ያሉ ጽ/ቤቶች ከራሳቸው ቀለም ጋር"
+      }
+    },
+    {
+      "key": "Every sub-city",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሁሉም ክፍለ ከተማ"
+      }
+    },
+    {
+      "key": "Every week of the cycle with the date it opens, the date it closes and the deadline the offices work to.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "በዑደቱ ውስጥ ያሉ ሁሉም ሳምንታት ከመክፈቻ፣ ከመዝጊያና ጽ/ቤቶች ከሚሰሩበት የመጨረሻ ጊዜ ጋር።"
+      }
+    },
+    {
+      "key": "Everyone",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሁሉም",
+        "om": "Hunda"
+      }
+    },
+    {
+      "key": "Everything on screen is saved.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በስክሪኑ ላይ ያለው ሁሉ ተቀምጧል።",
+        "om": "Wanti screen irra jiru hundi olkaa'ameera."
+      }
+    },
+    {
+      "key": "Everything reviewed",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ሁሉም ተገምግሟል"
+      }
+    },
+    {
+      "key": "Everything saved",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ሁሉም ተቀምጧል",
+        "om": "Hundi olkaa'ame"
+      }
+    },
+    {
+      "key": "Excel",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "Excel"
+      }
+    },
+    {
+      "key": "Explain the variance…",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ልዩነቱን ያብራሩ…",
+        "om": "Garaagarummaa ibsi…"
+      }
+    },
+    {
+      "key": "Export",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ማውጣት"
+      }
+    },
+    {
+      "key": "Export CSV",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "CSV አውርድ",
+        "om": "CSV baasi"
+      }
+    },
+    {
+      "key": "Failed sign-ins",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ያልተሳኩ መግቢያዎች",
+        "om": "Seensa hin milkoofne"
+      }
+    },
+    {
+      "key": "failed to sign in",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መግባት አልቻለም",
+        "om": "seenuu hin dandeenye"
+      }
+    },
+    {
+      "key": "Falls back to English",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ወደ እንግሊዝኛ ይመለሳል"
+      }
+    },
+    {
+      "key": "Field",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መስክ",
+        "om": "Dirree"
+      }
+    },
+    {
+      "key": "Filter",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አጣራ",
+        "om": "Calaltuu"
+      }
+    },
+    {
+      "key": "filtered",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተጣራ",
+        "om": "calalame"
+      }
+    },
+    {
+      "key": "Find a person",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሰው ይፈልጉ"
+      }
+    },
+    {
+      "key": "Find a person…",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሰው ይፈልጉ…",
+        "om": "Nama barbaadi…"
+      }
+    },
+    {
+      "key": "Find a role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና ይፈልጉ"
+      }
+    },
+    {
+      "key": "Find a role…",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚና ይፈልጉ…",
+        "om": "Gahee barbaadi…"
+      }
+    },
+    {
+      "key": "Find an action",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ተግባር ይፈልጉ"
+      }
+    },
+    {
+      "key": "Find an action…",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ተግባር ይፈልጉ…",
+        "om": "Gocha barbaadi…"
+      }
+    },
+    {
+      "key": "Finished",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ተጠናቋል"
+      }
+    },
+    {
+      "key": "Fiscal calendar · years, quarters, rules",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የበጀት ካላንደር · ዓመታት፣ ሩብ ዓመታት፣ ደንቦች"
+      }
+    },
+    {
+      "key": "Fiscal year",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የበጀት ዓመት",
+        "om": "Waggaa baajataa"
+      }
+    },
+    {
+      "key": "Fiscal year opening day",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የበጀት ዓመት መክፈቻ ቀን"
+      }
+    },
+    {
+      "key": "Fiscal year opening month",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የበጀት ዓመት መክፈቻ ወር"
+      }
+    },
+    {
+      "key": "Four is the usual split; a plan can run 1 to 6.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "አራት የተለመደ ክፍፍል ነው፤ እቅድ ከ1 እስከ 6 ሊሆን ይችላል።"
+      }
+    },
+    {
+      "key": "From",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ከ"
+      }
+    },
+    {
+      "key": "Frozen header with the week dates on a second line",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የሳምንት ቀኖችን በሁለተኛ መስመር የያዘ የተጣበቀ ራስጌ"
+      }
+    },
+    {
+      "key": "Full name",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሙሉ ስም",
+        "om": "Maqaa guutuu"
+      }
+    },
+    {
+      "key": "Full name *",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሙሉ ስም *",
+        "om": "Maqaa guutuu *"
+      }
+    },
+    {
+      "key": "Generate",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "አመነጭ",
+        "om": "Uumi"
+      }
+    },
+    {
+      "key": "Go to",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ሂድ ወደ"
+      }
+    },
+    {
+      "key": "Goal",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ግብ",
+        "om": "Kaayyoo"
+      }
+    },
+    {
+      "key": "Goal health",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "የግብ ሁኔታ"
+      }
+    },
+    {
+      "key": "Grant all",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሁሉንም ስጥ",
+        "om": "Hunda kenni"
+      }
+    },
+    {
+      "key": "Grant every action at full scope",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሁሉንም ተግባራት በሙሉ ወሰን ስጥ"
+      }
+    },
+    {
+      "key": "Grant permission",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ፈቃድ ስጥ",
+        "om": "Hayyama kenni"
+      }
+    },
+    {
+      "key": "Grant this whole area",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ይህን ክፍል በሙሉ ስጥ",
+        "om": "Bakka kana guutuu kenni"
+      }
+    },
+    {
+      "key": "granted",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ተሰጥቷል",
+        "om": "kenname"
+      }
+    },
+    {
+      "key": "Height is the volume of the week, colour is the completion so far.",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ቁመቱ የሳምንቱ መጠን ነው፤ ቀለሙ እስከዚህ ድረስ የተጠናቀቀውን ያሳያል።"
+      }
+    },
+    {
+      "key": "Hidden",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ተደብቋል"
+      }
+    },
+    {
+      "key": "Hour the weekly deadline falls on",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሳምንታዊው የመጨረሻ ጊዜ የሚወድቅበት ሰዓት"
+      }
+    },
+    {
+      "key": "How to request access",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "እንዴት ፈቃድ መጠየቅ ይቻላል",
+        "om": "Akkaataa argannoo gaafachuu"
+      }
+    },
+    {
+      "key": "Ideal pace",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ተገቢ ፍጥነት"
+      }
+    },
+    {
+      "key": "Immutable by design",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በንድፈ ሀሳብ የማይለወጥ",
+        "om": "Akkaataa uumaan hin jijjiiramu"
+      }
+    },
+    {
+      "key": "In review",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "በግምገማ",
+        "om": "Gamaggama keessa"
+      }
+    },
+    {
+      "key": "In use",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "በአገልግሎት"
+      }
+    },
+    {
+      "key": "Inactive",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የቦዘነ",
+        "om": "Sochii hin qabu"
+      }
+    },
+    {
+      "key": "Initials",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ምህጻረ ቃል",
+        "om": "Qubee jalqabaa"
+      }
+    },
+    {
+      "key": "Initials (max 4)",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ምህጻረ ቃል (እስከ 4)",
+        "om": "Qubee jalqabaa (hangafaa 4)"
+      }
+    },
+    {
+      "key": "Inspect",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ተመልከት"
+      }
+    },
+    {
+      "key": "IP address",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የአይፒ አድራሻ",
+        "om": "Teessoo IP"
+      }
+    },
+    {
+      "key": "Job",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ስራ",
+        "om": "Hojii"
+      }
+    },
+    {
+      "key": "Job / Action to do *",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የሚሰራ ስራ *",
+        "om": "Hojii / Gocha raawwatamu *"
+      }
+    },
+    {
+      "key": "Job to do",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የሚሰራ ስራ"
+      }
+    },
+    {
+      "key": "jobs",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ስራዎች",
+        "om": "hojiiwwan"
+      }
+    },
+    {
+      "key": "Jobs inside",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የውስጥ ስራዎች",
+        "om": "Hojiiwwan keessatti argaman"
+      }
+    },
+    {
+      "key": "Jump to a section, action or office…",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ወደ ክፍል፣ ተግባር ወይም ጽ/ቤት ዝለል…"
+      }
+    },
+    {
+      "key": "Jump to the open week",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ወደ ክፍቱ ሳምንት ሂድ",
+        "om": "Torban banaatti darbi"
+      }
+    },
+    {
+      "key": "just now",
+      "context": "pages/audit-page",
+      "copy": {}
+    },
+    {
+      "key": "Label",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መለያ"
+      }
+    },
+    {
+      "key": "Label · Hectares",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ስም · Hectares",
+        "om": "Mallattoo · Heektaara"
+      }
+    },
+    {
+      "key": "Lagging",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ወደኋላ",
+        "om": "Duubatti hafe"
+      }
+    },
+    {
+      "key": "Lagging colour",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የወደኋላ ቀለም",
+        "om": "Halluu \"duubatti hafe\""
+      }
+    },
+    {
+      "key": "Language",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋ",
+        "om": "Afaan"
+      }
+    },
+    {
+      "key": "Languages",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋዎች"
+      }
+    },
+    {
+      "key": "Last 24 hours",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ያለፉት 24 ሰዓት",
+        "om": "Sa'aatii 24 darban"
+      }
+    },
+    {
+      "key": "Last 30 days",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ያለፉት 30 ቀናት",
+        "om": "Guyyoota 30 darban"
+      }
+    },
+    {
+      "key": "Last 7 days",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ያለፉት 7 ቀናት",
+        "om": "Guyyoota 7 darban"
+      }
+    },
+    {
+      "key": "Latest (most recent week value)",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የቅርብ ጊዜ (የመጨረሻው ሳምንት ዋጋ)",
+        "om": "Haaraa (gatii torban dhiyeenyaa)"
+      }
+    },
+    {
+      "key": "Leave blank to keep current password",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የአሁኑን የይለፍ ቃል ለማቆየት ባዶ ይተዉት",
+        "om": "Jecha darbii ammaa eeguuf duwwaa dhiisi"
+      }
+    },
+    {
+      "key": "Loading languages…",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋዎች በመጫን ላይ…"
+      }
+    },
+    {
+      "key": "Loading the rules…",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ደንቦቹ በመጫን ላይ…"
+      }
+    },
+    {
+      "key": "Loading the workspace…",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "የስራ ቦታው በመጫን ላይ…"
+      }
+    },
+    {
+      "key": "Lock",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ቆልፍ",
+        "om": "Cufaa"
+      }
+    },
+    {
+      "key": "Lock stops every role",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "መቆለፍ ሁሉንም ሚናዎች ያቆማል",
+        "om": "Cufaan gahee hunda dhaaba"
+      }
+    },
+    {
+      "key": "locked",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ቆለፈ",
+        "om": "cufameera"
+      }
+    },
+    {
+      "key": "Locked",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተቆልፏል",
+        "om": "Cufameera"
+      }
+    },
+    {
+      "key": "Locked after too many wrong passwords. Unlocking clears the wait.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ብዙ የተሳሳቱ መግቢያ ቃላት ስለተሞከሩ ተቆልፏል። መክፈት የመጠበቂያ ጊዜውን ያስወግዳል።",
+        "om": "Jecha darbii dogoggoraa hedduu booda cufame. Banuun yeroo eeguu haqa."
+      }
+    },
+    {
+      "key": "Make default",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ነባሪ አድርግ"
+      }
+    },
+    {
+      "key": "Manage in place",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "በዚህ ላይ አስተዳድር",
+        "om": "Achumaan bulchi"
+      }
+    },
+    {
+      "key": "matching the current filters",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ከአሁኑ ማጣሪያ ጋር የሚዛመዱ",
+        "om": "calaltuu ammaa waliin wal simu"
+      }
+    },
+    {
+      "key": "members",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አባላት",
+        "om": "miseensota"
+      }
+    },
+    {
+      "key": "Members",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አባላት"
+      }
+    },
+    {
+      "key": "Metric",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "መለኪያ",
+        "om": "Safartuu"
+      }
+    },
+    {
+      "key": "Metric code",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የመለኪያ ኮድ"
+      }
+    },
+    {
+      "key": "Metric Code *",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የመለኪያ ኮድ *",
+        "om": "Koodii safartuu *"
+      }
+    },
+    {
+      "key": "Metric label",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የመለኪያ ስም"
+      }
+    },
+    {
+      "key": "Metric symbol",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የመለኪያ ምልክት"
+      }
+    },
+    {
+      "key": "minutes",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ደቂቃ",
+        "om": "daqiiqaa"
+      }
+    },
+    {
+      "key": "Missing",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "የጎደሉ"
+      }
+    },
+    {
+      "key": "Month",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ወር",
+        "om": "Ji'a"
+      }
+    },
+    {
+      "key": "Most active",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በጣም ንቁ",
+        "om": "Baay'ee socho'aa"
+      }
+    },
+    {
+      "key": "My cluster",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የእኔ ክላስተር",
+        "om": "Kilastara koo"
+      }
+    },
+    {
+      "key": "My office",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የእኔ ጽ/ቤት",
+        "om": "Waajjira koo"
+      }
+    },
+    {
+      "key": "Name",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ስም",
+        "om": "Maqaa"
+      }
+    },
+    {
+      "key": "Name (English)",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ስም (እንግሊዝኛ)"
+      }
+    },
+    {
+      "key": "Names save on blur, in place. Everything you change is written to the audit log.",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ስሞች ወዲያውኑ ይቀመጣሉ። የሚቀይሩት ሁሉ በምዝገባ ይመዘገባል።"
+      }
+    },
+    {
+      "key": "Native name",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "የአፍ መፍቻ ስም",
+        "om": "Maqaa afaanichaatiin"
+      }
+    },
+    {
+      "key": "Needs attention",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ትኩረት የሚፈልጉ",
+        "om": "Xiyyeeffannoo barbaada"
+      }
+    },
+    {
+      "key": "New cluster",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "አዲስ ክላስተር",
+        "om": "Kilastara haaraa"
+      }
+    },
+    {
+      "key": "New metric",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "አዲስ መለኪያ",
+        "om": "Safartuu haaraa"
+      }
+    },
+    {
+      "key": "New metrics appear in unit selectors across all jobs.",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "አዳዲስ መለኪያዎች በሁሉም ስራዎች የመለኪያ መምረጫ ውስጥ ይታያሉ።",
+        "om": "Safartuun haaraan filannoo safartuu hojii hunda keessatti mul'ata."
+      }
+    },
+    {
+      "key": "New Office in",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "አዲስ ጽ/ቤት በ",
+        "om": "Waajjira haaraa keessatti"
+      }
+    },
+    {
+      "key": "New Outcome for",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "አዲስ ውጤት ለ",
+        "om": "Kaayyoo haaraa kan"
+      }
+    },
+    {
+      "key": "New role",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "አዲስ ሚና",
+        "om": "Gahee haaraa"
+      }
+    },
+    {
+      "key": "Next page",
+      "context": "components/ui/pagination",
+      "copy": {
+        "am": "ቀጣይ ገጽ",
+        "om": "Fuula itti aanu"
+      }
+    },
+    {
+      "key": "Next quarter",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የሚቀጥለው ሩብ ዓመት"
+      }
+    },
+    {
+      "key": "No",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አይ",
+        "om": "Lakki"
+      }
+    },
+    {
+      "key": "No action matches that search.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ከፍለጋው ጋር የሚዛመድ ተግባር የለም።",
+        "om": "Barbaachisni sun gocha kamiyyuu waliin hin simu."
+      }
+    },
+    {
+      "key": "No actions match this view. Adjust the filters.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "በዚህ እይታ ምንም ተግባር አልተገኘም።",
+        "om": "Ilaalcha kanaan gochi hin simu. Calaltuu sirreessi."
+      }
+    },
+    {
+      "key": "No actions planned yet.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ምንም ተግባር አልተያዘም።",
+        "om": "Ammaaf gochi hin karoorfamne."
+      }
+    },
+    {
+      "key": "No actions under this outcome yet.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "በዚህ ውጤት ስር ምንም ተግባር የለም።",
+        "om": "Kaayyoo kana jalatti gochi hin jiru."
+      }
+    },
+    {
+      "key": "No clusters yet",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ክላስተር የለም",
+        "om": "Ammaaf kilastarri hin jiru"
+      }
+    },
+    {
+      "key": "No decisions recorded yet",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "እስካሁን የተመዘገበ ውሳኔ የለም",
+        "om": "Ammaaf murtiin hin galmeeffamne"
+      }
+    },
+    {
+      "key": "No decisions yet. Approved and returned submissions will be listed here.",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "እስካሁን ውሳኔ የለም። የጸደቁና የተመለሱ ጥያቄዎች እዚህ ይዘረዘራሉ።"
+      }
+    },
+    {
+      "key": "No fiscal year yet",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "እስካሁን ምንም የበጀት ዓመት የለም"
+      }
+    },
+    {
+      "key": "No office",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ጽ/ቤት የለም",
+        "om": "Waajjira hin jiru"
+      }
+    },
+    {
+      "key": "No office lands in this band for the selected weeks.",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "በተመረጡት ሳምንታት በዚህ ሁኔታ ውስጥ የሚገኝ ጽ/ቤት የለም።"
+      }
+    },
+    {
+      "key": "No offices in this cluster yet.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "በዚህ ክላስተር ውስጥ እስካሁን ጽ/ቤት የለም።",
+        "om": "Kilastara kana keessa ammaaf waajjirri hin jiru."
+      }
+    },
+    {
+      "key": "No pages are granted to this account yet.",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ለዚህ መለያ እስካሁን ምንም ገጽ አልተሰጠም።"
+      }
+    },
+    {
+      "key": "No pages granted",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ምንም ገጽ አልተሰጠም"
+      }
+    },
+    {
+      "key": "No person matches these filters.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ከማጣሪያዎቹ ጋር የሚዛመድ ሰው የለም።"
+      }
+    },
+    {
+      "key": "No quarter in this year yet. Add the next one above and it lands here.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "በዚህ ዓመት እስካሁን ሩብ ዓመት የለም። በላይ የሚቀጥለውን ይጨምሩ፤ እዚህ ይመዘገባል።"
+      }
+    },
+    {
+      "key": "No role",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ሚና የለም",
+        "om": "Gahee hin jiru"
+      }
+    },
+    {
+      "key": "No role matches that search.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ከፍለጋው ጋር የሚዛመድ ሚና የለም።",
+        "om": "Barbaachisni sun gahee waliin hin simu."
+      }
+    },
+    {
+      "key": "No roles are visible to your account.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በመለያዎ የሚታዩ ሚናዎች የሉም።",
+        "om": "Herrega keetiif gaheen mul'atu hin jiru."
+      }
+    },
+    {
+      "key": "No row matches this filter.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ከዚህ ማጣሪያ ጋር የሚስማማ ረድፍ የለም።"
+      }
+    },
+    {
+      "key": "No specific office (Bureau level)",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የተለየ ጽ/ቤት የለም (ቢሮ ደረጃ)",
+        "om": "Waajjira murtaa'e hin jiru (sadarkaa biiroo)"
+      }
+    },
+    {
+      "key": "No sub-city is visible to this account.",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ለዚህ መለያ የሚታይ ክፍለ ከተማ የለም።"
+      }
+    },
+    {
+      "key": "No writes in this window.",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዚህ ጊዜ ውስጥ ማሻሻያ የለም።",
+        "om": "Yeroo kana keessatti barreeffamni hin jiru."
+      }
+    },
+    {
+      "key": "Nobody acted in this window.",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዚህ ጊዜ ውስጥ የተግባር ባለቤት የለም።",
+        "om": "Yeroo kana keessatti namni hojii hin hojjetne."
+      }
+    },
+    {
+      "key": "Nobody can edit it now.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ማንም ማስተካከል አይችልም።",
+        "om": "Amma namni kamiyyuu gulaaluu hin danda'u."
+      }
+    },
+    {
+      "key": "Not granted",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "አልተሰጠም",
+        "om": "Hin kennamne"
+      }
+    },
+    {
+      "key": "Not synced yet",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "እስካሁን አልተመሳሰለም"
+      }
+    },
+    {
+      "key": "Not translated yet",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ገና አልተተረጎመም"
+      }
+    },
+    {
+      "key": "note",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ማስታወሻ",
+        "om": "yaadannoo"
+      }
+    },
+    {
+      "key": "Note",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ማስታወሻ",
+        "om": "Yaadannoo"
+      }
+    },
+    {
+      "key": "Nothing changed.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ምንም አልተቀየረም።",
+        "om": "Homtuu hin jijjiiramne."
+      }
+    },
+    {
+      "key": "Nothing is waiting for review",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ለግምገማ የሚጠብቅ የለም",
+        "om": "Wanti gamaggama eegu hin jiru"
+      }
+    },
+    {
+      "key": "Nothing matches these filters. Widen the window or clear the search.",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ከዚህ ማጣሪያ ጋር የሚዛመድ ነገር የለም። ጊዜውን ያስፋፉ ወይም ፍለጋውን ያጽዱ።"
+      }
+    },
+    {
+      "key": "Now reads",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አሁን ያነብባል",
+        "om": "Amma akkana jedha"
+      }
+    },
+    {
+      "key": "of",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ከ",
+        "om": "keessaa"
+      }
+    },
+    {
+      "key": "of the quarter plan",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ከሩብ ዓመት ዕቅድ",
+        "om": "karoora kurmaanaa keessaa"
+      }
+    },
+    {
+      "key": "Office",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ጽ/ቤት",
+        "om": "Waajjira"
+      }
+    },
+    {
+      "key": "Office cluster",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የጽ/ቤት ክላስተር"
+      }
+    },
+    {
+      "key": "Office code",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የጽ/ቤት ኮድ"
+      }
+    },
+    {
+      "key": "Office filter",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የጽ/ቤት ማጣሪያ",
+        "om": "Calaltuu waajjiraa"
+      }
+    },
+    {
+      "key": "Office name",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የጽ/ቤት ስም",
+        "om": "Maqaa waajjiraa"
+      }
+    },
+    {
+      "key": "Office Name (Amharic)",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የጽ/ቤት ስም (አማርኛ)",
+        "om": "Maqaa waajjiraa (Amaariffa)"
+      }
+    },
+    {
+      "key": "Office Name (English) *",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የጽ/ቤት ስም (እንግሊዝኛ) *",
+        "om": "Maqaa waajjiraa (Ingiliffa) *"
+      }
+    },
+    {
+      "key": "Office progress",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የጽ/ቤት እድገት"
+      }
+    },
+    {
+      "key": "Office status",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የጽ/ቤት ሁኔታ"
+      }
+    },
+    {
+      "key": "Office…",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ጽ/ቤት…",
+        "om": "Waajjira…"
+      }
+    },
+    {
+      "key": "office(s)",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ጽ/ቤት(ዎች)",
+        "om": "waajjira(oota)"
+      }
+    },
+    {
+      "key": "offices",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ጽ/ቤቶች",
+        "om": "waajjirootni"
+      }
+    },
+    {
+      "key": "On pace",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "በፍጥነት ላይ"
+      }
+    },
+    {
+      "key": "On track",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "በርቀት",
+        "om": "Karaa irra"
+      }
+    },
+    {
+      "key": "On track at or above",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "ከዚህ በላይ በትርፍ ጊዜ"
+      }
+    },
+    {
+      "key": "On track colour",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የበመንገድ ላይ ቀለም",
+        "om": "Halluu \"karaa irra\""
+      }
+    },
+    {
+      "key": "On-track floor (%)",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የበመንገድ ላይ ወለል (%)",
+        "om": "Daangaa gadi \"karaa irra\" (%)"
+      }
+    },
+    {
+      "key": "On-track percentage",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "የበትርፍ ጊዜ መቶኛ"
+      }
+    },
+    {
+      "key": "One open week at a time",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "በአንድ ጊዜ አንድ ክፍት ሳምንት",
+        "om": "Yeroo tokko torban banaa tokko"
+      }
+    },
+    {
+      "key": "One rule book for the whole workspace. Saved rules decide the quarter you add next.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ለመላው የስራ ቦታ አንድ የደንብ መጽሐፍ። የተቀመጡት ደንቦች በሚቀጥለው የሚጨምሩትን ሩብ ዓመት ይወስናሉ።"
+      }
+    },
+    {
+      "key": "One setting for the whole workspace.",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "ለመላው የስራ ቦታ አንድ ቅንብር።"
+      }
+    },
+    {
+      "key": "One workspace for the 90-day cycle: plans, weekly actuals, approvals and access — scoped by role, closed by the calendar.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "አንድ የስራ ቦታ ለ90 ቀን ዑደት፡ ዕቅዶች፣ ሳምንታዊ አፈጻጸም፣ ማጽደቅ እና ፈቃድ — በሚና የተወሰነ፣ በቀን መቁጠሪያ የሚዘጋ።"
+      }
+    },
+    {
+      "key": "Only a role that exports the report and updates the plan can change these numbers and colours.",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "እነዚህን ቁጥሮችና ቀለሞች ማሻሻል የሚችለው ሪፖርቱን የሚያወጣና እቅዱን የሚያሻሽል ሚና ብቻ ነው።"
+      }
+    },
+    {
+      "key": "Only me",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "እኔ ብቻ",
+        "om": "Ana qofa"
+      }
+    },
+    {
+      "key": "Only offices inside your scope appear, so you never review outside your responsibility.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "በእርስዎ ክልል ውስጥ ያሉ ጽ/ቤቶች ብቻ ይታያሉ።",
+        "om": "Waajjirootni daangaa kee keessa jiran qofa mul'atu, kanaaf itti gaafatamummaa kee ala hin gamaggamtu."
+      }
+    },
+    {
+      "key": "Only the account that created a role can change it. Copy its rules into a role of your own instead.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚናን ማሻሻል የሚችለው የፈጠረው መለያ ብቻ ነው። በምትኩ ደንቦቹን ወደ ራስዎ ሚና ይቅዱ።"
+      }
+    },
+    {
+      "key": "Open a new sub-city and keep every cluster, plan and person inside its own container.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "አዲስ ክፍለ ከተማ ይክፈቱ፤ እያንዳንዱ ክላስተር፣ እቅድና ሰው በራሱ መያዣ ውስጥ ይቆያል።"
+      }
+    },
+    {
+      "key": "Open early",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ቀደም ብሎ ክፈት",
+        "om": "Dursee bani"
+      }
+    },
+    {
+      "key": "Open now",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "አሁን ክፍት",
+        "om": "Amma banaa"
+      }
+    },
+    {
+      "key": "Open the first fiscal year",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የመጀመሪያውን የበጀት ዓመት ክፈት"
+      }
+    },
+    {
+      "key": "Open the grid",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ፍርግርጉን ክፈት"
+      }
+    },
+    {
+      "key": "Open the queue",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ወረፋውን ክፈት"
+      }
+    },
+    {
+      "key": "Open this week early",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ይህን ሳምንት ቀደም ብሎ ክፈት",
+        "om": "Torban kana dursee bani"
+      }
+    },
+    {
+      "key": "Opened early",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ቀድሞ ተከፍቷል"
+      }
+    },
+    {
+      "key": "opened early for input",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ቀደም ብሎ ለግቤት ተከፍቷል",
+        "om": "galchaaf dursee baname"
+      }
+    },
+    {
+      "key": "opened for reporting",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ለሪፖርት ከፍቷል",
+        "om": "gabaasaaf bane"
+      }
+    },
+    {
+      "key": "Opening date",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "የመክፈቻ ቀን",
+        "om": "Guyyaa baninsaa"
+      }
+    },
+    {
+      "key": "Opening day",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የመክፈቻ ቀን"
+      }
+    },
+    {
+      "key": "Opens",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ይከፈታል",
+        "om": "Bana"
+      }
+    },
+    {
+      "key": "Optional: select clusters for scoped roles like Cluster coordinator.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "አማራጭ፡ ለክላስተር አስተባባሪ የመሳሰሉ ሚናዎች ክላስተሮችን ይምረጡ።"
+      }
+    },
+    {
+      "key": "Order",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ቅደም ተከተል",
+        "om": "Tartiiba"
+      }
+    },
+    {
+      "key": "Outcome",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ውጤት",
+        "om": "Kaayyoo"
+      }
+    },
+    {
+      "key": "Outcome / Goal",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ውጤት / ግብ",
+        "om": "Kaayyoo"
+      }
+    },
+    {
+      "key": "Outcome / Goal title",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የውጤት / የግብ ስም",
+        "om": "Mata duree kaayyoo"
+      }
+    },
+    {
+      "key": "Outcome code",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የውጤት ኮድ"
+      }
+    },
+    {
+      "key": "Outcome title",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የውጤት ስም"
+      }
+    },
+    {
+      "key": "Outcome Title (Amharic)",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የውጤት ስም (አማርኛ)",
+        "om": "Mata duree kaayyoo (Amaariffa)"
+      }
+    },
+    {
+      "key": "Outcome Title (English)",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የውጤት ስም (እንግሊዝኛ)",
+        "om": "Mata duree kaayyoo (Ingiliffa)"
+      }
+    },
+    {
+      "key": "Outcome Title (English) *",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የውጤት ስም (እንግሊዝኛ) *",
+        "om": "Mata duree kaayyoo (Ingiliffa) *"
+      }
+    },
+    {
+      "key": "Outcome title…",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የውጤት ስም…",
+        "om": "Mata duree kaayyoo…"
+      }
+    },
+    {
+      "key": "Outcomes inside",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የውስጥ ውጤቶች",
+        "om": "Kaayyoo keessatti argaman"
+      }
+    },
+    {
+      "key": "Overall",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "አጠቃላይ",
+        "om": "Waliigala"
+      }
+    },
+    {
+      "key": "Overview",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "አጠቃላይ እይታ",
+        "om": "Ilaalcha waliigalaa"
+      }
+    },
+    {
+      "key": "Pace forecast",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የፍጥነት ትንበያ",
+        "om": "Tilmaama saffisaa"
+      }
+    },
+    {
+      "key": "Page",
+      "context": "components/ui/pagination",
+      "copy": {
+        "am": "ገጽ",
+        "om": "Fuula"
+      }
+    },
+    {
+      "key": "Pagination",
+      "context": "components/ui/pagination",
+      "copy": {
+        "am": "የገጽ መቆጣጠሪያ",
+        "om": "Fuula fuulaan"
+      }
+    },
+    {
+      "key": "Password",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የይለፍ ቃል",
+        "om": "Jecha darbii"
+      }
+    },
+    {
+      "key": "Password *",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የይለፍ ቃል *",
+        "om": "Jecha darbii *"
+      }
+    },
+    {
+      "key": "Password for every demo account is",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የሁሉም የናሙና መለያ የይለፍ ቃል",
+        "om": "Jechi darbii herrega yaalii hundaa"
+      }
+    },
+    {
+      "key": "Password replaced",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የይለፍ ቃል ተቀይሯል",
+        "om": "Jechi darbii jijjiirame"
+      }
+    },
+    {
+      "key": "people",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሰዎች"
+      }
+    },
+    {
+      "key": "People",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሰዎች",
+        "om": "Namoota"
+      }
+    },
+    {
+      "key": "People & assignments",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሰዎች እና ምደባዎች",
+        "om": "Namoota fi ramaddii"
+      }
+    },
+    {
+      "key": "People involved",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተሳተፉ ሰዎች",
+        "om": "Namoota hirmaatan"
+      }
+    },
+    {
+      "key": "permission areas",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የፈቃድ ክፍሎች",
+        "om": "bakkeewwan hayyamaa"
+      }
+    },
+    {
+      "key": "Permission rules",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የፈቃድ ደንቦች",
+        "om": "Seerota hayyamaa"
+      }
+    },
+    {
+      "key": "Permission-based pages",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "በፈቃድ ላይ የተመሰረቱ ገጾች",
+        "om": "Fuulota hayyama irratti hundaa'an"
+      }
+    },
+    {
+      "key": "Permissions that moved",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተንቀሳቀሱ ፈቃዶች",
+        "om": "Hayyamni jijjiirame"
+      }
+    },
+    {
+      "key": "Person",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሰው",
+        "om": "Nama"
+      }
+    },
+    {
+      "key": "Pick a language and a table, then choose a row to translate. The tick shows what is already done.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋና ሠንጠረዥ ይምረጡ፣ ከዚያ ለመተርጎም ረድፍ ይምረጡ። የተሠራውን ምልክቱ ያሳያል።"
+      }
+    },
+    {
+      "key": "Pick a role on the left, then set how far each action reaches.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "በግራ በኩል ሚና ይምረጡ፣ ከዚያ የእያንዳንዱን ተግባር ወሰን ያዘጋጁ።"
+      }
+    },
+    {
+      "key": "Planning & weekly execution",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ዕቅድ እና ሳምንታዊ አፈጻጸም",
+        "om": "Karoora fi raawwii torbanii"
+      }
+    },
+    {
+      "key": "Planning workspace",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "የእቅድ መስሪያ ቦታ"
+      }
+    },
+    {
+      "key": "Press Enter to save. Clearing the box removes the translation and the row falls back to English.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ለማስቀመጥ Enter ይጫኑ። ሳጥኑን ባዶ ማድረግ ትርጉሙን ያስወግዳል፤ ረድፉም ወደ እንግሊዝኛ ይመለሳል።"
+      }
+    },
+    {
+      "key": "Previous page",
+      "context": "components/ui/pagination",
+      "copy": {
+        "am": "ያለፈው ገጽ",
+        "om": "Fuula duraa"
+      }
+    },
+    {
+      "key": "Previous week",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ያለፈው ሳምንት",
+        "om": "Torban duraa"
+      }
+    },
+    {
+      "key": "Quarter",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሩብ ዓመት",
+        "om": "Kurmaana"
+      }
+    },
+    {
+      "key": "Quarter Aggregation Type",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የሩብ ዓመት ድምር ስሌት አይነት",
+        "om": "Gosa walitti qabaa kurmaanaa"
+      }
+    },
+    {
+      "key": "Quarter completion",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "የሩብ ዓመት ማጠናቀቅ"
+      }
+    },
+    {
+      "key": "Quarter plan",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የሩብ ዓመት ዕቅድ",
+        "om": "Karoora kurmaanaa"
+      }
+    },
+    {
+      "key": "Quarter target",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የሩብ ዓመት ዒላማ"
+      }
+    },
+    {
+      "key": "Quarters & years",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሩብ ዓመታት እና ዓመታት"
+      }
+    },
+    {
+      "key": "Quarters per fiscal year",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "በበጀት ዓመት ሩብ ዓመታት"
+      }
+    },
+    {
+      "key": "Quarters per year",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዓመት ሩብ ዓመታት",
+        "om": "Kurmaana waggaa tokkoon"
+      }
+    },
+    {
+      "key": "Read only",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ለንባብ ብቻ",
+        "om": "Dubbisuu qofa"
+      }
+    },
+    {
+      "key": "Reading only: changing these rules needs the update capability on the planning calendar.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ማንበብ ብቻ፦ እነዚህን ደንቦች ለመቀየር በእቅድ ካላንደር ላይ የማሻሻያ ችሎታ ያስፈልጋል።"
+      }
+    },
+    {
+      "key": "Reading the queue…",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ወረፋውን በማንበብ ላይ…",
+        "om": "Tarreeffama dubbisaa jira…"
+      }
+    },
+    {
+      "key": "Reading the trail…",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መዝገቡን በማንበብ ላይ…",
+        "om": "Galmee dubbisaa jira…"
+      }
+    },
+    {
+      "key": "Reason for returning",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የመመለሻ ምክንያት",
+        "om": "Sababa deebisuu"
+      }
+    },
+    {
+      "key": "Recent decisions",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "የቅርብ ጊዜ ውሳኔዎች",
+        "om": "Murtiiwwan dhiyeenyaa"
+      }
+    },
+    {
+      "key": "Record the open week and review the closed ones. Weeks follow the months: each new one joins the grid on its month’s first day.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ክፍት የሆነውን ሳምንት ይመዝግቡ፤ የተዘጉትንም ይገምግሙ። ሳምንታት ወራቱን ይከተላሉ፤ እያንዳንዱ አዲስ ሳምንት በወሩ የመጀመሪያ ቀን ወደ ሰንጠረዡ ይገባል።"
+      }
+    },
+    {
+      "key": "Recorded",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተመዘገበው",
+        "om": "Galmeeffame"
+      }
+    },
+    {
+      "key": "Recorded events",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተመዘገቡ ክስተቶች",
+        "om": "Taateewwan galmeeffaman"
+      }
+    },
+    {
+      "key": "Refresh",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "አድስ",
+        "om": "Haaromsi"
+      }
+    },
+    {
+      "key": "Regional Planning Bureau",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የክልል ዕቅድ ቢሮ",
+        "om": "Biiroo Karoora Naannoo"
+      }
+    },
+    {
+      "key": "Register a language and translate the names this workspace stores.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ቋንቋ ይመዝግቡ እና ይህ የስራ ቦታ የሚያከማቻቸውን ስሞች ይተርጉሙ።"
+      }
+    },
+    {
+      "key": "Register a language, then translate the names this office uses. English stays the fallback for anything not translated.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋ ይመዝግቡ፣ ከዚያ ይህ ጽ/ቤት የሚጠቀምባቸውን ስሞች ይተርጉሙ። ያልተተረጎመው ነገር በእንግሊዝኛ ይቀራል።"
+      }
+    },
+    {
+      "key": "Remove",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "አስወግድ"
+      }
+    },
+    {
+      "key": "Remove sub-city",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "ክፍለ ከተማ አጥፋ"
+      }
+    },
+    {
+      "key": "Reopen",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "እንደገና ክፈት",
+        "om": "Irra deebi'ii bani"
+      }
+    },
+    {
+      "key": "Reopen this week for input",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ይህን ሳምንት ለግቤት እንደገና ክፈት",
+        "om": "Torban kana galchaaaf irra deebi'ii bani"
+      }
+    },
+    {
+      "key": "reopened",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "እንደገና ከፈተ",
+        "om": "irra deebi'ee bane"
+      }
+    },
+    {
+      "key": "reopened for input",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ለግቤት እንደገና ተከፍቷል",
+        "om": "galchaaf irra deebi'ame baname"
+      }
+    },
+    {
+      "key": "Report on this",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "በዚህ ላይ ሪፖርት አድርግ"
+      }
+    },
+    {
+      "key": "Report period end",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የሪፖርት ጊዜ ማብቂያ"
+      }
+    },
+    {
+      "key": "Report period start",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የሪፖርት ጊዜ መጀመሪያ"
+      }
+    },
+    {
+      "key": "Reported",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የተዘገበ",
+        "om": "Gabaafame"
+      }
+    },
+    {
+      "key": "Reported so far",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "እስካሁን የተመዘገበ",
+        "om": "Hanga ammaatti gabaafame"
+      }
+    },
+    {
+      "key": "Reported value",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተመዘገበ እሴት",
+        "om": "Gatii gabaafame"
+      }
+    },
+    {
+      "key": "Reporting calendar · opens, closes, locks",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "የሪፖርት ካላንደር · መክፈቻ፣ መዝጊያ፣ መቆለፊያ",
+        "om": "Kaleendarii gabaasaa · banuu, cufuu, cufaa"
+      }
+    },
+    {
+      "key": "Reporting weeks",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "የሪፖርት ሳምንታት",
+        "om": "Torbanoota gabaasaa"
+      }
+    },
+    {
+      "key": "Reports & export",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ሪፖርቶች እና ማውጣት",
+        "om": "Gabaasa fi baasii"
+      }
+    },
+    {
+      "key": "Reset",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ቀልብስ",
+        "om": "Irra deebi'ii qindeessi"
+      }
+    },
+    {
+      "key": "Reset password",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የይለፍ ቃል ቀይር",
+        "om": "Jecha darbii haaromsi"
+      }
+    },
+    {
+      "key": "Restoring your session…",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ክፍለ ጊዜዎን በመመለስ ላይ…"
+      }
+    },
+    {
+      "key": "Return",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "መልስ",
+        "om": "Deebisi"
+      }
+    },
+    {
+      "key": "Return the dashboard to this quarter, which covers today",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ዳሽቦርዱን ዛሬን ወደሚሸፍነው ወደዚህ ሩብ ዓመት መልስ"
+      }
+    },
+    {
+      "key": "returned",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መለሰ",
+        "om": "deebise"
+      }
+    },
+    {
+      "key": "Returned",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ተመልሷል",
+        "om": "Deebi'e"
+      }
+    },
+    {
+      "key": "Review queue",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የግምገማ ወረፋ",
+        "om": "Tarreeffama gamaggamaa"
+      }
+    },
+    {
+      "key": "Reviewer note",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "የገምጋሚ ማስታወሻ",
+        "om": "Yaadannoo gamaggamaa"
+      }
+    },
+    {
+      "key": "Revoke every rule",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሁሉንም ደንቦች አንሳ"
+      }
+    },
+    {
+      "key": "Revoke permission",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ፈቃዱን አንሳ",
+        "om": "Hayyama haqi"
+      }
+    },
+    {
+      "key": "Revoke this whole area",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ይህን ክፍል በሙሉ አንሳ",
+        "om": "Bakka kana guutuu haqi"
+      }
+    },
+    {
+      "key": "Role",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሚና",
+        "om": "Gahee"
+      }
+    },
+    {
+      "key": "Role *",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሚና *",
+        "om": "Gahee *"
+      }
+    },
+    {
+      "key": "Role name (Amharic)",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የሚና ስም (አማርኛ)",
+        "om": "Maqaa gahee (Amaariffa)"
+      }
+    },
+    {
+      "key": "Role name (English) *",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የሚና ስም (እንግሊዝኛ) *",
+        "om": "Maqaa gahee (Ingiliffa) *"
+      }
+    },
+    {
+      "key": "roles",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚናዎች",
+        "om": "gaheewwan"
+      }
+    },
+    {
+      "key": "Roles",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሚናዎች"
+      }
+    },
+    {
+      "key": "Roles & access",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ሚና እና ፈቃድ",
+        "om": "Gahee fi hayyama"
+      }
+    },
+    {
+      "key": "Roles and access",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ሚና እና ፈቃድ"
+      }
+    },
+    {
+      "key": "Roles you can reshape",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ሊቀየሩ የሚችሉ ሚናዎች",
+        "om": "Gaheewwan jijjiiruu dandeessu"
+      }
+    },
+    {
+      "key": "Rows",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ረድፎች"
+      }
+    },
+    {
+      "key": "Rows in this save",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዚህ ማስቀመጥ ውስጥ ያሉ ረድፎች",
+        "om": "Tarreeffama olkaa'ina kana keessaa"
+      }
+    },
+    {
+      "key": "rules",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ደንቦች",
+        "om": "seerota"
+      }
+    },
+    {
+      "key": "rules granted",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ደንቦች ተሰጥተዋል"
+      }
+    },
+    {
+      "key": "Rules granted",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የተሰጡ ደንቦች",
+        "om": "Seerota kenname"
+      }
+    },
+    {
+      "key": "Save",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "አስቀምጥ",
+        "om": "Olkaa'i"
+      }
+    },
+    {
+      "key": "Save changes",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ለውጦችን አስቀምጥ",
+        "om": "Jijjiirama olkaa'i"
+      }
+    },
+    {
+      "key": "Save Changes",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ለውጦችን መዝግብ"
+      }
+    },
+    {
+      "key": "Save rules",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ደንቦችን አስቀምጥ",
+        "om": "Seerota olkaa'i"
+      }
+    },
+    {
+      "key": "Save thresholds",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "ገደቦቹን አስቀምጥ"
+      }
+    },
+    {
+      "key": "Save translation",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ትርጉም አስቀምጥ"
+      }
+    },
+    {
+      "key": "Saved",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ተቀምጧል",
+        "om": "Olkaa'ame"
+      }
+    },
+    {
+      "key": "Saved for this language",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ለዚህ ቋንቋ ተቀምጧል"
+      }
+    },
+    {
+      "key": "Saved, but no stored value changed.",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ተቀምጧል፣ ነገር ግን የተቀመጠ እሴት አልተቀየረም።",
+        "om": "Olkaa'ame, garuu gatii olkaa'ame hin jijjiiramne."
+      }
+    },
+    {
+      "key": "Saving replaces the assignment set of each changed person.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ማስቀመጥ የተቀየረውን ሰው ምደባ ስብስብ ይተካል።"
+      }
+    },
+    {
+      "key": "Saving…",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በማስቀመጥ…",
+        "om": "Olkaa'aa jira…"
+      }
+    },
+    {
+      "key": "Scope",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ወሰን",
+        "om": "Daangaa"
+      }
+    },
+    {
+      "key": "Scope each action to all clusters, a cluster or one office.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "እያንዳንዱን ተግባር በሁሉም ክላስተር፣ በአንድ ክላስተር ወይም በአንድ ጽ/ቤት ይወስኑ።",
+        "om": "Gocha tokkoon tokkoon kilastaroota hunda, kilastara tokko ykn waajjira tokkotti daangessi."
+      }
+    },
+    {
+      "key": "Search actions, offices…",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ተግባራትን ይፈልጉ…",
+        "om": "Gochaawwan, waajjirootni barbaadi…"
+      }
+    },
+    {
+      "key": "Search people, offices, records…",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሰዎችን፣ ጽ/ቤቶችን፣ መዝገቦችን ይፈልጉ…",
+        "om": "Namoota, waajjirootni, galmee barbaadi…"
+      }
+    },
+    {
+      "key": "Search plans",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ዕቅዶችን ፈልግ"
+      }
+    },
+    {
+      "key": "Search plans…",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ዕቅዶችን ይፈልጉ…",
+        "om": "Karoora barbaadi…"
+      }
+    },
+    {
+      "key": "Search report",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ሪፖርት ፈልግ"
+      }
+    },
+    {
+      "key": "Search rows",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ረድፎችን ፈልግ"
+      }
+    },
+    {
+      "key": "Search rows…",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ረድፎችን ፈልግ…"
+      }
+    },
+    {
+      "key": "Search the audit log",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የምዝገባ መዝገቡን ፈልግ"
+      }
+    },
+    {
+      "key": "Search to narrow the report",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ሪፖርቱን ለማጠበብ ይፈልጉ"
+      }
+    },
+    {
+      "key": "Search workspace",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "የስራ ቦታ ፈልግ"
+      }
+    },
+    {
+      "key": "Section",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ክፍል"
+      }
+    },
+    {
+      "key": "seed accounts",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የናሙና መለያዎች",
+        "om": "herrega seed"
+      }
+    },
+    {
+      "key": "Select a role…",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሚና ይምረጡ…",
+        "om": "Gahee filadhu…"
+      }
+    },
+    {
+      "key": "Select a sub-city…",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ክፍለ ከተማ ይምረጡ…"
+      }
+    },
+    {
+      "key": "Send back",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "መልስ",
+        "om": "Deebisi"
+      }
+    },
+    {
+      "key": "Send it back with a reason",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ከምክንያት ጋር መልስ",
+        "om": "Sababa waliin deebisi"
+      }
+    },
+    {
+      "key": "shown",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ታይቷል",
+        "om": "agarsiifame"
+      }
+    },
+    {
+      "key": "Sign in",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ይግቡ",
+        "om": "Seeni"
+      }
+    },
+    {
+      "key": "Sign out",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ውውጣ",
+        "om": "Ba'i"
+      }
+    },
+    {
+      "key": "Sign-in failed. Check the credentials and that the API is running.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "መግባት አልተቻለም። መለያዎቹንና API መስራቱን ያረጋግጡ።",
+        "om": "Seenuun hin milkoofne. Herrega ilaaliitii API akka hojjetu mirkaneessi."
+      }
+    },
+    {
+      "key": "signed in",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ገባ",
+        "om": "seene"
+      }
+    },
+    {
+      "key": "Signed in as",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የገቡበት ሚና",
+        "om": "Akka seenaniitti"
+      }
+    },
+    {
+      "key": "signed out",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ወጣ",
+        "om": "bahe"
+      }
+    },
+    {
+      "key": "Signing in…",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "በመግባት ላይ…",
+        "om": "Seenaa jira…"
+      }
+    },
+    {
+      "key": "Source name",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "የመጀመሪያው ስም"
+      }
+    },
+    {
+      "key": "Start reporting on this quarter before its first week opens; the calendar takes over again when it ends",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የመጀመሪያ ሳምንቱ ከመከፈቱ በፊት በዚህ ሩብ ዓመት ላይ ሪፖርት ይጀምሩ፤ ሲያልቅ ካላንደሩ እንደገና ይረከበዋል"
+      }
+    },
+    {
+      "key": "Starting permissions",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የመነሻ ፈቃዶች",
+        "om": "Hayyama jalqabaa"
+      }
+    },
+    {
+      "key": "Starts",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ይጀምራል",
+        "om": "Jalqaba"
+      }
+    },
+    {
+      "key": "State",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ሁኔታ",
+        "om": "Haala"
+      }
+    },
+    {
+      "key": "Status",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ሁኔታ"
+      }
+    },
+    {
+      "key": "Status column painted with the colours set below",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የሁኔታ አምድ ከታች በተቀመጡት ቀለሞች ይቀለማል"
+      }
+    },
+    {
+      "key": "Status thresholds",
+      "context": "components/settings/report-settings",
+      "copy": {
+        "am": "የሁኔታ ገደቦች"
+      }
+    },
+    {
+      "key": "Sub-cities",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ክፍለ ከተማዎች"
+      }
+    },
+    {
+      "key": "Sub-city",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ክፍለ ከተማ"
+      }
+    },
+    {
+      "key": "Sub-city *",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ክፍለ ከተማ *"
+      }
+    },
+    {
+      "key": "Sub-city containers",
+      "context": "components/access/subcity-settings",
+      "copy": {
+        "am": "የክፍለ ከተማ መያዣዎች"
+      }
+    },
+    {
+      "key": "submission",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ማስረከብ",
+        "om": "galcha"
+      }
+    },
+    {
+      "key": "submissions",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ማስረከቦች",
+        "om": "galchawwan"
+      }
+    },
+    {
+      "key": "Submissions to review",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ለግምገማ የቀረቡ"
+      }
+    },
+    {
+      "key": "submitted",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አስረከበ",
+        "om": "galche"
+      }
+    },
+    {
+      "key": "Submitted by",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ያስረከበው",
+        "om": "Kan galche"
+      }
+    },
+    {
+      "key": "Submitted weekly updates appear here the moment an office sends them.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ጽ/ቤት ሲያስረክብ ሳምንታዊ ማስረከቦች እዚህ ይታያሉ።",
+        "om": "Gooroo torbanii galchaman yeroo waajjirri ergu battalumatti asitti mul'atu."
+      }
+    },
+    {
+      "key": "Sum (running cumulative total)",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ድምር (የሳምንታት ድምር)",
+        "om": "Ida'ama (walumaagalatti ida'amaa)"
+      }
+    },
+    {
+      "key": "Super admin",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሱፐር አስተዳዳሪ"
+      }
+    },
+    {
+      "key": "Super administrator",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ዋና አስተዳዳሪ",
+        "om": "Bulchaa ol'aanaa"
+      }
+    },
+    {
+      "key": "superuser",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ልዩ ተጠቃሚ",
+        "om": "fayyadamaa ol'aanaa"
+      }
+    },
+    {
+      "key": "Superuser · every capability",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ልዩ ተጠቃሚ · ሁሉም ችሎታ",
+        "om": "Fayyadamaa ol'aanaa · dandeettii hunda"
+      }
+    },
+    {
+      "key": "Switch the workspace to it",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የስራ ቦታውን ወደሱ ቀይር"
+      }
+    },
+    {
+      "key": "Symbol",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ምልክት",
+        "om": "Mallattoo"
+      }
+    },
+    {
+      "key": "Symbol · ha",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ምልክት · ha",
+        "om": "Mallattoo · ha"
+      }
+    },
+    {
+      "key": "Symbol / Abbreviation",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ምልክት / አህጽሮተ ቃል",
+        "om": "Mallattoo / Gabaajee"
+      }
+    },
+    {
+      "key": "Table",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ሠንጠረዥ",
+        "om": "Gabatee"
+      }
+    },
+    {
+      "key": "Target",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ዒላማ",
+        "om": "Galma"
+      }
+    },
+    {
+      "key": "Target office",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ዒላማ ጽ/ቤት"
+      }
+    },
+    {
+      "key": "Teal",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ቱል"
+      }
+    },
+    {
+      "key": "Tenant-wide · every cluster and office",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ለሁሉም ክላስተርና ጽ/ቤት"
+      }
+    },
+    {
+      "key": "Tenant-wide · every sub-city",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በሁሉም ክፍለ ከተማ"
+      }
+    },
+    {
+      "key": "Tenant-wide (no container)",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ለጠቅላላ ክልል (መያዣ የለም)"
+      }
+    },
+    {
+      "key": "Text",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ጽሑፍ",
+        "om": "Barruu"
+      }
+    },
+    {
+      "key": "That change was rejected.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ይህ ለውጥ ተከልክሏል።",
+        "om": "Jijjiiramni sun hin fudhatamne."
+      }
+    },
+    {
+      "key": "the calendar rules",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የቀን መቁጠሪያ ህጎች",
+        "om": "seera kaleendarii"
+      }
+    },
+    {
+      "key": "The calendar rules were saved.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የካላንደሩ ደንቦች ተቀምጠዋል።"
+      }
+    },
+    {
+      "key": "The closing date cannot be before the opening date.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "የመዝጊያው ቀን ከመክፈቻው ቀን ማነስ አይችልም።",
+        "om": "Guyyaan cufinsaa guyyaa baninsaa dura ta'uu hin danda'u."
+      }
+    },
+    {
+      "key": "The container this person works in. Signing them in narrows every screen to its clusters and offices.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ይህ ሰው የሚሰራበት መያዣ። ሲገቡ ሁሉም ገጽ በዚህ ክፍለ ከተማ ክላስተሮችና ጽ/ቤቶች ላይ ይገደባል።"
+      }
+    },
+    {
+      "key": "The file mirrors the filters above, from the date range to the office status.",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ፋይሉ ከላይ ያሉትን ማጣሪያዎች ያንጸባርቃል፣ ከቀን ክልሉ እስከ ጽ/ቤት ሁኔታ።"
+      }
+    },
+    {
+      "key": "The hour a week closes for submission on its last day.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሳምንት በመጨረሻው ቀን ለማስረከብ የሚዘጋበት ሰዓት።"
+      }
+    },
+    {
+      "key": "The language could not be added.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ቋንቋውን መጨመር አልተቻለም።"
+      }
+    },
+    {
+      "key": "The month runs 1–12, the day 1–30, quarters 1–6 and the hour 0–23.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ወሩ 1–12፣ ቀኑ 1–30፣ ሩብ ዓመታት 1–6፣ ሰዓቱ 0–23 ነው።"
+      }
+    },
+    {
+      "key": "The office can no longer edit the row. The decision, reviewer and time go to the audit log.",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ጽ/ቤቱ ረድፉን ማርትዕ አይችልም። ውሳኔው፣ ገምጋሚውና ሰዓቱ በምዝገባ ውስጥ ይቀመጣሉ።",
+        "om": "Waajjirri tarree kana ammas gulaaluu hin danda'u. Murtiin, gamaggamaan fi yeroon galmee sakatta'aatti deemu."
+      }
+    },
+    {
+      "key": "The quarter could not be added.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሩብ ዓመቱ ሊጨመር አልቻለም።"
+      }
+    },
+    {
+      "key": "The quarter could not be opened.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሩብ ዓመቱ ሊከፈት አልቻለም።"
+      }
+    },
+    {
+      "key": "The queue could not be loaded.",
+      "context": "pages/approvals-page",
+      "copy": {}
+    },
+    {
+      "key": "The rules could not be saved.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ደንቦቹ ሊቀመጡ አልቻሉም።"
+      }
+    },
+    {
+      "key": "the status thresholds",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የሁኔታ ገደቦች",
+        "om": "daangaa haalaa"
+      }
+    },
+    {
+      "key": "The translation could not be saved.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ትርጉሙን ማስቀመጥ አልተቻለም።"
+      }
+    },
+    {
+      "key": "The week could not be saved.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ሳምንቱ ሊቀመጥ አልቻለም።",
+        "om": "Torban sun olkaa'amuu hin dandeenye."
+      }
+    },
+    {
+      "key": "The year could not be opened.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ዓመቱ ሊከፈት አልቻለም።"
+      }
+    },
+    {
+      "key": "This account is locked after too many wrong passwords.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ብዙ የተሳሳቱ መግቢያ ቃላት ስለተሞከሩ ይህ መለያ ተቆልፏል።",
+        "om": "Herregaan kun jecha darbii dogoggoraa hedduu booda cufameera."
+      }
+    },
+    {
+      "key": "This is the role you hold",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ይህ እርስዎ የያዙት ሚና ነው"
+      }
+    },
+    {
+      "key": "Thresholds saved. Bars, tables and exports now use them.",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ገደቦቹ ተቀምጠዋል። አሞሌዎች፣ ሠንጠረዦችና ማውጣቶች አሁን እነሱን ይጠቀማሉ።"
+      }
+    },
+    {
+      "key": "Timeline",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የጊዜ መስመር",
+        "om": "Sirna yeroo"
+      }
+    },
+    {
+      "key": "Title",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ርዕስ"
+      }
+    },
+    {
+      "key": "To",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "እስከ"
+      }
+    },
+    {
+      "key": "Today",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ዛሬ",
+        "om": "Har'a"
+      }
+    },
+    {
+      "key": "Toggle all",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ሁሉንም ቀይር",
+        "om": "Hunda jijjiiri"
+      }
+    },
+    {
+      "key": "Token authenticated · Django + PostgreSQL",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "በቶከን የተረጋገጠ · Django + PostgreSQL",
+        "om": "Tokeniin mirkanaa'e · Django + PostgreSQL"
+      }
+    },
+    {
+      "key": "Translate names",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ስሞችን ተርጉም"
+      }
+    },
+    {
+      "key": "translated",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ተተርጉሟል"
+      }
+    },
+    {
+      "key": "Translation",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ትርጉም"
+      }
+    },
+    {
+      "key": "Translation saved.",
+      "context": "components/settings/language-settings",
+      "copy": {
+        "am": "ትርጉሙ ተቀምጧል።"
+      }
+    },
+    {
+      "key": "Try again in",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "እንደገና ይሞክሩ በ",
+        "om": "Irra deebi'ii yaali"
+      }
+    },
+    {
+      "key": "Unit",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መለኪያ",
+        "om": "Safartuu"
+      }
+    },
+    {
+      "key": "unknown",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ያልታወቀ",
+        "om": "hin beekamu"
+      }
+    },
+    {
+      "key": "Unlock",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ክፈት",
+        "om": "Bani"
+      }
+    },
+    {
+      "key": "Unlock account",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "መለያ ክፈት",
+        "om": "Herrega bani"
+      }
+    },
+    {
+      "key": "unlocked",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መቆለፍ ከፈተ",
+        "om": "baname"
+      }
+    },
+    {
+      "key": "Unlocks in (minutes)",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በደቂቃ ውስጥ ይከፈታል",
+        "om": "Daqiiqaa keessatti bana"
+      }
+    },
+    {
+      "key": "unsaved cells",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ያልተቀመጡ ሕዋሳት",
+        "om": "saanduqoota hin olkaa'amne"
+      }
+    },
+    {
+      "key": "Unsaved changes on this role.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "በዚህ ሚና ላይ ያልተቀመጡ ለውጦች አሉ።",
+        "om": "Gahee kana irratti jijjiiramni hin olkaa'amne jira."
+      }
+    },
+    {
+      "key": "Upcoming",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ይቀርባል",
+        "om": "Dhufaa jira"
+      }
+    },
+    {
+      "key": "updated",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ቀይሯል",
+        "om": "haaromfame"
+      }
+    },
+    {
+      "key": "Use the account your administrator assigned to you.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "አስተዳዳሪዎ የመደበልዎን መለያ ይጠቀሙ።",
+        "om": "Herrega bulchaan kee siif kenne fayyadami."
+      }
+    },
+    {
+      "key": "Username",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የመግቢያ ስም",
+        "om": "Maqaa fayyadamaa"
+      }
+    },
+    {
+      "key": "Username *",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የተጠቃሚ ስም *",
+        "om": "Maqaa fayyadamaa *"
+      }
+    },
+    {
+      "key": "Value",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "እሴት",
+        "om": "Gatii"
+      }
+    },
+    {
+      "key": "Viewing scope",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "የእይታ ወሰን",
+        "om": "Daangaa ilaaluu"
+      }
+    },
+    {
+      "key": "Violet",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "ሐምራዊ"
+      }
+    },
+    {
+      "key": "Waiting",
+      "context": "pages/approvals-page",
+      "copy": {
+        "om": "Eegaa jira"
+      }
+    },
+    {
+      "key": "Waiting for review. Correcting it needs the “Edit past weeks” permission.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ለግምገማ በመጠበቅ ላይ። ለማስተካከል “ያለፉ ሳምንቶችን አርትዕ” ፈቃድ ያስፈልጋል።"
+      }
+    },
+    {
+      "key": "Waiting for you",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ይጠብቃሉ",
+        "om": "Si eegaa jira"
+      }
+    },
+    {
+      "key": "was locked out",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "መቆለፍ ላይ ደርሷል",
+        "om": "cufame"
+      }
+    },
+    {
+      "key": "watch",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ትኩረት",
+        "om": "ilaali"
+      }
+    },
+    {
+      "key": "week",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ሳምንት",
+        "om": "torban"
+      }
+    },
+    {
+      "key": "Week",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ሳምንት",
+        "om": "Torban"
+      }
+    },
+    {
+      "key": "Week 1 of every month opens on its first day, so a quarter that opens on Hamle 1 starts its first week on Hamle 1.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "የየወሩ ሳምንት 1 በወሩ የመጀመሪያ ቀን ይከፈታል፤ ሃምሌ 1 ቀን የሚከፈት ሩብ ዓመት የመጀመሪያ ሳምንቱን በሃምሌ 1 ይጀምራል።"
+      }
+    },
+    {
+      "key": "Week cells filled",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "የተሞሉ ሳምንታዊ ሴሎች"
+      }
+    },
+    {
+      "key": "Weekly deadline",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሳምንታዊ የመጨረሻ ጊዜ"
+      }
+    },
+    {
+      "key": "weekly entries recorded",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ሳምንታዊ ምዝገባዎች",
+        "om": "galmeewwan torbanii galmeeffaman"
+      }
+    },
+    {
+      "key": "Weekly execution",
+      "context": "components/shell/command-palette",
+      "copy": {
+        "am": "ሳምንታዊ አፈጻጸም",
+        "om": "Raawwii torbanii"
+      }
+    },
+    {
+      "key": "Weekly input",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሳምንታዊ ምዝገባ",
+        "om": "Galcha torbanii"
+      }
+    },
+    {
+      "key": "Weekly volume",
+      "context": "pages/reports-page",
+      "copy": {
+        "am": "ሳምንታዊ መጠን"
+      }
+    },
+    {
+      "key": "weeks",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ሳምንታት",
+        "om": "torbanoota"
+      }
+    },
+    {
+      "key": "Weeks",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሳምንታት"
+      }
+    },
+    {
+      "key": "Weeks follow the months",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ሳምንታት ወራቱን ይከተላሉ"
+      }
+    },
+    {
+      "key": "Weeks follow the months: 1–7, 8–14, 15–21, 22–30.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "ሳምንታት ወራቱን ይከተላሉ፡ 1–7፣ 8–14፣ 15–21፣ 22–30።",
+        "om": "Torbanootni ji'oota hordofu: 1–7, 8–14, 15–21, 22–30."
+      }
+    },
+    {
+      "key": "Weeks inside",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የውስጥ ሳምንታት",
+        "om": "Torbanoota keessatti argaman"
+      }
+    },
+    {
+      "key": "What changed",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "የተቀየረው",
+        "om": "Maal jijjirame"
+      }
+    },
+    {
+      "key": "What each event means",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "እያንዳንዱ ክስተት ምን ማለት ነው",
+        "om": "Taateen tokkoon maal ibsu"
+      }
+    },
+    {
+      "key": "What is an approval?",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ማጽደቅ ምን ማለት ነው?",
+        "om": "Mirkaneessaan maali"
+      }
+    },
+    {
+      "key": "What should the office correct before resubmitting?",
+      "context": "pages/approvals-page",
+      "copy": {
+        "am": "ጽ/ቤቱ እንደገና ከማስረከቡ በፊት ምን ማስተካከል አለበት?"
+      }
+    },
+    {
+      "key": "What to add",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የሚጨመር"
+      }
+    },
+    {
+      "key": "Where the cycle is moving and where it is stuck",
+      "context": "pages/overview-page",
+      "copy": {
+        "am": "ዑደቱ የሚንቀሳቀስበትና የሚዘገይበት ቦታ"
+      }
+    },
+    {
+      "key": "Where the year opens, how many quarters it holds, the hour offices must have submitted by — and the fixed rule that cuts every month into four weeks.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ዓመቱ የሚከፈትበት፣ ስንት ሩብ ዓመት እንደሚይዝ፣ ጽ/ቤቶች ማስረከብ ያለባቸው ሰዓት — እና እያንዳንዱን ወር ወደ አራት ሳምንታት የሚከፍለው ቋሚ ደንብ።"
+      }
+    },
+    {
+      "key": "Who changed what, from where and when: sessions, plan and structure edits, weekly writes and approval decisions.",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ማን፣ ምን፣ ከየት እና መቼ ቀየረ፦ ክፍለ ጊዜዎች፣ የዕቅድና የመዋቅር ማሻሻያዎች፣ ሳምንታዊ ምዝገባዎችና የማጽደቅ ውሳኔዎች።"
+      }
+    },
+    {
+      "key": "Window",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ጊዜ",
+        "om": "Yeroo"
+      }
+    },
+    {
+      "key": "WORKSPACE",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "የስራ ቦታ"
+      }
+    },
+    {
+      "key": "Workspace sections",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "የስራ ቦታ ክፍሎች"
+      }
+    },
+    {
+      "key": "Workspace-wide",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "ለመላው የስራ ቦታ"
+      }
+    },
+    {
+      "key": "WoW %",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ሳምንት ለሳምንት",
+        "om": "WoW %"
+      }
+    },
+    {
+      "key": "Writes in this window",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዚህ ጊዜ ውስጥ",
+        "om": "Barreeffamni yeroo kana keessatti"
+      }
+    },
+    {
+      "key": "Written from the saved rules: the month after the last quarter’s final month, and the weeks per quarter you chose.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ከተቀመጡት ደንቦች የተዘጋጀ፦ ካለፈው ሩብ ዓመት የመጨረሻ ወር በኋላ የሚመጣው ወርና የመረጡት የሳምንታት ቁጥር።"
+      }
+    },
+    {
+      "key": "wrong password in this window",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "በዚህ ጊዜ ውስጥ",
+        "om": "jechi darbii dogoggoraa yeroo kana keessatti"
+      }
+    },
+    {
+      "key": "Wrong password.",
+      "context": "pages/login-page",
+      "copy": {
+        "am": "የተሳሳተ መግቢያ ቃል።",
+        "om": "Jecha darbii dogoggoraa."
+      }
+    },
+    {
+      "key": "Year opens in",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ዓመቱ የሚከፈትበት ወር"
+      }
+    },
+    {
+      "key": "Year starts in month",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ዓመት የሚጀምርበት ወር",
+        "om": "Waggaan ji'a itti jalqabu"
+      }
+    },
+    {
+      "key": "Year starts on day",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "ዓመት የሚጀምርበት ቀን",
+        "om": "Waggaan guyyaa itti jalqabu"
+      }
+    },
+    {
+      "key": "Year-month-day",
+      "context": "components/ui/calendar-date-field",
+      "copy": {
+        "am": "ዓመት-ወር-ቀን"
+      }
+    },
+    {
+      "key": "Yes",
+      "context": "pages/audit-page",
+      "copy": {
+        "am": "አዎ",
+        "om": "Eeyyee"
+      }
+    },
+    {
+      "key": "Yesterday",
+      "context": "pages/audit-page",
+      "copy": {}
+    },
+    {
+      "key": "You can follow the calendar. Adding a quarter needs the create capability on the planning calendar.",
+      "context": "pages/quarters-page",
+      "copy": {
+        "am": "ካላንደሩን መከታተል ይችላሉ። ሩብ ዓመት ለመጨመር በእቅድ ካላንደር ላይ የመፍጠር ችሎታ ያስፈልጋል።"
+      }
+    },
+    {
+      "key": "You can read the calendar. Changing dates needs the “Lock” capability on the plan, or “Edit past weeks” on weekly actuals.",
+      "context": "pages/calendar-page",
+      "copy": {
+        "am": "ካላንደሩን ማንበብ ይችላሉ። ቀኖችን ለመቀየር በዕቅዱ ላይ “መቆለፍ” ወይም በሳምንታዊ ምዝገባ ላይ “ያለፉትን ሳምንታት ማስተካከል” ያስፈልጋል።"
+      }
+    },
+    {
+      "key": "You can review the rules but not reassign people. Ask a super administrator for the ASSIGN capability.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "ደንቦችን ማየት ይችላሉ ነገር ግን ሰዎችን መመደብ አይችሉም።"
+      }
+    },
+    {
+      "key": "You cannot change your own role and access.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የራስዎን ሚናና ፈቃድ መቀየር አይችሉም።"
+      }
+    },
+    {
+      "key": "Your own role and access can only be changed by another administrator.",
+      "context": "components/access/role-scope-builder",
+      "copy": {
+        "am": "የራስዎን ሚናና ፈቃድ ለውጥ ማድረግ የሚችለው ሌላ አስተዳዳሪ ብቻ ነው።"
+      }
+    },
+    {
+      "key": "Your own role is managed by another administrator.",
+      "context": "pages/access-page",
+      "copy": {
+        "am": "የራስዎ ሚና በሌላ አስተዳዳሪ ይተዳደራል።"
+      }
+    },
+    {
+      "key": "Your role cannot enter weekly actuals.",
+      "context": "pages/execution-page",
+      "copy": {
+        "am": "ሚናዎ ሳምንታዊ እውነተኛ አሃዞችን ማስገባት አይችልም።"
+      }
+    },
+    {
+      "key": "Your roles do not include a page yet. Ask a super administrator to assign a role with the capabilities you need.",
+      "context": "layouts/app-shell",
+      "copy": {
+        "am": "ሚናዎችዎ እስካሁን ገጽ አልያዙም። የሚያስፈልጉዎትን ችሎታዎች የያዘ ሚና እንዲመደብ ዋና አስተዳዳሪን ይጠይቁ።"
+      }
+    },
+    {
+      "key": "የክላስተሩ ስም በአማርኛ",
+      "context": "components/plan/plan-manage",
+      "copy": {
+        "am": "የክላስተሩ ስም በአማርኛ"
+      }
+    }
+  ]
+}

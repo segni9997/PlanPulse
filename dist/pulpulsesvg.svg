@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320" fill="none">
+  <defs>
+    <!-- Navy / Deep Teal Gradient -->
+    <linearGradient id="navyGrad" x1="50" y1="290" x2="290" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2E48" />
+      <stop offset="55%" stop-color="#114B68" />
+      <stop offset="100%" stop-color="#1A7A8C" />
+    </linearGradient>
+
+    <!-- Teal Pulse Gradient -->
+    <linearGradient id="tealGrad" x1="85" y1="210" x2="345" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F6B7A" />
+      <stop offset="60%" stop-color="#1B9AAA" />
+      <stop offset="100%" stop-color="#76C7C0" />
+    </linearGradient>
+
+    <!-- Gold Institutional Accent Gradient -->
+    <linearGradient id="goldGrad" x1="185" y1="30" x2="345" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C59B3B" />
+      <stop offset="55%" stop-color="#E2BA5D" />
+      <stop offset="100%" stop-color="#F2D488" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Navy Shield Crest -->
+  <path d="M190 22 C158 46 116 58 76 62 L76 146 C76 164 80 181 86 197 L102 182 C98 170 96 158 96 145 L96 80 C130 75 162 64 190 45 Z" fill="url(#navyGrad)" />
+
+  <!-- Top-Right Gold Shield Crest -->
+  <path d="M190 22 L190 45 C215 62 243 72 272 78 L287 63 C251 57 218 44 190 22 Z" fill="url(#goldGrad)" />
+
+  <!-- Bottom & Right Navy Shield Frame -->
+  <path d="M117 248 C138 272 163 290 190 302 C256 273 304 214 304 146 L304 114 L284 134 L284 146 C284 203 244 254 190 280 C168 270 148 254 132 234 Z" fill="url(#navyGrad)" />
+
+  <!-- Upper Gold Secondary Trend Line -->
+  <path d="M188 140 L232 96 L266 96 L284 78 L296 90 L273 113 L239 113 L200 152 Z" fill="url(#goldGrad)" />
+
+  <!-- Middle Teal Pulse Line -->
+  <path d="M95 198 L156 137 L193 174 L245 122 L274 122 L256 140 L252 140 L193 199 L156 162 L107 211 Z" fill="url(#tealGrad)" />
+
+  <!-- Primary Rising Arrow (Navy Base to Teal/Gold Tip) -->
+  <path d="M64 268 L156 176 L193 213 L309 97 L309 64 L348 25 L348 96 L327 75 L193 239 L156 202 L64 294 Z" fill="url(#navyGrad)" />
+
+  <!-- Teal & Gold Highlight Overlay on Upper Arrow Shaft & Head -->
+  <path d="M193 213 L309 97 L309 64 L348 25 L348 96 L327 75 L193 239 Z" fill="url(#tealGrad)" />
+  <polygon points="289,54 348,25 318,84 309,64" fill="url(#goldGrad)" />
+</svg>
