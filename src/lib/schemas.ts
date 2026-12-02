@@ -343,6 +343,19 @@ export const bootstrapSchema = z.object({
   subcities: z.array(subCitySchema).default([]),
   clusters: z.array(clusterInfoSchema),
   offices: z.array(officeInfoSchema),
+  woredas: z
+    .array(
+      z.object({
+        id: z.number(),
+        name: z.string(),
+        name_am: z.string().default(''),
+        code: z.string().default(''),
+        office_id: z.number(),
+        office: z.string().default(''),
+        cluster_id: z.number(),
+      }),
+    )
+    .default([]),
   units: z.array(metricUnitSchema),
   roles: z.array(roleInfoSchema),
   permission_catalog: z.array(permissionResourceSchema),
@@ -405,6 +418,10 @@ export const actionRowSchema = z.object({
   office_id: z.number(),
   office: z.string(),
   office_am: z.string(),
+  execution_level: z.enum(['OFFICE', 'WOREDA']).default('OFFICE'),
+  woreda_id: z.number().nullable().optional(),
+  woreda: z.string().default(''),
+  woreda_am: z.string().default(''),
   cluster_id: z.number(),
   cluster: z.string(),
   cluster_am: z.string(),
@@ -417,6 +434,26 @@ export const actionRowSchema = z.object({
   owner: z.string(),
   translations: z.record(z.string(), translationsSchema).default({}),
   weeks: z.array(weekCellSchema),
+  has_woreda_breakdown: z.boolean().default(false),
+  activated_woreda_ids: z.array(z.number()).default([]),
+  woreda_entries: z
+    .array(
+      z.object({
+        woreda_id: z.number(),
+        woreda: z.string(),
+        woreda_am: z.string().default(''),
+        weeks: z.array(
+          z.object({
+            week_id: z.number(),
+            sequence: z.number(),
+            planned: z.coerce.number().default(0),
+            actual: z.coerce.number().default(0),
+            remark: z.string().default(''),
+          }),
+        ),
+      }),
+    )
+    .default([]),
 })
 export type ActionRow = z.infer<typeof actionRowSchema>
 
@@ -806,6 +843,11 @@ export type MetricDraft = z.infer<typeof metricInputSchema>
 
 export const actionInputSchema = z.object({
   office_id: z.number().int().positive('Pick the office that owns this job.'),
+  execution_level: z.enum(['OFFICE', 'WOREDA']).optional(),
+  woreda_id: z.number().int().positive().nullable().optional(),
+  woreda_ids: z.array(z.number().int().positive()).optional(),
+  woreda_codes: z.array(z.string()).optional(),
+  woreda_plans: z.record(z.string(), z.record(z.string(), z.number())).optional(),
   goal_id: z.number().int().positive().optional(),
   goal: z.string().trim().optional(),
   goal_am: z.string().trim().optional(),
@@ -823,6 +865,11 @@ export type ActionDraft = z.infer<typeof actionInputSchema>
 
 export const actionPatchSchema = z
   .object({
+    execution_level: z.enum(['OFFICE', 'WOREDA']).optional(),
+    woreda_id: z.number().int().positive().nullable().optional(),
+    woreda_ids: z.array(z.number().int().positive()).optional(),
+    woreda_codes: z.array(z.string()).optional(),
+    quarter_id: z.number().int().positive().optional(),
     vision: z.string().trim().optional(),
     vision_am: z.string().trim().optional(),
     action: z.string().trim().min(2, 'Describe the job in at least two characters.').optional(),
@@ -856,6 +903,7 @@ export type GoalSummary = z.infer<typeof goalSummarySchema>
 
 export const goalInputSchema = z.object({
   office_id: z.number().int().positive('Choose an office.'),
+  quarter_id: z.number().int().positive().optional(),
   title: z.string().trim().min(2, 'Name the goal.').max(240),
   title_am: z.string().trim().max(240).optional(),
   code: z.string().trim().max(24).optional(),
@@ -937,15 +985,160 @@ export const exportQuerySchema = z.object({
   office: z.union([z.number(), z.literal('all')]).optional(),
   cluster: z.union([z.number(), z.literal('all')]).optional(),
   subcity: z.union([z.number(), z.literal('all')]).optional(),
+  woreda: z.union([z.number(), z.literal('all')]).optional(),
+  level: z.enum(['overall', 'cluster', 'office']).optional(),
+  sections: z.string().optional(),
+  workbook: z.union([z.boolean(), z.string()]).optional(),
+  include_ai: z.union([z.boolean(), z.string()]).optional(),
   search: z.string().optional(),
   /** Inclusive week dates; weeks outside the range are dropped from the sheet. */
   start: z.string().optional(),
   end: z.string().optional(),
   status: z.union([statusBandSchema, z.literal('all')]).optional(),
-  /** `csv`, `xlsx`, `docx`, `pdf`, `html`. Not named `format`: DRF owns that query parameter. */
-  type: z.enum(['csv', 'xlsx', 'docx', 'word', 'pdf', 'html']).optional(),
+  /** `csv`, `xlsx`, `docx`, `pdf`, `pptx`, `html`. Not named `format`: DRF owns that query parameter. */
+  type: z.enum(['csv', 'xlsx', 'docx', 'word', 'pdf', 'pptx', 'ppt', 'html']).optional(),
   lang: z.string().optional(),
 })
+
+export const woredaItemSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  name_am: z.string().default(''),
+  code: z.string().default(''),
+  office_id: z.number(),
+  office: z.string(),
+  office_am: z.string().default(''),
+  cluster_id: z.number(),
+  cluster: z.string(),
+  is_active: z.boolean().default(true),
+  action_count: z.number().default(0),
+  created_at: z.string().nullable().optional(),
+  updated_at: z.string().nullable().optional(),
+})
+export type WoredaItem = z.infer<typeof woredaItemSchema>
+
+export const woredaListSchema = z.object({
+  count: z.number(),
+  limit: z.number().nullable().optional(),
+  offset: z.number().default(0),
+  results: z.array(woredaItemSchema),
+})
+export type WoredaListResponse = z.infer<typeof woredaListSchema>
+
+export const woredaInputSchema = z.object({
+  name: z.string().trim().min(1, 'Woreda name is required.'),
+  name_am: z.string().trim().optional(),
+  code: z.string().trim().optional(),
+  office_id: z.number().int().positive().optional(),
+  propagate_all: z.boolean().optional(),
+  is_active: z.boolean().optional(),
+})
+export type WoredaInput = z.infer<typeof woredaInputSchema>
+
+export const analyticsBucketSchema = z.object({
+  id: z.number(),
+  rank: z.number().default(0),
+  cluster_rank: z.number().optional(),
+  office_rank: z.number().optional(),
+  cluster_id: z.number().optional(),
+  office_id: z.number().optional(),
+  name: z.string(),
+  name_am: z.string().default(''),
+  actions: z.number(),
+  planned: z.number(),
+  actual: z.number(),
+  achievement_pct: z.number(),
+  gap: z.number(),
+  status: statusBandSchema,
+  office: z.string().optional(),
+  office_am: z.string().optional(),
+  cluster: z.string().optional(),
+  cluster_am: z.string().optional(),
+})
+
+export const reportAnalyticsSchema = z.object({
+  level: z.enum(['overall', 'cluster', 'office']),
+  quarter: z.object({
+    id: z.number(),
+    label: z.string(),
+    cycle_label: z.string().default(''),
+    current_week: z.number(),
+    total_weeks: z.number(),
+    reported_weeks: z.number(),
+  }),
+  summary: z.object({
+    total_activities: z.number(),
+    total_planned: z.number(),
+    total_actual: z.number(),
+    achievement_pct: z.number(),
+    status: statusBandSchema,
+    gap: z.number(),
+    office_level: z.object({
+      actions: z.number(),
+      planned: z.number(),
+      actual: z.number(),
+      achievement_pct: z.number(),
+    }),
+    woreda_level: z.object({
+      actions: z.number(),
+      planned: z.number(),
+      actual: z.number(),
+      achievement_pct: z.number(),
+    }),
+    status_counts: z.object({
+      on_track: z.number(),
+      at_risk: z.number(),
+      lagging: z.number(),
+    }),
+  }),
+  clusters: z.array(analyticsBucketSchema),
+  offices: z.array(analyticsBucketSchema),
+  goals: z.array(analyticsBucketSchema).default([]),
+  woredas: z.array(analyticsBucketSchema),
+  trend: z.array(
+    z.object({
+      sequence: z.number(),
+      label: z.string(),
+      planned: z.number(),
+      actual: z.number(),
+      cumulative_planned: z.number(),
+      cumulative_actual: z.number(),
+      achievement_pct: z.number(),
+      has_data: z.boolean(),
+    }),
+  ),
+  forecast: z.object({
+    available: z.boolean(),
+    reported_weeks: z.number(),
+    projected_total: z.number().nullable(),
+    projected_achievement_pct: z.number().nullable(),
+    message: z.string().nullable(),
+    series: z.array(
+      z.object({
+        label: z.string(),
+        actual: z.number().nullable(),
+        forecast: z.number().nullable(),
+        target_pace: z.number(),
+        kind: z.string(),
+      }),
+    ),
+    early_warnings: z.array(z.record(z.string(), z.unknown())),
+  }),
+  underperforming: z.array(z.record(z.string(), z.unknown())),
+  activities: z.array(z.record(z.string(), z.unknown())),
+  ai_insights: z.object({
+    provider: z.string(),
+    executive_summary: z.string(),
+    strengths: z.array(z.string()),
+    weaknesses: z.array(z.string()),
+    gaps: z.array(z.string()),
+    recommendations: z.array(z.string()),
+  }),
+  available_sections: z
+    .array(z.object({ id: z.string(), label: z.string(), label_am: z.string() }))
+    .default([]),
+})
+export type ReportAnalyticsResponse = z.infer<typeof reportAnalyticsSchema>
 
 /* ---- Language registry & row translations -------------------------------- */
 

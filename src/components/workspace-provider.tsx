@@ -167,7 +167,18 @@ interface WorkspaceValue {
   submitWeek: (officeId: number, sequence: number) => Promise<number>
   decide: (approvalId: number, decision: 'APPROVE' | 'REJECT', note?: string) => Promise<boolean>
     /** Download the quarter report, honouring every active filter. */
-    exportReport: (format?: 'csv' | 'xlsx' | 'docx' | 'pdf', lang?: string) => Promise<void>
+    exportReport: (
+      format?: 'csv' | 'xlsx' | 'docx' | 'pdf' | 'pptx',
+      lang?: string,
+      extra?: {
+        sections?: string
+        level?: 'overall' | 'cluster' | 'office'
+        cluster?: number
+        office?: number
+        workbook?: boolean
+        include_ai?: boolean
+      },
+    ) => Promise<void>
   confirmDelete: (description: string, onConfirm: () => void | Promise<void>) => void
   reload: () => Promise<void>
   signIn: (username: string, password: string) => Promise<void>
@@ -192,7 +203,7 @@ interface WorkspaceValue {
   addMetric: (draft: MetricDraft) => Promise<boolean>
   updateMetric: (id: number, patch: Partial<MetricDraft>) => Promise<boolean>
   removeMetric: (id: number) => Promise<boolean>
-  addAction: (draft: ActionDraft) => Promise<boolean>
+  addAction: (draft: ActionDraft, onCreated?: (id: number) => void) => Promise<boolean>
   editAction: (id: number, patch: ActionPatch) => Promise<boolean>
   removeAction: (id: number, force?: boolean) => Promise<boolean>
   createGoal: (draft: GoalDraft) => Promise<boolean>
@@ -740,20 +751,33 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   )
 
   const exportReport = useCallback(
-    async (format: 'csv' | 'xlsx' | 'docx' | 'pdf' = 'xlsx', lang = 'am') => {
+    async (
+      format: 'csv' | 'xlsx' | 'docx' | 'pdf' | 'pptx' = 'xlsx',
+      lang = 'am',
+      extra?: {
+        sections?: string
+        level?: 'overall' | 'cluster' | 'office'
+        cluster?: number
+        office?: number
+        workbook?: boolean
+        include_ai?: boolean
+      },
+    ) => {
       const toastId = sonnerToast.loading(
-        format === 'docx'
-          ? labNow()('Generating Word document with analysis...', 'የWord ሰነድ ከትንተና ጋር በማዘጋጀት ላይ...')
-          : format === 'pdf'
-            ? labNow()('Preparing printable PDF report...', 'የPDF ሪፖርት በማዘጋጀት ላይ...')
-            : format === 'xlsx'
-              ? labNow()('Exporting Excel report...', 'የExcel ሪፖርት በማዘጋጀት ላይ...')
-              : labNow()('Exporting CSV report...', 'የCSV ሪፖርት በማዘጋጀት ላይ...'),
+        format === 'pptx'
+          ? labNow()('Generating PowerPoint presentation...', 'የPowerPoint (PPT) ገለጻ በማዘጋጀት ላይ...')
+          : format === 'docx'
+            ? labNow()('Generating Word document with analysis...', 'የWord ሰነድ ከትንተና ጋር በማዘጋጀት ላይ...')
+            : format === 'pdf'
+              ? labNow()('Preparing printable PDF report...', 'የPDF ሪፖርት በማዘጋጀት ላይ...')
+              : format === 'xlsx'
+                ? labNow()('Exporting Excel report...', 'የExcel ሪፖርት በማዘጋጀት ላይ...')
+                : labNow()('Exporting CSV report...', 'የCSV ሪፖርት በማዘጋጀት ላይ...'),
       )
       try {
         const blob = await triggerExport({
-          office: filters.office,
-          cluster: filters.cluster,
+          office: extra?.office ?? filters.office,
+          cluster: extra?.cluster ?? filters.cluster,
           subcity: filters.subcity,
           search: filters.search,
           start: filters.start,
@@ -761,6 +785,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
           status: filters.status,
           type: format,
           lang,
+          sections: extra?.sections,
+          level: extra?.level,
+          workbook: extra?.workbook ? '1' : undefined,
+          include_ai: extra?.include_ai ? '1' : undefined,
         }).unwrap()
 
         if (format === 'pdf') {
@@ -772,18 +800,20 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
             download(blob, 'hadaf-quarter-report-print.html')
           }
         } else {
-          const ext = format === 'xlsx' ? 'xlsx' : format === 'docx' ? 'docx' : 'csv'
-          download(blob, `hadaf-quarter-report.${ext}`)
+          const ext = format === 'xlsx' ? 'xlsx' : format === 'docx' ? 'docx' : format === 'pptx' ? 'pptx' : 'csv'
+          download(blob, format === 'pptx' ? 'hadaf-executive-report.pptx' : `hadaf-quarter-report.${ext}`)
         }
 
         sonnerToast.success(
-          format === 'docx'
-            ? labNow()('Word report exported successfully.', 'የWord ሪፖርቱ በተሳካ ሁኔታ ወርዷል።')
-            : format === 'pdf'
-              ? labNow()('PDF report ready for print/save.', 'የPDF ሪፖርት ለህትመት/ለማስቀመጥ ተዘጋጅቷል።')
-              : format === 'xlsx'
-                ? labNow()('Report exported as Excel.', 'ሪፖርቱ በExcel ተላከ።')
-                : labNow()('Report exported as CSV.', 'ሪፖርቱ በCSV ተላከ።'),
+          format === 'pptx'
+            ? labNow()('PowerPoint presentation exported successfully.', 'የPowerPoint (PPT) ሪፖርት በተሳካ ሁኔታ ወርዷል።')
+            : format === 'docx'
+              ? labNow()('Word report exported successfully.', 'የWord ሪፖርቱ በተሳካ ሁኔታ ወርዷል።')
+              : format === 'pdf'
+                ? labNow()('PDF report ready for print/save.', 'የPDF ሪፖርት ለህትመት/ለማስቀመጥ ተዘጋጅቷል።')
+                : format === 'xlsx'
+                  ? labNow()('Report exported as Excel.', 'ሪፖርቱ በExcel ተላከ።')
+                  : labNow()('Report exported as CSV.', 'ሪፖርቱ በCSV ተላከ።'),
           { id: toastId },
         )
       } catch (cause) {
@@ -1152,14 +1182,15 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   )
 
   const addAction = useCallback(
-    async (draft: ActionDraft) => {
+    async (draft: ActionDraft, onCreated?: (id: number) => void) => {
       const parsed = actionInputSchema.safeParse(draft)
       if (!parsed.success) {
         notify(zodFailure(parsed.error).message)
         return false
       }
       try {
-        await createAction(parsed.data).unwrap()
+        const res = await createAction(parsed.data).unwrap()
+        if (res?.id && onCreated) onCreated(res.id)
         notify(labNow()('Action item added.', 'ተግባር ተጨምሯል።'))
         return true
       } catch (cause) {

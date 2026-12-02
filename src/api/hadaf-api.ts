@@ -58,6 +58,10 @@ import {
   goalInputSchema,
   goalPatchSchema,
   goalSummarySchema,
+  reportAnalyticsSchema,
+  woredaInputSchema,
+  woredaItemSchema,
+  woredaListSchema,
   languageInputSchema,
   languageListSchema,
   languagePatchInputSchema,
@@ -140,7 +144,11 @@ import {
   type PlanningSettingsInput,
   type PlanningSettingsPayload,
   type QuarterInput,
+  type ReportAnalyticsResponse,
   type RoleDefinition,
+  type WoredaInput,
+  type WoredaItem,
+  type WoredaListResponse,
   type RoleDraft,
   type RolePatch,
   type RoleRulesInput,
@@ -352,6 +360,8 @@ export const hadafApi = createApi({
     'SubCities',
     'Clusters',
     'Offices',
+    'Woredas',
+    'Analytics',
     'Units',
     'Goals',
     'Weeks',
@@ -788,6 +798,123 @@ export const hadafApi = createApi({
       providesTags: ['Overview'],
     }),
 
+    getReportAnalytics: build.query<
+      ReportAnalyticsResponse,
+      {
+        level?: 'overall' | 'cluster' | 'office'
+        cluster?: number
+        office?: number
+        woreda?: number
+        quarter?: number
+        start?: string
+        end?: string
+        include_ai?: boolean
+      } | void
+    >({
+      query: (params) => {
+        const p = (params || {}) as Record<string, unknown>
+        return {
+          url: '/api/reports/analytics/',
+          params: compact({
+            level: p.level as string | undefined,
+            cluster: p.cluster as number | undefined,
+            office: p.office as number | undefined,
+            woreda: p.woreda as number | undefined,
+            quarter: p.quarter as number | undefined,
+            start: p.start as string | undefined,
+            end: p.end as string | undefined,
+            include_ai: p.include_ai ? '1' : undefined,
+          }),
+        }
+      },
+      responseSchema: wire(reportAnalyticsSchema),
+      providesTags: ['Analytics', 'Plan', 'Overview'],
+    }),
+
+    generateAiInsights: build.mutation<
+      {
+        ai_insights: ReportAnalyticsResponse['ai_insights']
+        forecast: ReportAnalyticsResponse['forecast']
+        underperforming: ReportAnalyticsResponse['underperforming']
+      },
+      { level?: 'overall' | 'cluster' | 'office'; cluster?: number; office?: number; woreda?: number; quarter?: number }
+    >({
+      query: (body) => ({ url: '/api/reports/ai-insights/', method: 'POST', body }),
+    }),
+
+    listWoredas: build.query<
+      WoredaListResponse,
+      { office?: number; cluster?: number; search?: string; limit?: number; offset?: number } | void
+    >({
+      query: (params) => {
+        const p = (params || {}) as { office?: number; cluster?: number; search?: string; limit?: number; offset?: number }
+        return {
+          url: '/api/woredas/',
+          params: compact({
+            office: p.office,
+            cluster: p.cluster,
+            search: p.search,
+            limit: p.limit,
+            offset: p.offset,
+          }),
+        }
+      },
+      responseSchema: wire(woredaListSchema),
+      providesTags: ['Woredas'],
+    }),
+
+    createWoreda: build.mutation<WoredaItem, WoredaInput>({
+      query: (body) => ({ url: '/api/woredas/', method: 'POST', body }),
+      argSchema: wire(woredaInputSchema),
+      responseSchema: wire(woredaItemSchema),
+      invalidatesTags: ['Woredas', 'Bootstrap', 'Analytics'],
+    }),
+
+    updateWoreda: build.mutation<WoredaItem, Partial<WoredaInput> & { id: number }>({
+      query: ({ id, ...body }) => ({ url: `/api/woredas/${id}/`, method: 'PATCH', body }),
+      responseSchema: wire(woredaItemSchema),
+      invalidatesTags: ['Woredas', 'Bootstrap', 'Plan', 'Analytics'],
+    }),
+
+    deleteWoreda: build.mutation<Deleted, number>({
+      query: (id) => ({ url: `/api/woredas/${id}/`, method: 'DELETE' }),
+      responseSchema: wire(deletedSchema),
+      invalidatesTags: ['Woredas', 'Bootstrap', 'Analytics'],
+    }),
+
+    batchCreateWoredas: build.mutation<
+      { created: number; results: WoredaItem[] },
+      { office_id: number; items: Array<{ name: string; name_am?: string; code?: string }> }
+    >({
+      query: (body) => ({ url: '/api/woredas/batch/', method: 'POST', body }),
+      invalidatesTags: ['Woredas', 'Bootstrap', 'Analytics'],
+    }),
+
+    syncWoredaMapping: build.mutation<
+      { office_id: number; count: number; results: WoredaItem[] },
+      { office_id: number; codes: string[] }
+    >({
+      query: (body) => ({ url: '/api/woredas/sync-mapping/', method: 'POST', body }),
+      invalidatesTags: ['Woredas', 'Bootstrap', 'Plan', 'Analytics'],
+    }),
+
+    saveWoredaEntries: build.mutation<
+      { saved: number; ids: number[] },
+      {
+        items: Array<{
+          action_id: number
+          woreda_id: number
+          week_id: number
+          planned_value?: number
+          actual_value?: number
+          variance_remark?: string
+        }>
+      }
+    >({
+      query: (body) => ({ url: '/api/woredas/entries/bulk/', method: 'POST', body }),
+      invalidatesTags: ['Bootstrap', 'Plan', 'Overview', 'Analytics', 'Audit'],
+    }),
+
     exportReport: build.query<Blob, ExportQuery | void>({
       query: (params) => {
         const p = (params || {}) as Partial<ExportQuery>
@@ -804,6 +931,11 @@ export const hadafApi = createApi({
             office: p.office,
             cluster: p.cluster,
             subcity: p.subcity,
+            woreda: p.woreda,
+            level: p.level,
+            sections: p.sections,
+            workbook: p.workbook,
+            include_ai: p.include_ai,
             search: p.search,
             start,
             end,
@@ -1051,29 +1183,37 @@ saveThresholds: build.mutation<Thresholds, ThresholdInput>({
       query: (body) => ({ url: '/api/actions/create/', method: 'POST', body }),
       argSchema: wire(actionInputSchema),
       responseSchema: wire(createdActionSchema),
-      invalidatesTags: ['Plan', 'Overview', 'Audit'],
+      invalidatesTags: ['Plan', 'Bootstrap', 'Woredas', 'Overview', 'Analytics', 'Audit'],
     }),
 
     updateAction: build.mutation<Partial<ActionRow>, { id: number; patch: ActionPatch }>({
       query: ({ id, patch }) => ({ url: `/api/actions/${id}/`, method: 'PATCH', body: patch }),
       argSchema: wire(z.object({ id: z.number(), patch: actionPatchSchema })),
       responseSchema: wire(actionRowSchema.partial()),
-      invalidatesTags: ['Plan', 'Overview', 'Audit'],
+      invalidatesTags: ['Plan', 'Bootstrap', 'Woredas', 'Overview', 'Analytics', 'Audit'],
     }),
 
     deleteAction: build.mutation<Deleted, { id: number; force?: boolean }>({
       query: ({ id, force }) => ({ url: `/api/actions/${id}/`, method: 'DELETE', params: force ? { force: 1 } : undefined }),
       responseSchema: wire(deletedSchema),
-      invalidatesTags: ['Plan', 'Overview', 'Audit'],
+      invalidatesTags: ['Plan', 'Bootstrap', 'Woredas', 'Overview', 'Analytics', 'Audit'],
     }),
 
-    listGoals: build.query<GoalSummary[], { office?: number | 'all'; cluster?: number | 'all' } | void>({
+    listGoals: build.query<GoalSummary[], { office?: number | 'all'; cluster?: number | 'all'; quarter?: number } | void>({
       query: (params) => {
-        const p = (params || {}) as { office?: number | 'all'; cluster?: number | 'all' }
-        return { url: '/api/goals/', params: compact({ office: p.office, cluster: p.cluster }) }
+        const p = (params || {}) as { office?: number | 'all'; cluster?: number | 'all'; quarter?: number }
+        return { url: '/api/goals/', params: compact({ office: p.office, cluster: p.cluster, quarter: p.quarter }) }
       },
       responseSchema: wire(z.array(goalSummarySchema)),
       providesTags: ['Goals', 'Plan'],
+    }),
+
+    migrateQuarterPlan: build.mutation<
+      { target_quarter_id: number; source_quarter_id: number; migrated_goals: number; migrated_actions: number },
+      { target_quarter_id: number; source_quarter_id?: number; action_ids?: number[] }
+    >({
+      query: (body) => ({ url: '/api/plan/migrate-quarter/', method: 'POST', body }),
+      invalidatesTags: ['Plan', 'Goals', 'Bootstrap', 'Overview', 'Analytics', 'Audit'],
     }),
 
     createGoal: build.mutation<GoalSummary, GoalDraft>({
@@ -1218,7 +1358,16 @@ export const {
   useListApprovalsQuery,
   useDecideApprovalMutation,
   useOverviewQuery,
+  useGetReportAnalyticsQuery,
+  useGenerateAiInsightsMutation,
   useLazyExportReportQuery,
+  useListWoredasQuery,
+  useCreateWoredaMutation,
+  useUpdateWoredaMutation,
+  useDeleteWoredaMutation,
+  useBatchCreateWoredasMutation,
+  useSyncWoredaMappingMutation,
+  useSaveWoredaEntriesMutation,
   useThresholdsQuery,
   useSaveThresholdsMutation,
   useListRolesQuery,
@@ -1252,6 +1401,7 @@ export const {
   useUpdateActionMutation,
   useDeleteActionMutation,
   useListGoalsQuery,
+  useMigrateQuarterPlanMutation,
   useCreateGoalMutation,
   useUpdateGoalMutation,
   useDeleteGoalMutation,

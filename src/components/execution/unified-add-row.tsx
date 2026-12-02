@@ -43,7 +43,16 @@ export interface BuilderAction {
   target: string
   weekTargets: string[] // 12 elements
   reportWeeks?: string[] // 12 elements (used in historical combined/report modes)
+  executionLevel?: 'OFFICE' | 'WOREDA'
+  woredaIds?: number[]
+  woredaCodes?: string[]
+  woredaWeekTargets?: Record<number, string[]>
 }
+
+const FIXED_WOREDAS = Array.from({ length: 14 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0')
+  return { id: -(i + 1), name: `Woreda ${num}`, name_am: `ወረዳ ${num}`, code: `W${num}` }
+})
 
 export interface BuilderVision {
   id: string
@@ -76,6 +85,7 @@ export interface UnifiedAddRowProps {
   offices: Array<{ id: number; name: string; name_am?: string; cluster_id: number }>
   goals: Array<{ id: number; title: string; title_am?: string; office_id?: number }>
   units: Array<{ code: string; label: string; symbol: string }>
+  woredas?: Array<{ id: number; name: string; name_am?: string; office_id: number }>
   onSaveRows: (drafts: ActionDraft[]) => Promise<boolean>
   onCreateOffice?: (draft: OfficeDraft) => Promise<number | boolean | null>
   onCancel?: () => void
@@ -120,6 +130,7 @@ export function UnifiedAddRow({
   offices,
   goals: existingGoals,
   units,
+  woredas = [],
   onSaveRows,
   onCreateOffice,
   onCancel,
@@ -428,13 +439,16 @@ export function UnifiedAddRow({
     officeSpan: number
   }
 
+  const extraWoredasFor = (act: BuilderAction) =>
+    act.executionLevel === 'WOREDA' ? (act.woredaIds?.length ?? 0) : 0
+
   const flattenedRows: FlattenedRow[] = []
   let isFirstOfOffice = true
   const totalOfficeSpan = goals.reduce(
     (gSum, g) =>
       gSum +
       g.visions.reduce(
-        (vSum, v) => vSum + Math.max(1, v.actions.length),
+        (vSum, v) => vSum + Math.max(1, v.actions.reduce((aSum, a) => aSum + 1 + extraWoredasFor(a), 0)),
         0
       ),
     0
@@ -442,13 +456,13 @@ export function UnifiedAddRow({
 
   goals.forEach((goal) => {
     const goalSpan = goal.visions.reduce(
-      (vSum, v) => vSum + Math.max(1, v.actions.length),
+      (vSum, v) => vSum + Math.max(1, v.actions.reduce((aSum, a) => aSum + 1 + extraWoredasFor(a), 0)),
       0
     )
     let isFirstOfGoal = true
 
     goal.visions.forEach((vision) => {
-      const visionSpan = Math.max(1, vision.actions.length)
+      const visionSpan = Math.max(1, vision.actions.reduce((aSum, a) => aSum + 1 + extraWoredasFor(a), 0))
       let isFirstOfVision = true
 
       vision.actions.forEach((action) => {
@@ -627,9 +641,45 @@ export function UnifiedAddRow({
               }
             })
 
+            const posWoredaIds = (action.woredaIds ?? []).filter((id) => id > 0)
+            const negWoredaCodes = (action.woredaIds ?? [])
+              .filter((id) => id < 0)
+              .map((id) => `W${String(Math.abs(id)).padStart(2, '0')}`)
+            const woredaPlansPayload: Record<string, Record<string, number>> = {}
+            if (action.executionLevel === 'WOREDA' && action.woredaWeekTargets) {
+              for (const wid of action.woredaIds ?? []) {
+                const key = wid > 0 ? String(wid) : `W${String(Math.abs(wid)).padStart(2, '0')}`
+                const arr = action.woredaWeekTargets[wid]
+                if (arr) {
+                  const wkMap: Record<string, number> = {}
+                  arr.forEach((vStr, idx) => {
+                    const num = parseFloat(vStr)
+                    if (!isNaN(num) && num !== 0) {
+                      wkMap[String(idx + 1)] = num
+                    }
+                  })
+                  if (Object.keys(wkMap).length > 0) {
+                    woredaPlansPayload[key] = wkMap
+                  }
+                }
+              }
+            }
             draftsToSave.push({
               office_id: targetOfficeId,
               quarter_id: quarterId,
+              execution_level: action.executionLevel ?? 'OFFICE',
+              woreda_ids:
+                action.executionLevel === 'WOREDA' && posWoredaIds.length > 0
+                  ? posWoredaIds
+                  : undefined,
+              woreda_codes:
+                action.executionLevel === 'WOREDA' && posWoredaIds.length === 0 && negWoredaCodes.length > 0
+                  ? negWoredaCodes
+                  : undefined,
+              woreda_plans:
+                action.executionLevel === 'WOREDA' && Object.keys(woredaPlansPayload).length > 0
+                  ? woredaPlansPayload
+                  : undefined,
               action: actionTitle,
               action_am: action.titleAm?.trim() || undefined,
               goal: goalTitle,
@@ -836,7 +886,8 @@ export function UnifiedAddRow({
               const isExceeded = targetNum > 0 && weeksSum > targetNum + 0.0001
 
               return (
-                <tr key={`${goal.id}-${vision.id}-${action.id}`} className="hx-matrix-row">
+                <React.Fragment key={`${goal.id}-${vision.id}-${action.id}`}>
+                <tr className="hx-matrix-row">
                   {/* 1. Office Column (Leftmost, RowSpanning all rows under this office) */}
                   {isFirstOfOffice && (
                     <td
@@ -1024,6 +1075,139 @@ export function UnifiedAddRow({
                           })
                         }
                       />
+
+                      {(() => {
+                        const dbOfficeWoredas =
+                          typeof selectedOfficeId === 'number'
+                            ? woredas.filter((w) => w.office_id === selectedOfficeId)
+                            : []
+                        const officeWoredas = dbOfficeWoredas.length > 0 ? dbOfficeWoredas : FIXED_WOREDAS
+                        const execLevel = action.executionLevel ?? 'OFFICE'
+                        const selWids = action.woredaIds ?? []
+                        const halfIdx = Math.ceil(officeWoredas.length / 2)
+                        const syncWoredaSums = (nextIds: number[], nextTargets: Record<number, string[]> = action.woredaWeekTargets ?? {}) => {
+                          const sumWeeks = Array.from({ length: 12 }, (_, wIdx) => {
+                            const total = nextIds.reduce((s, wid) => {
+                              const v = parseFloat(nextTargets[wid]?.[wIdx] ?? '0')
+                              return s + (isNaN(v) ? 0 : v)
+                            }, 0)
+                            return String(total)
+                          })
+                          const grandTotal = sumWeeks.reduce((s, v) => s + (parseFloat(v) || 0), 0)
+                          return {
+                            weekTargets: sumWeeks,
+                            target: nextIds.length > 0 && grandTotal > 0 ? String(grandTotal) : action.target,
+                          }
+                        }
+                        return (
+                          <div style={{ display: 'grid', gap: 4, marginTop: 4 }}>
+                            <select
+                              className="hx-builder-input is-select"
+                              value={execLevel}
+                              onChange={(e) => {
+                                const next = e.target.value as 'OFFICE' | 'WOREDA'
+                                handleUpdateAction(goal.id, vision.id, action.id, {
+                                  executionLevel: next,
+                                  woredaIds: next === 'WOREDA' ? (action.woredaIds ?? []) : undefined,
+                                })
+                              }}
+                              aria-label={lab('Execution level', 'የአፈጻጸም ደረጃ')}
+                            >
+                              <option value="OFFICE">{lab('Office level (no Woredas)', 'የጽ/ቤት ደረጃ (ወረዳ የለም)')}</option>
+                              <option value="WOREDA">{lab('Include Woredas', 'ወረዳዎችን ያካትታል')}</option>
+                            </select>
+                            {execLevel === 'WOREDA' && (
+                              <div
+                                style={{
+                                  display: 'flex',
+                                  flexWrap: 'wrap',
+                                  gap: 4,
+                                  padding: '4px 6px',
+                                  border: '1px solid var(--hx-line)',
+                                  borderRadius: 6,
+                                  background: 'var(--hx-surface-soft, #f8fafc)',
+                                  fontSize: 11,
+                                }}
+                              >
+                                <button
+                                  type="button"
+                                  className="hx-btn hx-btn-ghost hx-btn-tiny"
+                                  onClick={() => {
+                                    const nextIds = officeWoredas.map((w) => w.id)
+                                    handleUpdateAction(goal.id, vision.id, action.id, {
+                                      woredaIds: nextIds,
+                                      ...syncWoredaSums(nextIds),
+                                    })
+                                  }}
+                                >
+                                  {lab('All', 'ሁሉንም')}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="hx-btn hx-btn-ghost hx-btn-tiny"
+                                  onClick={() => {
+                                    const nextIds = officeWoredas.slice(0, halfIdx).map((w) => w.id)
+                                    handleUpdateAction(goal.id, vision.id, action.id, {
+                                      woredaIds: nextIds,
+                                      ...syncWoredaSums(nextIds),
+                                    })
+                                  }}
+                                >
+                                  {lab('1st Half', '1ኛ ግማሽ')}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="hx-btn hx-btn-ghost hx-btn-tiny"
+                                  onClick={() => {
+                                    const nextIds = officeWoredas.slice(halfIdx).map((w) => w.id)
+                                    handleUpdateAction(goal.id, vision.id, action.id, {
+                                      woredaIds: nextIds,
+                                      ...syncWoredaSums(nextIds),
+                                    })
+                                  }}
+                                >
+                                  {lab('2nd Half', '2ኛ ግማሽ')}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="hx-btn hx-btn-ghost hx-btn-tiny"
+                                  onClick={() =>
+                                    handleUpdateAction(goal.id, vision.id, action.id, {
+                                      woredaIds: [],
+                                    })
+                                  }
+                                >
+                                  {lab('None', 'ምንም')}
+                                </button>
+                                {officeWoredas.map((w) => {
+                                  const checked = selWids.includes(w.id)
+                                  return (
+                                    <label
+                                      key={w.id}
+                                      style={{ display: 'inline-flex', alignItems: 'center', gap: 3, cursor: 'pointer' }}
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        checked={checked}
+                                        onChange={(e) => {
+                                          const nextIds = e.target.checked
+                                            ? [...selWids, w.id]
+                                            : selWids.filter((id) => id !== w.id)
+                                          handleUpdateAction(goal.id, vision.id, action.id, {
+                                            woredaIds: nextIds,
+                                            ...syncWoredaSums(nextIds),
+                                          })
+                                        }}
+                                      />
+                                      <span>{locale === 'am' && w.name_am ? w.name_am : w.name}</span>
+                                    </label>
+                                  )
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        )
+                      })()}
 
                       {/* Button directly below the action we just wrote */}
                       <button
@@ -1272,6 +1456,71 @@ export function UnifiedAddRow({
                     )}
                   </td>
                 </tr>
+                {action.executionLevel === 'WOREDA' &&
+                  (action.woredaIds?.length ?? 0) > 0 &&
+                  (() => {
+                    const dbOfficeWoredas =
+                      typeof selectedOfficeId === 'number'
+                        ? woredas.filter((w) => w.office_id === selectedOfficeId)
+                        : []
+                    const pool = dbOfficeWoredas.length > 0 ? dbOfficeWoredas : FIXED_WOREDAS
+                    const selectedWoredas = pool.filter((w) => action.woredaIds?.includes(w.id))
+                    return selectedWoredas.map((wItem) => {
+                      const wArr = action.woredaWeekTargets?.[wItem.id] ?? Array(12).fill('0')
+                      const wSum = wArr.reduce((s, v) => s + (parseFloat(v) || 0), 0)
+                      return (
+                        <tr key={`${action.id}-woreda-${wItem.id}`} className="hx-woreda-subrow">
+                          <td className="hx-matrix-td-action">
+                            <span style={{ fontWeight: 600, fontSize: 12 }}>
+                              ↳ {locale === 'am' && wItem.name_am ? wItem.name_am : wItem.name}
+                            </span>
+                          </td>
+                          <td className="hx-matrix-td-unit" style={{ fontSize: 11, color: '#64748b' }}>
+                            {formatMetricUnit(action.unit_code, locale)}
+                          </td>
+                          <td className="hx-matrix-td-target" style={{ textAlign: 'right', fontWeight: 700, fontSize: 12 }}>
+                            {wSum}
+                          </td>
+                          {Array.from({ length: 12 }, (_, wIdx) => (
+                            <td key={wIdx} className="hx-matrix-td-week">
+                              <input
+                                type="number"
+                                min="0"
+                                step="any"
+                                className="hx-builder-week-input"
+                                value={wArr[wIdx] ?? '0'}
+                                onChange={(e) => {
+                                  const nextWArr = [...wArr]
+                                  nextWArr[wIdx] = e.target.value
+                                  const nextMap = {
+                                    ...(action.woredaWeekTargets ?? {}),
+                                    [wItem.id]: nextWArr,
+                                  }
+                                  const ids = action.woredaIds ?? []
+                                  const sumWeeks = Array.from({ length: 12 }, (_, wi) =>
+                                    String(
+                                      ids.reduce((s, wid) => {
+                                        const v = parseFloat(nextMap[wid]?.[wi] ?? '0')
+                                        return s + (isNaN(v) ? 0 : v)
+                                      }, 0),
+                                    ),
+                                  )
+                                  const grandTotal = sumWeeks.reduce((s, v) => s + (parseFloat(v) || 0), 0)
+                                  handleUpdateAction(goal.id, vision.id, action.id, {
+                                    woredaWeekTargets: nextMap,
+                                    weekTargets: sumWeeks,
+                                    target: String(grandTotal),
+                                  })
+                                }}
+                              />
+                            </td>
+                          ))}
+                          <td className="hx-matrix-td-del" />
+                        </tr>
+                      )
+                    })
+                  })()}
+              </React.Fragment>
               )
             })}
           </tbody>

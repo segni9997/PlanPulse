@@ -22,6 +22,8 @@ import {
   Check,
   ChevronsUpDown,
   CircleAlert,
+  Copy,
+  MapPin,
   Pencil,
   Plus,
   RotateCcw,
@@ -31,6 +33,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react'
 import { PlanImportModal } from '@/components/execution/plan-import-modal'
 import {
@@ -49,15 +52,18 @@ import { ExecutionToolbar, type ViewScope } from '@/components/execution/executi
 import { WeekLockBanner } from '@/components/execution/week-lock-banner'
 import { ExecutionTableHead } from '@/components/execution/execution-table-head'
 import { ExecutionFooter } from '@/components/execution/execution-footer'
+import { Pagination } from '@/components/ui/pagination'
 import { fmt, paceOf, valuesOf, wowAt } from '@/utils/plan-calculations'
 import { matchesSearch, useWorkspace } from '@/components/workspace-provider'
 import { errorMessage } from '@/api/client'
 import {
   useListActionsQuery,
   useListWeeksQuery,
+  useMigrateQuarterPlanMutation,
   usePlanSubmissionsQuery,
   usePlanningCalendarQuery,
   useSaveActualsMutation,
+  useSaveWoredaEntriesMutation,
   useSubmitPlanMutation,
   useAmendPlanMutation,
 } from '@/api/hadaf-api'
@@ -175,6 +181,87 @@ export function PlanExecutionView({
   const [submitPlanMutation, { isLoading: isPlanSubmitting }] = useSubmitPlanMutation()
   const [amendPlanMutation, { isLoading: isPlanAmending }] = useAmendPlanMutation()
   const [savePlanValues, { isLoading: isPlanSaving }] = useSaveActualsMutation()
+  const [saveWoredaEntries, { isLoading: isWoredaSaving }] = useSaveWoredaEntriesMutation()
+  const [expandedWoredaRows, setExpandedWoredaRows] = useState<Record<number, boolean>>({})
+  const [woredaDrafts, setWoredaDrafts] = useState<Record<string, number>>({})
+  const woredaDirtyCount = Object.keys(woredaDrafts).length
+  const totalDirtyCount = dirtyCount + woredaDirtyCount
+
+  function woredasForOffice(officeId: number) {
+    return (bootstrap?.woredas ?? []).filter((w) => w.office_id === officeId)
+  }
+
+  function rowWoredasForAction(row: ActionRow) {
+    if (row.execution_level !== 'WOREDA' && !row.has_woreda_breakdown) {
+      return []
+    }
+    const officeWoredas = woredasForOffice(row.office_id)
+    const activated = row.activated_woreda_ids ?? []
+    if (activated.length > 0) {
+      const idSet = new Set(activated)
+      const matched = officeWoredas.filter((w) => idSet.has(w.id))
+      if (matched.length > 0) return matched
+    }
+    return officeWoredas
+  }
+
+  function woredaCellValue(row: ActionRow, woredaId: number, weekId: number, sequence: number, mode: 'plan' | 'actual'): number {
+    const key = `${row.id}:${woredaId}:${weekId}`
+    const draftMatchesMode = (isPlanMode && mode === 'plan') || (!isPlanMode && mode === 'actual')
+    if (draftMatchesMode && woredaDrafts[key] !== undefined) return woredaDrafts[key]
+    const entry = row.woreda_entries?.find((e) => e.woreda_id === woredaId)
+    const cw = entry?.weeks.find((item) => item.sequence === sequence)
+    return mode === 'plan' ? (cw?.planned ?? 0) : (cw?.actual ?? 0)
+  }
+
+  function woredaRowSumForWeek(row: ActionRow, weekId: number, sequence: number, mode: 'plan' | 'actual'): number {
+    return rowWoredasForAction(row).reduce(
+      (sum, w) => sum + woredaCellValue(row, w.id, weekId, sequence, mode),
+      0,
+    )
+  }
+
+  function woredaRowTotalPlan(row: ActionRow): number {
+    return rowWoredasForAction(row).reduce(
+      (sum, w) =>
+        sum +
+        weeks.reduce((wSum, wk) => wSum + woredaCellValue(row, w.id, wk.id, wk.sequence, 'plan'), 0),
+      0,
+    )
+  }
+
+  async function handleSaveWoredaRow(targetActionId?: number) {
+    const entries = Object.entries(woredaDrafts).filter(([key]) => {
+      if (!targetActionId) return true
+      return Number(key.split(':')[0]) === targetActionId
+    })
+    if (entries.length === 0) return
+    const items = entries.map(([key, val]) => {
+      const [actionId, woredaId, weekId] = key.split(':').map(Number)
+      return isPlanMode
+        ? { action_id: actionId, woreda_id: woredaId, week_id: weekId, planned_value: val }
+        : { action_id: actionId, woreda_id: woredaId, week_id: weekId, actual_value: val }
+    })
+    try {
+      const res = await saveWoredaEntries({ items }).unwrap()
+      setWoredaDrafts((prev) => {
+        if (!targetActionId) return {}
+        const next = { ...prev }
+        for (const k of Object.keys(next)) {
+          if (Number(k.split(':')[0]) === targetActionId) delete next[k]
+        }
+        return next
+      })
+      notify(
+        lab(
+          `Saved ${res.saved} Woreda cell(s) and updated parent totals.`,
+          `${res.saved} የወረዳ ሕዋሶች ተቀምጠው የላይኛው ድምር ተዘምኗል።`,
+        ),
+      )
+    } catch (cause) {
+      notify(errorMessage(cause))
+    }
+  }
 
   const historicalWeeks: WeekInfo[] = (selectedPlanWeekData?.weeks ?? []).map((week) => {
     const month = selectedPlanQuarter?.months.find((item) => item.id === week.month_id)
@@ -199,7 +286,7 @@ export function PlanExecutionView({
   const [focusWeek, setFocusWeek] = useState(currentWeek || 1)
   const [viewScope, setViewScope] = useState<ViewScope>('overall')
   const [collapsed, setCollapsed] = useState<Record<number, boolean>>({})
-  const [manage, setManage] = useState(false)
+  const [manage, setManage] = useState(() => Boolean(isPlanMode))
   const [previewDrafts, setPreviewDrafts] = useState<PreviewRowDraft[]>([])
   const effectiveManage = isPlanMode && isCurrentPlanQuarter ? manage : false
   const [addJobFor, setAddJobFor] = useState<{ officeId: number; defaultGoal?: string } | null>(null)
@@ -223,7 +310,28 @@ export function PlanExecutionView({
   const [goalTitle, setGoalTitle] = useState('')
   const [goalTitleAm, setGoalTitleAm] = useState('')
   const [goalBusy, setGoalBusy] = useState(false)
+  const [assigningWoredas, setAssigningWoredas] = useState<{
+    row: ActionRow
+    level: 'OFFICE' | 'WOREDA'
+    selectedIds: number[]
+  } | null>(null)
+  const [assignBusy, setAssignBusy] = useState(false)
+  const [migrateOpen, setMigrateOpen] = useState(false)
+  const [migrateSourceQuarterId, setMigrateSourceQuarterId] = useState<number | undefined>(undefined)
+  const [migrateMode, setMigrateMode] = useState<'whole' | 'partial'>('whole')
+  const [migrateSelectedIds, setMigrateSelectedIds] = useState<number[]>([])
+  const [migrateQuarterPlan, migrateState] = useMigrateQuarterPlanMutation()
+  const { data: migrateSourceData } = useListActionsQuery(
+    { quarter: migrateSourceQuarterId },
+    { skip: !migrateOpen || !migrateSourceQuarterId },
+  )
+  const [clusterOffset, setClusterOffset] = useState(0)
+  const EXEC_PAGE_SIZE = 3
   const tableRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    setClusterOffset(0)
+  }, [filters.cluster, filters.office, filters.subcity, filters.search, filters.status, planQuarterId])
 
   useEffect(() => {
     if (editingGoal) {
@@ -450,11 +558,20 @@ export function PlanExecutionView({
       cluster.span = cluster.offices.reduce((sum, office) => {
         if (office.collapsed) return sum + 1
         if (office.goals.length === 0) return sum + 1
-        return sum + office.goals.reduce((gSum, g) => gSum + Math.max(1, g.rows.length), 0)
+        return (
+          sum +
+          office.goals.reduce((gSum, g) => {
+            const extraWoredaRows = g.rows.reduce(
+              (wSum, r) => wSum + (expandedWoredaRows[r.id] ? (bootstrap?.woredas ?? []).filter((w) => w.office_id === r.office_id).length : 0),
+              0,
+            )
+            return gSum + Math.max(1, g.rows.length + extraWoredaRows)
+          }, 0)
+        )
       }, 0)
     })
     return list
-  }, [bootstrap, rows, goals, collapsed, filters, viewScope, userOffice, manage])
+  }, [bootstrap, rows, goals, collapsed, filters, viewScope, userOffice, manage, expandedWoredaRows])
 
   const orderedRows = useMemo(
     () => clusters.flatMap((cluster) => cluster.offices.flatMap((office) => (office.collapsed ? [] : office.rows))),
@@ -551,6 +668,7 @@ export function PlanExecutionView({
   async function handleAddGoal(officeId: number, title: string, titleAm: string, code?: string) {
     return createGoal({
       office_id: officeId,
+      quarter_id: planQuarterId,
       title,
       title_am: titleAm || undefined,
       code,
@@ -606,14 +724,27 @@ export function PlanExecutionView({
   }
 
   async function saveJob(officeId: number, draft: JobDraftInput) {
-    return addAction({
-      office_id: officeId,
-      goal: draft.goal,
-      action: draft.action,
-      unit_code: draft.unitCode,
-      target: draft.target,
-      status: draft.status,
-    })
+    return addAction(
+      {
+        office_id: officeId,
+        execution_level: draft.executionLevel ?? 'OFFICE',
+        woreda_id: draft.executionLevel === 'WOREDA' ? draft.woredaId ?? null : null,
+        woreda_ids: draft.executionLevel === 'WOREDA' ? draft.woredaIds : undefined,
+        woreda_codes: draft.executionLevel === 'WOREDA' ? draft.woredaCodes : undefined,
+        goal: draft.goal,
+        vision: draft.vision,
+        action: draft.action,
+        unit_code: draft.unitCode,
+        target: draft.target,
+        status: draft.status,
+        quarter_id: planQuarterId,
+      },
+      (newId) => {
+        if (draft.executionLevel === 'WOREDA') {
+          setExpandedWoredaRows((prev) => ({ ...prev, [newId]: true }))
+        }
+      },
+    )
   }
 
   async function savePlanGrid(): Promise<boolean> {
@@ -713,14 +844,14 @@ export function PlanExecutionView({
     }
   }
 
-  function cellInput(row: ActionRow, cell: WeekCell) {
+  function cellInput(row: ActionRow, cell: WeekCell, readOnlyWoredaSum = false) {
     const key = `${row.id}:${cell.sequence}`
     const draft = pending[key]
 
     if (isPlanMode) {
       const planDraft = draft?.planned
       const planValue = planDraft !== undefined ? planDraft : (cell.planned || 0)
-      const planAllowed = canManagePlan
+      const planAllowed = canManagePlan && !readOnlyWoredaSum
       return (
         <div className="hx-plan-cell-inner is-plan-target-cell">
           <input
@@ -756,7 +887,7 @@ export function PlanExecutionView({
     }
 
     const value = draft?.value !== undefined ? draft.value : cell.actual
-    const allowed = mutationAllowed(cell)
+    const allowed = mutationAllowed(cell) && !readOnlyWoredaSum
     const lockedReason = !editable
       ? lab('Your role cannot enter weekly actuals.', 'ሚናዎ ሳምንታዊ እውነተኛ አሃዞችን ማስገባት አይችልም።')
       : cell.locked
@@ -988,14 +1119,35 @@ export function PlanExecutionView({
             </button>
           )}
           {isPlanMode && canManagePlan && (
-            <button
-              className="hx-btn hx-btn-ghost"
-              onClick={() => setShowImportModal(true)}
-              disabled={dirtyCount > 0}
-              title={lab('Import plan via Excel template or past quarter', 'በExcel ቅጽ ወይም ካለፈው ሩብ ዓመት እቅድ አስመጣ')}
-            >
-              <Upload size={15} /> {lab('Import Plan', 'እቅድ አስመጣ')}
-            </button>
+            <>
+              {planQuarters.some((q) => q.id !== planQuarterId) && (
+                <button
+                  type="button"
+                  className="hx-btn hx-btn-ghost"
+                  onClick={() => {
+                    const prevList = planQuarters.filter((q) => q.id !== planQuarterId)
+                    const currentIdx = planQuarters.findIndex((q) => q.id === planQuarterId)
+                    const fallbackPrev =
+                      currentIdx > 0 ? planQuarters[currentIdx - 1] : prevList[0]
+                    setMigrateSourceQuarterId(fallbackPrev?.id)
+                    setMigrateMode('whole')
+                    setMigrateSelectedIds([])
+                    setMigrateOpen(true)
+                  }}
+                  title={lab('Migrate Goals, Objectives & Actions from a previous quarter', 'ግብ፣ ዓላማ እና ተግባርን ካለፈው ሩብ ዓመት አምጣ')}
+                >
+                  <Copy size={15} /> {lab('Migrate from Previous', 'ካለፈው ሩብ ዓመት አምጣ')}
+                </button>
+              )}
+              <button
+                className="hx-btn hx-btn-ghost"
+                onClick={() => setShowImportModal(true)}
+                disabled={dirtyCount > 0}
+                title={lab('Import plan via Excel template or past quarter', 'በExcel ቅጽ ወይም ካለፈው ሩብ ዓመት እቅድ አስመጣ')}
+              >
+                <Upload size={15} /> {lab('Import Plan', 'እቅድ አስመጣ')}
+              </button>
+            </>
           )}
           {isPlanMode && canSubmitPlan && (
             <button
@@ -1089,18 +1241,32 @@ export function PlanExecutionView({
               <Pencil size={14} /> {isPlanAmending ? lab('Amending…', 'በማሻሻል ላይ…') : lab('Amend Plan', 'እቅድ አሻሽል')}
             </button>
           )}
-          {dirtyCount > 0 ? (
+          {totalDirtyCount > 0 ? (
             <>
-              <button className="hx-btn hx-btn-ghost" onClick={discard}>
+              <button
+                className="hx-btn hx-btn-ghost"
+                onClick={() => {
+                  discard()
+                  setWoredaDrafts({})
+                }}
+              >
                 <RotateCcw size={15} /> {lab('Discard', 'ሰርዝ')}
               </button>
               <button
                 className="hx-btn hx-btn-primary"
-                onClick={isPlanMode ? savePlanGrid : save}
-                disabled={saving || isPlanSaving}
+                onClick={async () => {
+                  if (woredaDirtyCount > 0) await handleSaveWoredaRow()
+                  if (dirtyCount > 0) {
+                    if (isPlanMode) await savePlanGrid()
+                    else await save()
+                  }
+                }}
+                disabled={saving || isPlanSaving || isWoredaSaving}
               >
                 <Save size={15} />
-                {saving || isPlanSaving ? lab('Saving…', 'በማስቀመጥ…') : `${lab('Save', 'አስቀምጥ')} ${dirtyCount}`}
+                {saving || isPlanSaving || isWoredaSaving
+                  ? lab('Saving…', 'በማስቀመጥ…')
+                  : `${lab('Save', 'አስቀምጥ')} ${totalDirtyCount}`}
               </button>
             </>
           ) : (
@@ -1292,6 +1458,7 @@ export function PlanExecutionView({
             locale={locale}
             clusters={bootstrap?.clusters ?? []}
             offices={bootstrap?.offices ?? []}
+            woredas={bootstrap?.woredas ?? []}
             goals={goals}
             quarterId={planQuarterId}
             units={(bootstrap?.units ?? []).map((u) => ({
@@ -1302,7 +1469,11 @@ export function PlanExecutionView({
             onSaveRows={async (drafts) => {
               let allOk = true
               for (const draft of drafts) {
-                const ok = await addAction(draft)
+                const ok = await addAction(draft, (newId) => {
+                  if (draft.execution_level === 'WOREDA') {
+                    setExpandedWoredaRows((prev) => ({ ...prev, [newId]: true }))
+                  }
+                })
                 if (!ok) allOk = false
               }
               setPreviewDrafts([])
@@ -1336,7 +1507,7 @@ export function PlanExecutionView({
               manage={effectiveManage}
             />
             <tbody>
-              {clusters.map((cluster) => {
+              {clusters.slice(clusterOffset, clusterOffset + EXEC_PAGE_SIZE).map((cluster) => {
                 const clusterHasOffices = cluster.offices.length > 0
                 let clusterSpan = 0
                 if (!clusterHasOffices) {
@@ -1365,7 +1536,11 @@ export function PlanExecutionView({
                       const gPreviews = officeMatchingPreviews.filter(
                         (p) => p.goal.trim().toLowerCase() === (g.goal || '').trim().toLowerCase(),
                       )
-                      return gSum + Math.max(1, g.rows.length + gPreviews.length)
+                      const extraWoredaRows = g.rows.reduce(
+                        (wSum, r) => wSum + (expandedWoredaRows[r.id] ? rowWoredasForAction(r).length : 0),
+                        0,
+                      )
+                      return gSum + Math.max(1, g.rows.length + gPreviews.length + extraWoredaRows)
                     }, 0)
                     const newGoalPreviews = officeMatchingPreviews.filter(
                       (p) =>
@@ -1501,7 +1676,11 @@ export function PlanExecutionView({
                                   const gPreviews = officeMatchingPreviews.filter(
                                     (p) => p.goal.trim().toLowerCase() === (g.goal || '').trim().toLowerCase(),
                                   )
-                                  return s + Math.max(1, g.rows.length + gPreviews.length)
+                                  const extraWoredaRows = g.rows.reduce(
+                                    (wSum, r) => wSum + (expandedWoredaRows[r.id] ? rowWoredasForAction(r).length : 0),
+                                    0,
+                                  )
+                                  return s + Math.max(1, g.rows.length + gPreviews.length + extraWoredaRows)
                                 }, 0)) + officeNewGoalPreviews.length
 
                           const clusterCellNode = () =>
@@ -1754,6 +1933,7 @@ export function PlanExecutionView({
                                       label: unit.label,
                                       symbol: unit.symbol,
                                     }))}
+                                    woredas={(bootstrap?.woredas ?? []).filter((w) => w.office_id === office.id)}
                                     colSpan={columnCount - (showClusterColumn ? 1 : 0)}
                                     onSave={saveJob}
                                     onCancel={() => setAddJobFor(null)}
@@ -1864,7 +2044,11 @@ export function PlanExecutionView({
                                         p.goal.trim().toLowerCase() === (goal.goal || '').trim().toLowerCase(),
                                     )
                                   : []
-                                const goalSpan = Math.max(1, goal.rows.length + matchingPreviews.length)
+                                const extraGoalWoredas = goal.rows.reduce(
+                                  (wSum, r) => wSum + (expandedWoredaRows[r.id] ? rowWoredasForAction(r).length : 0),
+                                  0,
+                                )
+                                const goalSpan = Math.max(1, goal.rows.length + matchingPreviews.length + extraGoalWoredas)
 
                                 if (goal.rows.length === 0) {
                                   const firstOfOffice = goalIndex === 0
@@ -2031,8 +2215,28 @@ export function PlanExecutionView({
                                         noteCell?.status === 'SUBMITTED' ||
                                         noteCell?.status === 'APPROVED'
 
+                                      const hasOfficeWoredas = rowWoredasForAction(row).length > 0
+                                      const hasLiveWoredaDrafts = Object.keys(woredaDrafts).some(
+                                        (k) => Number(k.split(':')[0]) === row.id,
+                                      )
+                                      const hasWoredaPlan = woredaRowTotalPlan(row) > 0
+                                      const useWoredaPlanSum =
+                                        (isPlanMode && hasLiveWoredaDrafts) || hasWoredaPlan
+                                      const useWoredaActualSum =
+                                        !isPlanMode && hasOfficeWoredas && (hasLiveWoredaDrafts || row.has_woreda_breakdown)
+                                      const rowWoredas = expandedWoredaRows[row.id] ? rowWoredasForAction(row) : []
+                                      const liveParentTarget =
+                                        isPlanMode && useWoredaPlanSum ? woredaRowTotalPlan(row) : row.target
+                                      const liveMonthActual = useWoredaActualSum
+                                        ? monthWeeks.reduce((s, w) => s + woredaRowSumForWeek(row, w.week_id, w.sequence, 'actual'), 0)
+                                        : monthActual
+                                      const liveMonthPlan = useWoredaPlanSum
+                                        ? monthWeeks.reduce((s, w) => s + woredaRowSumForWeek(row, w.week_id, w.sequence, 'plan'), 0)
+                                        : monthPlan
+
                                       return (
-                                        <tr key={row.id} className="hx-plan-row" data-row={row.id}>
+                                        <Fragment key={row.id}>
+                                          <tr className="hx-plan-row" data-row={row.id}>
                                           {firstOfOffice ? clusterCellNode() : null}
                                           {rowIndex === 0 && goalIndex === 0 ? officeCell(officeTotalSpan) : null}
                                           {rowIndex === 0 ? (
@@ -2138,8 +2342,79 @@ export function PlanExecutionView({
                                                 )}
                                                 <small>
                                                   {row.code}
+                                                  {row.execution_level === 'WOREDA' && row.woreda
+                                                    ? ` · ${locale === 'am' && row.woreda_am ? row.woreda_am : row.woreda}`
+                                                    : ''}
                                                   {row.tags && ` · ${row.tags.split(',').map((tag) => `#${tag.trim()}`).join(' ')}`}
                                                 </small>
+                                                {(hasOfficeWoredas || (isPlanMode && canManagePlan)) && (
+                                                    <div style={{ marginTop: 4, display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                                                      {hasOfficeWoredas && (
+                                                        <button
+                                                          type="button"
+                                                          className={`hx-woreda-expand-btn ${expandedWoredaRows[row.id] ? 'is-expanded' : ''}`}
+                                                          aria-expanded={Boolean(expandedWoredaRows[row.id])}
+                                                          onClick={() =>
+                                                            setExpandedWoredaRows((prev) => ({
+                                                              ...prev,
+                                                              [row.id]: !prev[row.id],
+                                                            }))
+                                                          }
+                                                          title={
+                                                            expandedWoredaRows[row.id]
+                                                              ? lab('Hide Woredas', 'ወረዳዎችን ደብቅ')
+                                                              : lab('Show Woredas', 'ወረዳዎችን አሳይ')
+                                                          }
+                                                        >
+                                                          <MapPin size={11} />
+                                                          {lab(
+                                                            `Woredas (${rowWoredasForAction(row).length})`,
+                                                            `ወረዳዎች (${rowWoredasForAction(row).length})`,
+                                                          )}
+                                                          {row.has_woreda_breakdown ? ' ✓' : ''}
+                                                        </button>
+                                                      )}
+                                                      {isPlanMode && canManagePlan && (
+                                                        <button
+                                                          type="button"
+                                                          className="hx-btn hx-btn-ghost hx-btn-tiny"
+                                                          onClick={() => {
+                                                            const initLevel: 'OFFICE' | 'WOREDA' =
+                                                              row.execution_level === 'WOREDA' || row.has_woreda_breakdown
+                                                                ? 'WOREDA'
+                                                                : 'OFFICE'
+                                                            const initIds =
+                                                              initLevel === 'WOREDA'
+                                                                ? (row.activated_woreda_ids?.length ?? 0) > 0
+                                                                  ? row.activated_woreda_ids
+                                                                  : woredasForOffice(row.office_id).map((w) => w.id)
+                                                                : []
+                                                            setAssigningWoredas({
+                                                              row,
+                                                              level: initLevel,
+                                                              selectedIds: initIds,
+                                                            })
+                                                          }}
+                                                          title={lab('Assign or edit Woredas for this action', 'ለዚህ ተግባር ወረዳዎችን መድብ / አስተካክል')}
+                                                        >
+                                                          <MapPin size={11} />{' '}
+                                                          {hasOfficeWoredas
+                                                            ? lab('Edit Woredas', 'ወረዳ አስተካክል')
+                                                            : lab('Assign Woredas', 'ወረዳዎችን መድብ')}
+                                                        </button>
+                                                      )}
+                                                      {Object.keys(woredaDrafts).some((k) => Number(k.split(':')[0]) === row.id) && (
+                                                        <button
+                                                          type="button"
+                                                          className="hx-btn hx-btn-primary hx-btn-tiny"
+                                                          disabled={isWoredaSaving}
+                                                          onClick={() => void handleSaveWoredaRow(row.id)}
+                                                        >
+                                                          <Save size={11} /> {lab('Save Woredas', 'ወረዳዎችን አስቀምጥ')}
+                                                        </button>
+                                                      )}
+                                                    </div>
+                                                  )}
                                               </div>
                                             </div>
                                             {!isPlanMode && (
@@ -2187,7 +2462,7 @@ export function PlanExecutionView({
 
                                           {/* Quarter Target Column */}
                                           <td className="hx-plan-num hx-plan-wow">
-                                            {effectiveManage && canManagePlan ? (
+                                            {effectiveManage && canManagePlan && !hasOfficeWoredas ? (
                                               <EditableNumber
                                                 value={row.target}
                                                 ariaLabel={`${row.action} target`}
@@ -2195,7 +2470,7 @@ export function PlanExecutionView({
                                               />
                                             ) : (
                                               <>
-                                                {fmt(row.target)} <small>{formatMetricUnit(row.unit, locale)}</small>
+                                                {fmt(liveParentTarget)} <small>{formatMetricUnit(row.unit, locale)}</small>
                                               </>
                                             )}
                                           </td>
@@ -2205,10 +2480,10 @@ export function PlanExecutionView({
                                             <td className="hx-plan-comparison">
                                               <div className="hx-comparison-badges">
                                                 <span className="hx-comp-pill is-info" title={lab('Monthly plan', 'ወርሃዊ ዕቅድ')}>
-                                                  P: {fmt(monthPlan)}
+                                                  P: {fmt(liveMonthPlan)}
                                                 </span>
                                                 <span className="hx-comp-pill is-info" title={lab('Monthly report', 'ወርሃዊ ሪፖርት')}>
-                                                  R: {fmt(monthActual)}
+                                                  R: {fmt(liveMonthActual)}
                                                 </span>
                                               </div>
                                             </td>
@@ -2216,7 +2491,7 @@ export function PlanExecutionView({
 
                                           {/* Week Cells */}
                                           {visibleWeeks.map((w) => {
-                                            const cell: WeekCell = row.weeks.find((item) => item.sequence === w.sequence) ?? {
+                                            const baseCell: WeekCell = row.weeks.find((item) => item.sequence === w.sequence) ?? {
                                               week_id: w.id,
                                               sequence: w.sequence,
                                               actual: 0,
@@ -2229,12 +2504,21 @@ export function PlanExecutionView({
                                               locked: Boolean(w.is_locked),
                                               opens_on: w.starts_on,
                                             }
+                                            const cell: WeekCell = {
+                                              ...baseCell,
+                                              planned: useWoredaPlanSum
+                                                ? woredaRowSumForWeek(row, w.id, w.sequence, 'plan')
+                                                : baseCell.planned,
+                                              actual: useWoredaActualSum
+                                                ? woredaRowSumForWeek(row, w.id, w.sequence, 'actual')
+                                                : baseCell.actual,
+                                            }
                                             return (
                                               <td
                                                 key={w.sequence}
                                                 className={`hx-plan-cell ${w.sequence === focusWeek ? 'is-focus' : ''} ${w.state !== 'open' && !isPlanMode ? 'is-locked' : ''}`}
                                               >
-                                                {cellInput(row, cell)}
+                                                {cellInput(row, cell, hasOfficeWoredas)}
                                               </td>
                                             )
                                           })}
@@ -2274,6 +2558,96 @@ export function PlanExecutionView({
                                             </td>
                                           )}
                                         </tr>
+                                        {rowWoredas.map((woreda) => {
+                                          const wTotalPlan = weeks.reduce(
+                                            (s, wk) => s + woredaCellValue(row, woreda.id, wk.id, wk.sequence, 'plan'),
+                                            0,
+                                          )
+                                          const wMonthActual = visibleWeeks.reduce(
+                                            (s, wk) => s + woredaCellValue(row, woreda.id, wk.id, wk.sequence, 'actual'),
+                                            0,
+                                          )
+                                          const wMonthPlan = visibleWeeks.reduce(
+                                            (s, wk) => s + woredaCellValue(row, woreda.id, wk.id, wk.sequence, 'plan'),
+                                            0,
+                                          )
+                                          return (
+                                            <tr key={`woreda-sub-${row.id}-${woreda.id}`} className="hx-woreda-subrow">
+                                              <td className="hx-plan-vision" />
+                                              <td className="hx-plan-action">
+                                                <div className="hx-plan-title">
+                                                  <MapPin size={12} className="hx-muted" />
+                                                  <strong>
+                                                    {locale === 'am' && woreda.name_am ? woreda.name_am : woreda.name}
+                                                  </strong>
+                                                </div>
+                                              </td>
+                                              <td className="hx-plan-unit">{formatMetricUnit(row.unit, locale)}</td>
+                                              <td className="hx-plan-num hx-plan-wow">
+                                                {fmt(isPlanMode ? wTotalPlan : wMonthActual)}{' '}
+                                                <small>{formatMetricUnit(row.unit, locale)}</small>
+                                              </td>
+                                              {!isPlanMode && (
+                                                <td className="hx-plan-comparison">
+                                                  <div className="hx-comparison-badges">
+                                                    <span className="hx-comp-pill is-info" title={lab('Monthly plan', 'ወርሃዊ ዕቅድ')}>
+                                                      P: {fmt(wMonthPlan)}
+                                                    </span>
+                                                    <span className="hx-comp-pill is-info" title={lab('Monthly report', 'ወርሃዊ ሪፖርት')}>
+                                                      R: {fmt(wMonthActual)}
+                                                    </span>
+                                                  </div>
+                                                </td>
+                                              )}
+                                              {visibleWeeks.map((w) => {
+                                                const dKey = `${row.id}:${woreda.id}:${w.id}`
+                                                const val = woredaCellValue(
+                                                  row,
+                                                  woreda.id,
+                                                  w.id,
+                                                  w.sequence,
+                                                  isPlanMode ? 'plan' : 'actual',
+                                                )
+                                                const canInput = isPlanMode
+                                                  ? canManagePlan
+                                                  : editable && !w.is_locked && w.state !== 'upcoming' && (w.state === 'open' || canEditPast)
+                                                return (
+                                                  <td
+                                                    key={w.id}
+                                                    className={`hx-plan-cell ${w.sequence === focusWeek ? 'is-focus' : ''} ${w.state !== 'open' && !isPlanMode ? 'is-locked' : ''}`}
+                                                  >
+                                                    <div className="hx-plan-cell-inner">
+                                                      {!isPlanMode && (
+                                                        <div className="hx-week-plan-banner">
+                                                          {woredaCellValue(row, woreda.id, w.id, w.sequence, 'plan')}
+                                                        </div>
+                                                      )}
+                                                      <input
+                                                        type="number"
+                                                        min="0"
+                                                        step="any"
+                                                        className={`hx-plan-input ${isPlanMode ? 'is-plan-target' : ''}`}
+                                                        disabled={!canInput}
+                                                        value={val === 0 && woredaDrafts[dKey] === undefined ? '' : val}
+                                                        placeholder="0"
+                                                        onChange={(e) =>
+                                                          setWoredaDrafts((prev) => ({
+                                                            ...prev,
+                                                            [dKey]: Number(e.target.value),
+                                                          }))
+                                                        }
+                                                      />
+                                                    </div>
+                                                  </td>
+                                                )
+                                              })}
+                                              {!isPlanMode && <td className="hx-plan-num hx-plan-wow">—</td>}
+                                              {SHOW_FORECAST && <td className="hx-plan-pace-col">—</td>}
+                                              {effectiveManage && <td className="hx-plan-actions-cell">—</td>}
+                                            </tr>
+                                          )
+                                        })}
+                                      </Fragment>
                                       )
                                     })}
                                     {matchingPreviews.map((pDraft) =>
@@ -2329,6 +2703,7 @@ export function PlanExecutionView({
                                     label: unit.label,
                                     symbol: unit.symbol,
                                   }))}
+                                  woredas={(bootstrap?.woredas ?? []).filter((w) => w.office_id === office.id)}
                                   colSpan={columnCount - (showClusterColumn ? 1 : 0)}
                                   onSave={saveJob}
                                   onCancel={() => setAddJobFor(null)}
@@ -2410,6 +2785,16 @@ export function PlanExecutionView({
           </table>
         </div>
 
+        {clusters.length > EXEC_PAGE_SIZE && (
+          <Pagination
+            count={clusters.length}
+            limit={EXEC_PAGE_SIZE}
+            offset={clusterOffset}
+            onOffsetChange={setClusterOffset}
+            locale={locale}
+          />
+        )}
+
         <ExecutionFooter
           locale={locale}
           rowsCount={rows.length}
@@ -2458,6 +2843,337 @@ export function PlanExecutionView({
           : undefined}
         onQuarterImported={setSelectedPlanQuarterId}
       />
+
+      {migrateOpen && (
+        <div className="hx-modal-overlay" role="dialog" aria-modal="true" onClick={() => !migrateState.isLoading && setMigrateOpen(false)}>
+          <div className="hx-modal is-large" onClick={(e) => e.stopPropagation()}>
+            <div className="hx-modal-head">
+              <div>
+                <h3>{lab('Migrate from Previous Quarter', 'ካለፈው ሩብ ዓመት አምጣ')}</h3>
+                <p>
+                  {lab(
+                    'Copy only Goal, Objective, and Action Item (whole or partial). Targets and Woreda entries start fresh at 0.',
+                    'ግብ፣ ዓላማ እና ተግባርን ብቻ (በሙሉ ወይም በከፊል) ያምጡ። ዒላማ እና የወረዳ ምደባ በ0 ይጀምራሉ።',
+                  )}
+                </p>
+              </div>
+              <button type="button" className="hx-modal-close" onClick={() => !migrateState.isLoading && setMigrateOpen(false)}>
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="hx-modal-body">
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                <label style={{ display: 'grid', gap: 4, flex: '1 1 220px' }}>
+                  <span style={{ fontWeight: 600, fontSize: 13 }}>{lab('Source Quarter', 'መነሻ ሩብ ዓመት')}</span>
+                  <select
+                    className="hx-select"
+                    value={migrateSourceQuarterId ?? ''}
+                    onChange={(e) => {
+                      setMigrateSourceQuarterId(Number(e.target.value) || undefined)
+                      setMigrateSelectedIds([])
+                    }}
+                  >
+                    {planQuarters
+                      .filter((q) => q.id !== planQuarterId)
+                      .map((q) => (
+                        <option key={q.id} value={q.id}>
+                          {q.fiscalYear} · {formatCycleLabel(q, locale)}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+
+                <label style={{ display: 'grid', gap: 4, flex: '1 1 200px' }}>
+                  <span style={{ fontWeight: 600, fontSize: 13 }}>{lab('Migration Scope', 'የዝውውር መጠን')}</span>
+                  <select
+                    className="hx-select"
+                    value={migrateMode}
+                    onChange={(e) => {
+                      const next = e.target.value as 'whole' | 'partial'
+                      setMigrateMode(next)
+                      if (next === 'partial' && migrateSelectedIds.length === 0) {
+                        setMigrateSelectedIds((migrateSourceData?.rows ?? []).map((r) => r.id))
+                      }
+                    }}
+                  >
+                    <option value="whole">{lab('Whole (All Goals & Actions)', 'በሙሉ (ሁሉም ግቦች እና ተግባራት)')}</option>
+                    <option value="partial">{lab('Partial (Select specific items)', 'በከፊል (ተመርጠው የሚገቡ)')}</option>
+                  </select>
+                </label>
+              </div>
+
+              {migrateMode === 'partial' && (
+                <div style={{ display: 'grid', gap: 8 }}>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <button
+                      type="button"
+                      className="hx-btn hx-btn-ghost hx-btn-tiny"
+                      onClick={() => setMigrateSelectedIds((migrateSourceData?.rows ?? []).map((r) => r.id))}
+                    >
+                      {lab('Select all', 'ሁሉንም ምረጥ')}
+                    </button>
+                    <button
+                      type="button"
+                      className="hx-btn hx-btn-ghost hx-btn-tiny"
+                      onClick={() => setMigrateSelectedIds([])}
+                    >
+                      {lab('Clear all', 'ሁሉንም አጽዳ')}
+                    </button>
+                    <span className="hx-muted" style={{ fontSize: 12 }}>
+                      {migrateSelectedIds.length} / {(migrateSourceData?.rows ?? []).length} {lab('selected', 'ተመርጠዋል')}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gap: 6,
+                      maxHeight: 260,
+                      overflowY: 'auto',
+                      padding: 10,
+                      border: '1px solid var(--hx-line)',
+                      borderRadius: 8,
+                    }}
+                  >
+                    {(migrateSourceData?.rows ?? []).map((r) => {
+                      const checked = migrateSelectedIds.includes(r.id)
+                      return (
+                        <label
+                          key={r.id}
+                          style={{ display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer', fontSize: 12.5 }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={(e) =>
+                              setMigrateSelectedIds((prev) =>
+                                e.target.checked ? [...prev, r.id] : prev.filter((id) => id !== r.id),
+                              )
+                            }
+                          />
+                          <span>
+                            <strong>{r.office}</strong> · {r.goal}
+                            {r.vision ? ` — ${r.vision}` : ''} → <em>{r.action}</em>
+                          </span>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="hx-modal-foot">
+              <button type="button" className="hx-btn hx-btn-ghost" onClick={() => !migrateState.isLoading && setMigrateOpen(false)}>
+                {lab('Cancel', 'ሰርዝ')}
+              </button>
+              <button
+                type="button"
+                className="hx-btn hx-btn-primary"
+                disabled={
+                  migrateState.isLoading ||
+                  !planQuarterId ||
+                  !migrateSourceQuarterId ||
+                  (migrateMode === 'partial' && migrateSelectedIds.length === 0)
+                }
+                onClick={async () => {
+                  if (!planQuarterId || !migrateSourceQuarterId) return
+                  try {
+                    const res = await migrateQuarterPlan({
+                      target_quarter_id: planQuarterId,
+                      source_quarter_id: migrateSourceQuarterId,
+                      action_ids: migrateMode === 'partial' ? migrateSelectedIds : undefined,
+                    }).unwrap()
+                    notify(
+                      lab(
+                        `Migrated ${res.migrated_goals} goal(s) and ${res.migrated_actions} action(s).`,
+                        `${res.migrated_goals} ግብ(ዎች) እና ${res.migrated_actions} ተግባር(ራት) ተዛውረዋል።`,
+                      ),
+                    )
+                    setMigrateOpen(false)
+                  } catch (cause) {
+                    notify(errorMessage(cause))
+                  }
+                }}
+              >
+                {migrateState.isLoading ? lab('Migrating…', 'በማዛወር ላይ…') : lab('Migrate', 'አዛውር')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {assigningWoredas && (() => {
+        const dbWoredas = woredasForOffice(assigningWoredas.row.office_id)
+        const fixedPool = Array.from({ length: 14 }, (_, i) => {
+          const n = String(i + 1).padStart(2, '0')
+          return {
+            id: -(i + 1),
+            name: `Woreda ${n}`,
+            name_am: `ወረዳ ${n}`,
+            code: `W${n}`,
+            office_id: assigningWoredas.row.office_id,
+            office: assigningWoredas.row.office,
+            cluster_id: assigningWoredas.row.cluster_id,
+          }
+        })
+        const pool = [...dbWoredas]
+        const existingCodes = new Set(dbWoredas.map((w) => (w.code || '').trim().toUpperCase()))
+        const existingNames = new Set(dbWoredas.map((w) => w.name.trim().toLowerCase()))
+        for (const fw of fixedPool) {
+          if (!existingCodes.has(fw.code) && !existingNames.has(fw.name.toLowerCase())) {
+            pool.push(fw)
+          }
+        }
+        pool.sort((a, b) => a.name.localeCompare(b.name))
+        const halfIdx = Math.ceil(pool.length / 2)
+        const selIds = assigningWoredas.selectedIds
+        return (
+          <div className="hx-modal-overlay" role="dialog" aria-modal="true" onClick={() => !assignBusy && setAssigningWoredas(null)}>
+            <div className="hx-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="hx-modal-head">
+                <div>
+                  <h3>{lab('Assign Woredas to Action', 'ለተግባሩ ወረዳዎችን መድብ')}</h3>
+                  <p>{assigningWoredas.row.action}</p>
+                </div>
+                <button type="button" className="hx-modal-close" onClick={() => !assignBusy && setAssigningWoredas(null)}>
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="hx-modal-body">
+                <label style={{ display: 'grid', gap: 4 }}>
+                  <span style={{ fontWeight: 600, fontSize: 13 }}>{lab('Execution Scope', 'የአፈጻጸም ደረጃ')}</span>
+                  <select
+                    className="hx-select"
+                    value={assigningWoredas.level}
+                    onChange={(e) => {
+                      const next = e.target.value as 'OFFICE' | 'WOREDA'
+                      setAssigningWoredas((prev) =>
+                        prev ? { ...prev, level: next, selectedIds: next === 'OFFICE' ? [] : prev.selectedIds } : null,
+                      )
+                    }}
+                  >
+                    <option value="OFFICE">{lab('Office level (no Woredas)', 'የጽ/ቤት ደረጃ (ወረዳ የለም)')}</option>
+                    <option value="WOREDA">{lab('Include Woredas', 'ወረዳዎችን ያካትታል')}</option>
+                  </select>
+                </label>
+
+                {assigningWoredas.level === 'WOREDA' && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="hx-btn hx-btn-ghost hx-btn-tiny"
+                        onClick={() =>
+                          setAssigningWoredas((prev) => (prev ? { ...prev, selectedIds: pool.map((w) => w.id) } : null))
+                        }
+                      >
+                        {lab('All', 'ሁሉንም')}
+                      </button>
+                      <button
+                        type="button"
+                        className="hx-btn hx-btn-ghost hx-btn-tiny"
+                        onClick={() =>
+                          setAssigningWoredas((prev) =>
+                            prev ? { ...prev, selectedIds: pool.slice(0, halfIdx).map((w) => w.id) } : null,
+                          )
+                        }
+                      >
+                        {lab('1st Half', '1ኛ ግማሽ')}
+                      </button>
+                      <button
+                        type="button"
+                        className="hx-btn hx-btn-ghost hx-btn-tiny"
+                        onClick={() =>
+                          setAssigningWoredas((prev) =>
+                            prev ? { ...prev, selectedIds: pool.slice(halfIdx).map((w) => w.id) } : null,
+                          )
+                        }
+                      >
+                        {lab('2nd Half', '2ኛ ግማሽ')}
+                      </button>
+                      <button
+                        type="button"
+                        className="hx-btn hx-btn-ghost hx-btn-tiny"
+                        onClick={() =>
+                          setAssigningWoredas((prev) => (prev ? { ...prev, selectedIds: [] } : null))
+                        }
+                      >
+                        {lab('None', 'ምንም')}
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+                        gap: 6,
+                        padding: 10,
+                        border: '1px solid var(--hx-line)',
+                        borderRadius: 8,
+                        maxHeight: 240,
+                        overflowY: 'auto',
+                      }}
+                    >
+                      {pool.map((w) => {
+                        const checked = selIds.includes(w.id)
+                        return (
+                          <label key={w.id} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontSize: 13 }}>
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={(e) => {
+                                const next = e.target.checked
+                                  ? [...selIds, w.id]
+                                  : selIds.filter((id) => id !== w.id)
+                                setAssigningWoredas((prev) => (prev ? { ...prev, selectedIds: next } : null))
+                              }}
+                            />
+                            <span>{locale === 'am' && w.name_am ? w.name_am : w.name}</span>
+                          </label>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="hx-modal-foot">
+                <button type="button" className="hx-btn hx-btn-ghost" onClick={() => !assignBusy && setAssigningWoredas(null)}>
+                  {lab('Cancel', 'ሰርዝ')}
+                </button>
+                <button
+                  type="button"
+                  className="hx-btn hx-btn-primary"
+                  disabled={assignBusy || (assigningWoredas.level === 'WOREDA' && selIds.length === 0)}
+                  onClick={async () => {
+                    setAssignBusy(true)
+                    const posIds = selIds.filter((id) => id > 0)
+                    const codes = selIds
+                      .filter((id) => id < 0)
+                      .map((id) => `W${String(Math.abs(id)).padStart(2, '0')}`)
+                    const ok = await editAction(assigningWoredas.row.id, {
+                      execution_level: assigningWoredas.level,
+                      woreda_ids: assigningWoredas.level === 'WOREDA' && posIds.length > 0 ? posIds : undefined,
+                      woreda_codes: assigningWoredas.level === 'WOREDA' && codes.length > 0 ? codes : undefined,
+                      quarter_id: planQuarterId,
+                    })
+                    setAssignBusy(false)
+                    if (ok) {
+                      if (assigningWoredas.level === 'WOREDA') {
+                        setExpandedWoredaRows((prev) => ({ ...prev, [assigningWoredas.row.id]: true }))
+                      }
+                      setAssigningWoredas(null)
+                    }
+                  }}
+                >
+                  {assignBusy ? lab('Saving…', 'በማስቀመጥ ላይ…') : lab('Save Assignment', 'ምደባን አስቀምጥ')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )
+      })()}
     </section>
   )
 }

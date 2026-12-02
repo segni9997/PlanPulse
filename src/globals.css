@@ -1836,6 +1836,115 @@ body { background: var(--hx-bg); color: var(--hx-ink-2); font-size: var(--hx-tex
   font-variant-numeric: tabular-nums;
 }
 
+/* Segmented controls & enhanced Report/Woreda UI */
+.hx-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--hx-surface-alt, #f1f5f4);
+  border: 1px solid var(--hx-line);
+}
+.hx-segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hx-ink-muted, #52635d);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.hx-segmented button:hover {
+  color: var(--hx-ink);
+}
+.hx-segmented button.is-active {
+  background: var(--hx-teal);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.28);
+}
+
+.hx-report-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--hx-surface);
+  border: 1px solid var(--hx-line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.hx-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.hx-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.hx-filter-chip button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+}
+
+.hx-woreda-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--hx-teal-soft);
+  color: #0b5a54;
+  border: 1px solid #c6e4de;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.hx-woreda-expand-btn:hover {
+  background: #dceee9;
+  border-color: #9fcac2;
+}
+.hx-woreda-expand-btn.is-expanded {
+  background: var(--hx-teal);
+  color: #ffffff;
+  border-color: var(--hx-teal);
+}
+
+.hx-woreda-subrow td {
+  background: #f3f8f6;
+  border-top: 1px solid #d8e9e3;
+  border-bottom: 1px solid #d8e9e3;
+}
+.hx-woreda-subrow td:first-child {
+  border-left: 3px solid var(--hx-teal);
+}
+.hx-woreda-subrow .hx-plan-action {
+  padding-left: 24px;
+}
+.hx-woreda-subrow:hover td {
+  background: #eaf4f1;
+}
+
 /* Plan Target Inputs in 90-Day Plan View */
 .hx-plan-input.is-plan-target {
   background: #f0fdfa;

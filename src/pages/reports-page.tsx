@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Download, FileSpreadsheet, FileText, Printer, RotateCcw, Search } from 'lucide-react'
+import { ChevronDown, ChevronUp, Download, FileSpreadsheet, FileText, Presentation, Printer, RotateCcw, Search } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { usePlanningCalendarQuery, useSaveThresholdsMutation, useThresholdsQuery } from '@/api/hadaf-api'
@@ -7,6 +7,9 @@ import { errorMessage } from '@/api/client'
 import { ReportSettings } from '@/components/settings/report-settings'
 import { CalendarDateField } from '@/components/ui/calendar-date-field'
 import { Pagination } from '@/components/ui/pagination'
+import { AiAnalyticsPanel } from '@/components/reports/ai-analytics-panel'
+import { ExecutiveReportView } from '@/components/reports/executive-report-view'
+import { ReportConfigModal } from '@/components/reports/report-config-modal'
 import { useWorkspace } from '@/components/workspace-provider'
 import { formatCycleLabel, formatCycleSubtitle, localizedText, makeLab, weekMark } from '@/i18n'
 import type { Locale } from '@/i18n'
@@ -76,7 +79,7 @@ function rollup(
 function withBand(buckets: Bucket[], thresholds: Thresholds): Banded[] {
   return buckets
     .map((bucket) => {
-      const completion = bucket.target ? Math.min((bucket.actual / bucket.target) * 100, 100) : 0
+      const completion = bucket.target ? (bucket.actual / bucket.target) * 100 : 0
       return { ...bucket, completion, band: bandFor(completion, thresholds) }
     })
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -110,7 +113,15 @@ export function ReportsPage({ locale }: { locale: Locale }) {
   const [periodMode, setPeriodMode] = useState<PeriodMode>('quarterly')
   const [selectedMonthId, setSelectedMonthId] = useState<number>(() => bootstrap?.months[0]?.id || 0)
   const [officePage, setOfficePage] = useState(1)
+  const [clusterPage, setClusterPage] = useState(1)
   const OFFICE_PAGE_SIZE = 10
+  const CLUSTER_PAGE_SIZE = 10
+  const [configOpen, setConfigOpen] = useState(false)
+  const [configFormat, setConfigFormat] = useState<'docx' | 'pdf' | 'pptx'>('docx')
+  const [clusterBreakdownOpen, setClusterBreakdownOpen] = useState(false)
+  const [drillState, setDrillState] = useState<{ level: 'overall' | 'cluster' | 'office'; cluster?: number; office?: number }>({
+    level: 'overall',
+  })
   const [selectedWeekSeq, setSelectedWeekSeq] = useState<number>(() => overview?.quarter.current_week || 1)
   const [uptoKind, setUptoKind] = useState<UptoKind>('date')
   const [uptoWeekSeq, setUptoWeekSeq] = useState<number>(() => overview?.quarter.current_week || 1)
@@ -232,7 +243,7 @@ export function ReportsPage({ locale }: { locale: Locale }) {
         0,
       )
       running += actual
-      const completion = totals.target ? Math.min((running / totals.target) * 100, 100) : 0
+      const completion = totals.target ? (running / totals.target) * 100 : 0
       return { sequence: week.sequence, actual, completion, band: bandFor(completion, thresholds) }
     })
   }, [rangeWeeks, visibleRows, totals.target, thresholds])
@@ -277,7 +288,15 @@ export function ReportsPage({ locale }: { locale: Locale }) {
     [offices, officeOffset],
   )
 
-  const completion = totals.target ? Math.min(pct(totals.actual, totals.target), 100) : 0
+  const totalClusterPages = Math.max(1, Math.ceil(clusters.length / CLUSTER_PAGE_SIZE))
+  const safeClusterPage = Math.min(clusterPage, totalClusterPages)
+  const clusterOffset = (safeClusterPage - 1) * CLUSTER_PAGE_SIZE
+  const pagedClusters = useMemo(
+    () => clusters.slice(clusterOffset, clusterOffset + CLUSTER_PAGE_SIZE),
+    [clusters, clusterOffset],
+  )
+
+  const completion = totals.target ? pct(totals.actual, totals.target) : 0
   const subCities = bootstrap?.subcities ?? []
   const mayEditThresholds = can('SUMMARY_REPORT', 'EXPORT') && can('PLAN', 'UPDATE')
 
@@ -335,6 +354,13 @@ export function ReportsPage({ locale }: { locale: Locale }) {
           </button>
           <button className="hx-btn hx-btn-ghost" onClick={() => exportReport('docx', locale)} title={lab('Download Word document with analysis', 'የWord ሰነድ ከትንተና ጋር አውርድ')}>
             <FileText size={15} /> {lab('Word', 'Word')}
+          </button>
+          <button
+            className="hx-btn hx-btn-ghost"
+            onClick={() => exportReport('pptx', locale, { level: drillState.level, cluster: drillState.cluster, office: drillState.office, include_ai: true })}
+            title={lab('Download PowerPoint presentation', 'የPowerPoint (PPT) ገለጻ አውርድ')}
+          >
+            <Presentation size={15} /> {lab('PPT', 'PPT')}
           </button>
           <button className="hx-btn hx-btn-ghost" onClick={() => exportReport('pdf', locale)} title={lab('Print / PDF report', 'የPDF ሪፖርት / አትም')}>
             <Printer size={15} /> {lab('PDF', 'PDF')}
@@ -556,28 +582,38 @@ export function ReportsPage({ locale }: { locale: Locale }) {
             )} 
             */}
 
-            {periodMode === 'custom' && (
-              <>
-                <label className="hx-select is-range">
-                  <span>{lab('From', 'ከ')}</span>
-                  <CalendarDateField
-                    value={filters.start}
-                    onChange={(value) => setFilters({ start: value })}
-                    locale={locale}
-                    ariaLabel={lab('Report period start', 'የሪፖርት ጊዜ መጀመሪያ')}
-                  />
-                </label>
-                <label className="hx-select is-range">
-                  <span>{lab('To', 'እስከ')}</span>
-                  <CalendarDateField
-                    value={filters.end}
-                    onChange={(value) => setFilters({ end: value })}
-                    locale={locale}
-                    ariaLabel={lab('Report period end', 'የሪፖርት ጊዜ ማብቂያ')}
-                  />
-                </label>
-              </>
-            )}
+            <label className="hx-select is-range">
+              <span>{lab('From', 'ከ')}</span>
+              <CalendarDateField
+                value={filters.start}
+                onChange={(value) => {
+                  setFilters({ start: value })
+                  if (value || filters.end) {
+                    setPeriodMode('custom')
+                  } else {
+                    setPeriodMode('quarterly')
+                  }
+                }}
+                locale={locale}
+                ariaLabel={lab('Report period start', 'የሪፖርት ጊዜ መጀመሪያ')}
+              />
+            </label>
+            <label className="hx-select is-range">
+              <span>{lab('To', 'እስከ')}</span>
+              <CalendarDateField
+                value={filters.end}
+                onChange={(value) => {
+                  setFilters({ end: value })
+                  if (filters.start || value) {
+                    setPeriodMode('custom')
+                  } else {
+                    setPeriodMode('quarterly')
+                  }
+                }}
+                locale={locale}
+                ariaLabel={lab('Report period end', 'የሪፖርት ጊዜ ማብቂያ')}
+              />
+            </label>
           </div>
         </div>
 
@@ -604,32 +640,54 @@ export function ReportsPage({ locale }: { locale: Locale }) {
             <span>{lab('Cluster', 'ክላስተር')}</span>
             <select
               value={filters.cluster}
-              onChange={(event) =>
-                setFilters({ cluster: event.target.value === 'all' ? 'all' : Number(event.target.value) })
-              }
+              onChange={(event) => {
+                const nextCluster = event.target.value === 'all' ? 'all' : Number(event.target.value)
+                const currentOffice = bootstrap?.offices.find((o) => o.id === filters.office)
+                const keepOffice =
+                  nextCluster === 'all' || (currentOffice && currentOffice.cluster_id === nextCluster)
+                setFilters({
+                  cluster: nextCluster,
+                  office: keepOffice ? filters.office : 'all',
+                })
+                setOfficePage(1)
+              }}
             >
               <option value="all">{lab('All clusters', 'ሁሉም ክላስተሮች')}</option>
-              {bootstrap?.clusters.map((cluster) => (
-                <option key={cluster.id} value={cluster.id}>
-                  {localizedText(cluster.translations, 'name', locale, cluster.name, cluster.name_am)}
-                </option>
-              ))}
+              {(bootstrap?.clusters ?? [])
+                .filter((c) => filters.subcity === 'all' || c.subcity_id === filters.subcity)
+                .map((cluster) => (
+                  <option key={cluster.id} value={cluster.id}>
+                    {localizedText(cluster.translations, 'name', locale, cluster.name, cluster.name_am)}
+                  </option>
+                ))}
             </select>
           </label>
           <label className="hx-select">
             <span>{lab('Office', 'ጽ/ቤት')}</span>
             <select
               value={filters.office}
-              onChange={(event) =>
-                setFilters({ office: event.target.value === 'all' ? 'all' : Number(event.target.value) })
-              }
+              onChange={(event) => {
+                const nextOffice = event.target.value === 'all' ? 'all' : Number(event.target.value)
+                const found = bootstrap?.offices.find((o) => o.id === nextOffice)
+                setFilters({
+                  office: nextOffice,
+                  cluster: found ? found.cluster_id : filters.cluster,
+                })
+                setOfficePage(1)
+              }}
             >
               <option value="all">{lab('All offices', 'ሁሉም ጽ/ቤቶች')}</option>
-              {bootstrap?.offices.map((office) => (
-                <option key={office.id} value={office.id}>
-                  {localizedText(office.translations, 'name', locale, office.name, office.name_am)}
-                </option>
-              ))}
+              {(bootstrap?.offices ?? [])
+                .filter(
+                  (o) =>
+                    (filters.cluster === 'all' || o.cluster_id === filters.cluster) &&
+                    (filters.subcity === 'all' || o.subcity_id === filters.subcity),
+                )
+                .map((office) => (
+                  <option key={office.id} value={office.id}>
+                    {localizedText(office.translations, 'name', locale, office.name, office.name_am)}
+                  </option>
+                ))}
             </select>
           </label>
           <label className="hx-select">
@@ -744,49 +802,73 @@ export function ReportsPage({ locale }: { locale: Locale }) {
               <h2>{lab('Cluster breakdown', 'የክላስተር ዝርዝር')}</h2>
               <p>{lab('Completion by cluster for the selected weeks', 'በተመረጡት ሳምንታት በክላስተር የተጠናቀቀው')}</p>
             </div>
+            <button
+              type="button"
+              className="hx-btn hx-btn-ghost"
+              onClick={() => setClusterBreakdownOpen((prev) => !prev)}
+              aria-expanded={clusterBreakdownOpen}
+            >
+              {clusterBreakdownOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              {clusterBreakdownOpen
+                ? lab('Collapse', 'ሰብስብ')
+                : lab(`Expand (${clusters.length})`, `ክፈት (${clusters.length})`)}
+            </button>
           </header>
-          <table className="hx-table">
-            <thead>
-              <tr>
-                <th>{lab('Cluster', 'ክላስተር')}</th>
-                <th>{lab('Actions', 'ተግባራት')}</th>
-                <th>{lab('Completion', 'ማጠናቀቅ')}</th>
-                <th>{lab('Status', 'ሁኔታ')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {clusters.map((cluster) => (
-                <tr key={cluster.id}>
-                  <td>
-                    <i className={`hx-dot color-${cluster.color}`} />{' '}
-                    <span>
-                      {localizedText(cluster.translations, 'name', locale, cluster.name, cluster.name_am)}
-                      <small>{lab(`${cluster.actions} actions · ${fmt(cluster.target)} target`, `${cluster.actions} ተግባራት · ዒላማ ${fmt(cluster.target)}`)}</small>
-                    </span>
-                  </td>
-                  <td>{cluster.actions}</td>
-                  <td>
-                    <div className="hx-mini-track">
-                      <span
-                        className={BAND_TRACK[cluster.band]}
-                        style={{ width: `${cluster.completion}%`, background: paint(cluster.band) }}
-                      />
-                    </div>
-                    <small>{fmt(cluster.completion)}%</small>
-                  </td>
-                  <td>
-                    <span className={`hx-pill ${BAND_PILL[cluster.band]}`} style={wash(cluster.band)}>
-                      {cluster.band === 'on_track'
-                        ? lab('On track', 'በትርፍ ጊዜ')
-                        : cluster.band === 'at_risk'
-                          ? lab('At risk', 'አደጋ ላይ')
-                          : lab('Lagging', 'ወደኋላ')}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {clusterBreakdownOpen && (
+            <>
+              <table className="hx-table">
+                <thead>
+                  <tr>
+                    <th>{lab('Cluster', 'ክላስተር')}</th>
+                    <th>{lab('Actions', 'ተግባራት')}</th>
+                    <th>{lab('Completion', 'ማጠናቀቅ')}</th>
+                    <th>{lab('Status', 'ሁኔታ')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pagedClusters.map((cluster) => (
+                    <tr key={cluster.id}>
+                      <td>
+                        <i className={`hx-dot color-${cluster.color}`} />{' '}
+                        <span>
+                          {localizedText(cluster.translations, 'name', locale, cluster.name, cluster.name_am)}
+                          <small>{lab(`${cluster.actions} actions · ${fmt(cluster.target)} target`, `${cluster.actions} ተግባራት · ዒላማ ${fmt(cluster.target)}`)}</small>
+                        </span>
+                      </td>
+                      <td>{cluster.actions}</td>
+                      <td>
+                        <div className="hx-mini-track">
+                          <span
+                            className={BAND_TRACK[cluster.band]}
+                            style={{ width: `${cluster.completion}%`, background: paint(cluster.band) }}
+                          />
+                        </div>
+                        <small>{fmt(cluster.completion)}%</small>
+                      </td>
+                      <td>
+                        <span className={`hx-pill ${BAND_PILL[cluster.band]}`} style={wash(cluster.band)}>
+                          {cluster.band === 'on_track'
+                            ? lab('On track', 'በትርፍ ጊዜ')
+                            : cluster.band === 'at_risk'
+                              ? lab('At risk', 'አደጋ ላይ')
+                              : lab('Lagging', 'ወደኋላ')}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {clusters.length > CLUSTER_PAGE_SIZE && (
+                <Pagination
+                  count={clusters.length}
+                  limit={CLUSTER_PAGE_SIZE}
+                  offset={clusterOffset}
+                  onOffsetChange={(nextOffset) => setClusterPage(Math.floor(nextOffset / CLUSTER_PAGE_SIZE) + 1)}
+                  locale={locale}
+                />
+              )}
+            </>
+          )}
         </article>
       </div>
 
@@ -858,6 +940,31 @@ export function ReportsPage({ locale }: { locale: Locale }) {
         )}
       </article>
 
+      <ExecutiveReportView
+        locale={locale}
+        start={filters.start}
+        end={filters.end}
+        filterCluster={filters.cluster}
+        filterOffice={filters.office}
+        onExportPptx={() =>
+          exportReport('pptx', locale, {
+            level: drillState.level,
+            cluster: drillState.cluster,
+            office: drillState.office,
+            include_ai: true,
+          })
+        }
+      />
+
+      <AiAnalyticsPanel
+        locale={locale}
+        start={filters.start}
+        end={filters.end}
+        filterCluster={filters.cluster}
+        filterOffice={filters.office}
+        onDrillLevelChange={setDrillState}
+      />
+
       <div className="hx-report-tail">
         <article className="hx-panel hx-export-panel">
           <div>
@@ -870,8 +977,9 @@ export function ReportsPage({ locale }: { locale: Locale }) {
             </p>
             <ul className="hx-export-notes">
               <li>{lab('Excel (.xlsx): Frozen headers, custom widths and full 90-day matrix', 'Excel (.xlsx)፡ የተጣበቀ ራስጌ፣ ተስማሚ ስፋቶች እና ሙሉ የ90 ቀናት ሰንጠረዥ')}</li>
-              <li>{lab('Word (.docx): Landscape executive document with KPI summary and performance analysis', 'Word (.docx)፡ አግድም (Landscape) ሰነድ ከዋና ዋና ግኝቶችና አፈፃፀም ትንተና ጋር')}</li>
-              <li>{lab('PDF / Print: High-fidelity vector layout ready for direct printing or saving as PDF', 'PDF / ህትመት፡ ለህትመት ወይም እንደ PDF ለማስቀመጥ የተዘጋጀ ውብ ገጽታ')}</li>
+              <li>{lab('Excel Workbook: Multi-sheet analytics with Summary, Cluster/Office, Woreda & Formulas', 'Excel Workbook፡ ማጠቃለያ፣ ክላስተር/ጽ/ቤት፣ ወረዳ እና ቀመሮች ያሉት ባለብዙ ገጽ ፋይል')}</li>
+              <li>{lab('Word (.docx) & PDF: Configurable 18-section executive report with dynamic Table of Contents', 'Word (.docx) እና PDF፡ በ18 ክፍሎች የሚመረጥ ሪፖርት ከተለዋዋጭ ማውጫ ጋር')}</li>
+              <li>{lab('PowerPoint (.pptx): Executive 16:9 slide deck with KPIs, charts, progress bars & Woreda rankings', 'PowerPoint (.pptx)፡ KPI፣ ግራፎች፣ የአፈጻጸም አሞሌዎች እና የወረዳ ደረጃ ያለው የገለጻ ፋይል')}</li>
               <li>{lab('Status column painted with the workspace colour thresholds', 'የሁኔታ አምድ በስራ ቦታው የገደብ ቀለሞች የተቀባ')}</li>
             </ul>
           </div>
@@ -880,14 +988,38 @@ export function ReportsPage({ locale }: { locale: Locale }) {
             <strong>{lab(`${visibleRows.length} actions in the file`, `${visibleRows.length} ተግባራት በፋይሉ ውስጥ`)}</strong>
             <span>{lab(`${rangeWeeks.length} week columns · total · completion · status`, `${rangeWeeks.length} የሳምንት አምዶች · ድምር · ማጠናቀቅ · ሁኔታ`)}</span>
             <div className="hx-export-actions">
-              <button className="hx-btn hx-btn-primary" onClick={() => exportReport('xlsx', locale)}>
-                <FileSpreadsheet size={15} /> {lab('Excel', 'Excel አውርድ')}
+              <button className="hx-btn hx-btn-primary" onClick={() => exportReport('xlsx', locale, { workbook: true, level: drillState.level, cluster: drillState.cluster, office: drillState.office })}>
+                <FileSpreadsheet size={15} /> {lab('Excel Workbook', 'Excel Workbook')}
               </button>
-              <button className="hx-btn hx-btn-ghost" onClick={() => exportReport('docx', locale)}>
-                <FileText size={15} /> {lab('Word (.docx)', 'Word አውርድ')}
+              <button className="hx-btn hx-btn-ghost" onClick={() => exportReport('xlsx', locale)}>
+                <FileSpreadsheet size={15} /> {lab('Excel Matrix', 'Excel ሰንጠረዥ')}
               </button>
-              <button className="hx-btn hx-btn-ghost" onClick={() => exportReport('pdf', locale)}>
-                <Printer size={15} /> {lab('Print / PDF', 'አትም / PDF')}
+              <button
+                className="hx-btn hx-btn-ghost"
+                onClick={() => {
+                  setConfigFormat('docx')
+                  setConfigOpen(true)
+                }}
+              >
+                <FileText size={15} /> {lab('Configure Word (.docx)', 'Word (.docx) አዋቅር')}
+              </button>
+              <button
+                className="hx-btn hx-btn-ghost"
+                onClick={() => {
+                  setConfigFormat('pptx')
+                  setConfigOpen(true)
+                }}
+              >
+                <Presentation size={15} /> {lab('Configure PPT (.pptx)', 'PPT (.pptx) አዋቅር')}
+              </button>
+              <button
+                className="hx-btn hx-btn-ghost"
+                onClick={() => {
+                  setConfigFormat('pdf')
+                  setConfigOpen(true)
+                }}
+              >
+                <Printer size={15} /> {lab('Configure PDF', 'PDF አዋቅር')}
               </button>
               <button className="hx-btn hx-btn-ghost" onClick={() => exportReport('csv', locale)}>
                 <Download size={15} /> {lab('CSV', 'CSV አውርድ')}
@@ -895,6 +1027,24 @@ export function ReportsPage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </article>
+
+        <ReportConfigModal
+          open={configOpen}
+          locale={locale}
+          initialFormat={configFormat}
+          initialLevel={drillState.level}
+          onClose={() => setConfigOpen(false)}
+          onGenerate={({ format, level, sections, includeAi }) => {
+            setConfigOpen(false)
+            void exportReport(format, locale, {
+              sections: sections.join(','),
+              level,
+              cluster: level !== 'overall' ? drillState.cluster : undefined,
+              office: level === 'office' ? drillState.office : undefined,
+              include_ai: includeAi,
+            })
+          }}
+        />
 
         <ReportSettings
           locale={locale}

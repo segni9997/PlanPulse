@@ -544,11 +544,21 @@ export function EditableNumber({
 
 export interface JobDraftInput {
   goal: string
+  vision?: string
   action: string
   unitCode: string
   target: number
   status: 'ON_TRACK' | 'AT_RISK' | 'LAGGING'
+  executionLevel?: 'OFFICE' | 'WOREDA'
+  woredaId?: number | null
+  woredaIds?: number[]
+  woredaCodes?: string[]
 }
+
+const FIXED_WOREDAS = Array.from({ length: 14 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0')
+  return { id: -(i + 1), name: `Woreda ${num}`, name_am: `ወረዳ ${num}`, code: `W${num}` }
+})
 
 /** The inline editor that adds one job to an office, right under its rows. */
 export function AddJobForm({
@@ -557,6 +567,7 @@ export function AddJobForm({
   officeName,
   goals,
   units,
+  woredas = [],
   colSpan,
   defaultGoal,
   onSave,
@@ -567,6 +578,7 @@ export function AddJobForm({
   officeName: string
   goals: { id: number; title: string }[]
   units: { code: string; label: string; symbol: string }[]
+  woredas?: { id: number; name: string; name_am?: string; office_id: number }[]
   colSpan: number
   defaultGoal?: string
   onSave: (officeId: number, draft: JobDraftInput) => Promise<boolean>
@@ -574,10 +586,15 @@ export function AddJobForm({
 }) {
   const lab = makeLab(locale)
   const [goal, setGoal] = useState(defaultGoal ?? goals[0]?.title ?? '')
+  const [vision, setVision] = useState('')
   const [action, setAction] = useState('')
   const [unitCode, setUnitCode] = useState(units[0]?.code ?? 'COUNT')
   const [target, setTarget] = useState('')
   const [status, setStatus] = useState<JobDraftInput['status']>('ON_TRACK')
+  const effectiveWoredas = woredas.length > 0 ? woredas : FIXED_WOREDAS
+  const usingFixedDefaults = woredas.length === 0
+  const [executionLevel, setExecutionLevel] = useState<'OFFICE' | 'WOREDA'>('OFFICE')
+  const [selectedWoredaIds, setSelectedWoredaIds] = useState<number[]>([])
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
@@ -586,13 +603,21 @@ export function AddJobForm({
 
   async function submit() {
     if (!action.trim() || !goal.trim() || busy) return
+    if (executionLevel === 'WOREDA' && selectedWoredaIds.length === 0) return
     setBusy(true)
     const ok = await onSave(officeId, {
       goal: goal.trim(),
+      vision: vision.trim() || undefined,
       action: action.trim(),
       unitCode,
       target: Number(target) || 0,
       status,
+      executionLevel,
+      woredaIds: executionLevel === 'WOREDA' && !usingFixedDefaults ? selectedWoredaIds : undefined,
+      woredaCodes:
+        executionLevel === 'WOREDA' && usingFixedDefaults
+          ? effectiveWoredas.filter((w) => selectedWoredaIds.includes(w.id)).map((w) => ('code' in w ? w.code : `W${String(Math.abs(w.id)).padStart(2, '0')}`))
+          : undefined,
     })
     setBusy(false)
     if (ok) onCancel()
@@ -619,6 +644,12 @@ export function AddJobForm({
               </datalist>
             </>
           )}
+          <input
+            value={vision}
+            onChange={(event) => setVision(event.target.value)}
+            placeholder={lab('Objective / Vision', 'ዓላማ')}
+            aria-label={lab('Objective', 'ዓላማ')}
+          />
           <input
             value={action}
             onChange={(event) => setAction(event.target.value)}
@@ -661,6 +692,80 @@ export function AddJobForm({
               if (event.key === 'Escape') onCancel()
             }}
           />
+          <select
+            value={executionLevel}
+            onChange={(event) => {
+              const next = event.target.value as 'OFFICE' | 'WOREDA'
+              setExecutionLevel(next)
+              if (next === 'OFFICE') {
+                setSelectedWoredaIds([])
+              }
+            }}
+            aria-label={lab('Execution level', 'የአፈጻጸም ደረጃ')}
+          >
+            <option value="OFFICE">{lab('Office level (no Woredas)', 'የጽ/ቤት ደረጃ (ወረዳ የለም)')}</option>
+            <option value="WOREDA">{lab('Include Woredas', 'ወረዳዎችን ያካትታል')}</option>
+          </select>
+          {executionLevel === 'WOREDA' && (
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: 6,
+                padding: '4px 8px',
+                border: '1px solid var(--hx-line)',
+                borderRadius: 8,
+                background: 'var(--hx-surface-soft, #f8fafc)',
+              }}
+            >
+              <button
+                type="button"
+                className="hx-btn hx-btn-ghost hx-btn-tiny"
+                onClick={() => setSelectedWoredaIds(effectiveWoredas.map((w) => w.id))}
+              >
+                {lab('All', 'ሁሉንም')}
+              </button>
+              <button
+                type="button"
+                className="hx-btn hx-btn-ghost hx-btn-tiny"
+                onClick={() => setSelectedWoredaIds(effectiveWoredas.slice(0, Math.ceil(effectiveWoredas.length / 2)).map((w) => w.id))}
+              >
+                {lab('1st Half', '1ኛ ግማሽ')}
+              </button>
+              <button
+                type="button"
+                className="hx-btn hx-btn-ghost hx-btn-tiny"
+                onClick={() => setSelectedWoredaIds(effectiveWoredas.slice(Math.ceil(effectiveWoredas.length / 2)).map((w) => w.id))}
+              >
+                {lab('2nd Half', '2ኛ ግማሽ')}
+              </button>
+              <button
+                type="button"
+                className="hx-btn hx-btn-ghost hx-btn-tiny"
+                onClick={() => setSelectedWoredaIds([])}
+              >
+                {lab('None', 'ምንም')}
+              </button>
+              {effectiveWoredas.map((w) => {
+                const checked = selectedWoredaIds.includes(w.id)
+                return (
+                  <label key={w.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) =>
+                        setSelectedWoredaIds((prev) =>
+                          e.target.checked ? [...prev, w.id] : prev.filter((id) => id !== w.id),
+                        )
+                      }
+                    />
+                    <span>{locale === 'am' && w.name_am ? w.name_am : w.name}</span>
+                  </label>
+                )
+              })}
+            </div>
+          )}
           <select value={status} onChange={(event) => setStatus(event.target.value as JobDraftInput['status'])} aria-label={lab('Status', 'ሁኔታ')}>
             <option value="ON_TRACK">{lab('On track', 'በርቀት')}</option>
             <option value="AT_RISK">{lab('At risk', 'አደጋ ላይ')}</option>

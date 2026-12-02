@@ -8,7 +8,7 @@
 
 import { normalizeLocale, type Locale } from '@/i18n'
 
-export const SECTIONS = ['overview', 'plan', 'execution', 'calendar', 'quarters', 'historical', 'approvals', 'reports', 'access', 'audit'] as const
+export const SECTIONS = ['overview', 'plan', 'execution', 'calendar', 'quarters', 'woredas', 'historical', 'approvals', 'reports', 'access', 'audit'] as const
 
 export type Section = (typeof SECTIONS)[number]
 
